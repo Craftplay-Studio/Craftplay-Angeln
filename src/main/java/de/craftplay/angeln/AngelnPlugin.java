@@ -21,14 +21,24 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Set;
 
 public final class AngelnPlugin extends JavaPlugin {
+    /** Hier legt der Betreiber selbst fest, welche Einträge es gibt. */
+    static final Set<String> FREE_SECTIONS = Set.of("belohnungen", "lexikon.belohnungen", "seltenheiten");
+
     private Catalog catalog;
     private Settings settings;
     private Texts texts;
@@ -156,10 +166,11 @@ public final class AngelnPlugin extends JavaPlugin {
         getLogger().info("Event-Einstellungen aus der config.yml in die event.yml übernommen.");
     }
 
-    /** @param defaults fehlende Werte aus der mitgelieferten Datei ergänzen (nur im Speicher) */
+    /** @param defaults fehlende Einträge aus der mitgelieferten Datei ergänzen */
     private YamlConfiguration read(String name, boolean defaults) {
         File file = new File(getDataFolder(), name);
         if (!file.exists()) saveResource(name, false);
+        else if (defaults) addNewEntries(name, file);
         YamlConfiguration yaml = new YamlConfiguration();
         try {
             yaml.load(file);
@@ -172,6 +183,27 @@ public final class AngelnPlugin extends JavaPlugin {
             throw new IllegalArgumentException(name + ": " + e.getMessage(), e);
         }
         return yaml;
+    }
+
+    /** Schreibt Einträge, die mit einer neuen Version dazukamen, in die vorhandene Datei. Vorher wird sie gesichert. */
+    private void addNewEntries(String name, File file) {
+        try (InputStream resource = Objects.requireNonNull(getResource(name))) {
+            Path path = file.toPath();
+            FileUpdater.Result result = FileUpdater.update(Files.readString(path),
+                    new String(resource.readAllBytes(), StandardCharsets.UTF_8), FREE_SECTIONS);
+            if (result.added().isEmpty()) return;
+            Path backups = getDataPath().resolve("sicherungen");
+            Files.createDirectories(backups);
+            String time = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"));
+            Files.copy(path, backups.resolve(time + "_" + name), StandardCopyOption.REPLACE_EXISTING);
+            Path temp = path.resolveSibling(name + ".tmp");
+            Files.writeString(temp, result.text());
+            Files.move(temp, path, StandardCopyOption.REPLACE_EXISTING);
+            getLogger().info(name + " um neue Einträge ergänzt: " + String.join(", ", result.added()));
+        } catch (IOException | InvalidConfigurationException e) {
+            // Ohne Ergänzung gelten für fehlende Einträge die mitgelieferten Werte.
+            getLogger().warning(name + " wurde nicht ergänzt: " + e.getMessage());
+        }
     }
 
     private void closeMenus() {

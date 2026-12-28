@@ -1,0 +1,215 @@
+# Alle Texte im MiniMessage-Format (https://docs.papermc.io/adventure/minimessage/format/)
+# Wörter in spitzen Klammern wie <fang> sind Platzhalter.
+# <befehl> ist überall der Hauptbefehl aus der config.yml, zum Beispiel fischen.
+
+prefix: '<dark_aqua>Angeln</dark_aqua> <dark_gray>»</dark_gray> '
+
+item:
+  name: '<fisch><gray>, <white><cm> cm</white>, <gold><sterne></gold></gray>'
+  beschreibung:
+    - '<gray>Seltenheit: <seltenheit></gray>'
+    - '<gray>Gewicht: <white><kg></white></gray>'
+    - '<gray>Wert: <gold><wert></gold></gray>'
+    - '<gray>Geangelt von <white><angler></white></gray>'
+gericht:
+  name: '<white>Gebraten: <fisch> <gold><sterne></gold></white>'
+  beschreibung:
+    - '<gray>Seltenheit: <seltenheit></gray>'
+angel:
+  zeile: '<aqua><marke></aqua><gray><upgrade> <white><stufe></white></gray>'
+
+minispiel:
+  leiste-leicht: '<white>Ein Fisch hat angebissen!</white>'
+  leiste-mittel: '<yellow>Ein kräftiger Fisch kämpft!</yellow>'
+  leiste-stark: '<gold>Etwas Gewaltiges zieht an der Schnur!</gold>'
+  titel-gut: '<green>Schnur halten!</green>'
+  titel-schlecht: '<yellow>Schleichen = rechts, loslassen = links</yellow>'
+  verloren: '<red>Der Fisch hat sich losgerissen.</red>'
+  abgebrochen: '<red>Die Schnur ist gerissen.</red>'
+
+fang:
+  gefangen: '<gray>Gefangen: <fang> (<kg>, <seltenheit>)</gray>'
+  rekord: '<gold>Neuer eigener Rekord: <cm> cm!</gold>'
+  neu: '<aqua>Diese Art fehlt noch in deinem Fischlexikon.</aqua>'
+  ansage: '<gold><spieler></gold> <gray>hat etwas Besonderes geangelt: <fang></gray>'
+
+ausstellen:
+  platziert: '<gray>Ausgestellt: <fang>. Schleichen und Rechtsklick zeigt die Daten.</gray>'
+  info: '<fang> <gray>(<kg>, <seltenheit>), geangelt von <white><angler></white></gray>'
+
+schutz:
+  handel: '<red>Dorfbewohner nehmen nur gewöhnlichen Kabeljau und Lachs.</red>'
+  roh: '<red>Brate diesen Fisch zuerst im Ofen, Räucherofen oder am Lagerfeuer.</red>'
+
+verkauf:
+  erfolg: '<green><anzahl> Fisch(e) für <gold><preis></gold> verkauft.</green>'
+
+lexikon:
+  kein-fisch: '<red>Halte einen eigenen Fisch in der Hand.</red>'
+  fremder-fisch: '<red>Du kannst nur selbst geangelte Fische eintragen.</red>'
+  schon-eingetragen: '<gray><fisch> steht schon in deinem Lexikon.</gray>'
+  eingetragen: '<green><fisch> eingetragen. Fischlexikon: <anzahl>/<gesamt></green>'
+  belohnung-bereit: '<gold><prozent> % aller Arten eingetragen! Hol dir die Belohnung im Fischlexikon ab.</gold>'
+  belohnung: '<gold>Belohnung für <prozent> % aller Arten: <geld> und <erfahrung> Erfahrung.</gold>'
+  belohnung-ohne-geld: '<gold>Belohnung für <prozent> % aller Arten: <erfahrung> Erfahrung.</gold>'
+
+upgrade:
+  keine-angel: '<red>Nimm die Angel in die Haupthand, die du verbessern willst.</red>'
+  zu-wenig-level: '<red>Du brauchst <level> Erfahrungslevel.</red>'
+  zu-wenig-geld: '<red>Du brauchst <geld>.</red>'
+  gekauft: '<green><upgrade> ist jetzt auf Stufe <stufe>.</green>'
+  schnur:
+    name: '<white>Starke Schnur</white>'
+    text: ['<gray>Außerhalb des grünen Bereichs</gray>', '<gray>verlierst du langsamer Fortschritt.</gray>']
+  rolle:
+    name: '<white>Schnelle Rolle</white>'
+    text: ['<gray>Im grünen Bereich ziehst du</gray>', '<gray>den Fisch schneller heran.</gray>']
+  griff:
+    name: '<white>Ruhiger Griff</white>'
+    text: ['<gray>Der grüne Bereich wird breiter.</gray>']
+  koeder:
+    name: '<white>Edler Köder</white>'
+    text: ['<gray>Seltene Fische beißen öfter an.</gray>']
+  haken:
+    name: '<white>Feiner Haken</white>'
+    text: ['<gray>Bessere Chance auf viele Sterne.</gray>']
+  lockstoff:
+    name: '<white>Lockstoff</white>'
+    text: ['<gray>Fische beißen schneller an.</gray>']
+
+event:
+  art:
+    gesamtlaenge:
+      name: 'Größte Gesamtlänge'
+      ziel: '<gray>Die Längen all deiner Fische werden addiert. Die größte Summe gewinnt.</gray>'
+      wert: '<cm> cm'
+    kuerzeste:
+      name: 'Kürzeste Gesamtlänge'
+      ziel: '<gray>Die Längen all deiner Fische werden addiert. Die kleinste Summe gewinnt, gewertet wird ab <white><anzahl></white> Fischen.</gray>'
+      wert: '<cm> cm'
+    seltenster:
+      name: 'Seltenster Fisch'
+      ziel: '<gray>Der seltenste Fisch gewinnt. Bei gleicher Seltenheit zählen die Sterne.</gray>'
+      wert: '<fang>'
+    meiste:
+      name: 'Meiste Fische'
+      ziel: '<gray>Wer die meisten Fische fängt, gewinnt.</gray>'
+      wert: '<anzahl> Fisch(e)'
+  ankuendigung: '<gold>In <minuten> Minute(n) startet ein Angel-Event: <white><art></white></gold>'
+  zu-wenig-spieler: '<gray>Das Angel-Event fällt aus. Dafür müssen mindestens <anzahl> Spieler online sein.</gray>'
+  start:
+    - ''
+    - '<gold>Angel-Event gestartet: <white><art></white></gold>'
+    - '<ziel>'
+    - '<gray>Dauer: <white><minuten> Minute(n)</white>. Es zählen nur Fische aus dem Minispiel. Rangliste: <aqua>/<befehl> event</aqua></gray>'
+    - ''
+  leiste: '<gold><art></gold> <gray>|</gray> <white><zeit></white> <gray>|</gray> <stand>'
+  stand: '<gray>Du: <white>Platz <platz></white>, <white><wert></white></gray>'
+  stand-offen: '<gray>Noch <white><anzahl></white> Fisch(e) bis zur Wertung</gray>'
+  fuehrung: '<gold><spieler></gold> <gray>führt jetzt im Angel-Event: <white><wert></white></gray>'
+  restzeit: '<gold>Das Angel-Event läuft noch <minuten> Minute(n).</gold>'
+  rangliste: '<gold><art></gold> <gray>noch <white><zeit></white> Minuten</gray>'
+  platz: '<gold><platz>.</gold> <white><spieler></white> <gray><wert></gray>'
+  niemand: '<gray>Noch ist niemand in der Wertung.</gray>'
+  ende: '<gold>Das Angel-Event ist vorbei: <white><art></white></gold>'
+  abgebrochen: '<red>Das Angel-Event wurde ohne Wertung abgebrochen.</red>'
+  fuer-platz: 'Platz <platz>'
+  fuer-teilnahme: 'deine Teilnahme'
+  belohnung: '<gold>Belohnung für <wofuer>: <geld> und <erfahrung> Erfahrung.</gold>'
+  belohnung-ohne-geld: '<gold>Belohnung für <wofuer>: <erfahrung> Erfahrung.</gold>'
+  keines: '<gray>Gerade läuft kein Angel-Event, und es ist keines geplant.</gray>'
+  naechstes: '<gray>Nächstes Angel-Event: <white><art></white> am <white><zeit> Uhr</white></gray>'
+  deaktiviert: '<gray>Angel-Events sind zurzeit abgeschaltet.</gray>'
+  art-deaktiviert: '<red>Diese Event-Art ist in der event.yml abgeschaltet.</red>'
+  laeuft-schon: '<red>Es läuft schon ein Angel-Event.</red>'
+  laeuft-nicht: '<red>Gerade läuft kein Angel-Event.</red>'
+  hilfe: '<red>Benutzung: /<befehl> event <white>start [gesamtlaenge|kuerzeste|seltenster|meiste|zufall] [Minuten]</white>, <white>ende</white> oder <white>abbruch</white></red>'
+
+zeit:
+  immer: 'Tag und Nacht'
+  tag: 'nur am Tag'
+  nacht: 'nur bei Nacht'
+
+menue:
+  zurueck: '<gray>Zurück</gray>'
+  seite-zurueck: '<gray>Vorherige Seite</gray>'
+  seite-weiter: '<gray>Nächste Seite</gray>'
+  haupt:
+    titel: 'Angeln'
+    lexikon:
+      name: '<aqua>Fischlexikon</aqua>'
+      text: ['<gray>Entdeckte Arten, Rekorde</gray>', '<gray>und Belohnungen</gray>']
+    verkaufen:
+      name: '<gold>Fische verkaufen</gold>'
+      text: ['<gray>Verkaufe Fische aus deinem Inventar.</gray>']
+    upgrades:
+      name: '<green>Angel verbessern</green>'
+      text: ['<gray>Halte die Angel in der Haupthand.</gray>']
+    event:
+      name: '<light_purple>Angel-Event</light_purple>'
+      text: ['<gray>Laufende Rangliste oder</gray>', '<gray>nächster Termin</gray>']
+    hilfe:
+      name: '<white>Hilfe</white>'
+      text: ['<gray>So funktioniert das Angeln.</gray>']
+  lexikon:
+    titel: 'Fischlexikon'
+    biome: '<gray>Biome:</gray>'
+    unterirdisch: 'Höhlengewässer'
+    unbekannt-name: '<dark_gray>???</dark_gray>'
+    unbekannt:
+      - '<gray>Seltenheit: <seltenheit></gray>'
+      - '<gray>Beißt: <white><zeit></white></gray>'
+      - '<dark_gray>Noch nicht gefangen</dark_gray>'
+    gefangen:
+      - '<gray>Seltenheit: <seltenheit></gray>'
+      - '<gray>Beißt: <white><zeit></white></gray>'
+      - '<gray>Gefangen: <white><anzahl></white></gray>'
+      - '<yellow>Noch nicht eingetragen</yellow>'
+    eingetragen:
+      - '<gray>Seltenheit: <seltenheit></gray>'
+      - '<gray>Beißt: <white><zeit></white></gray>'
+      - '<gray>Größe: <white><min> bis <max> cm</white></gray>'
+      - '<gray>Grundpreis: <gold><preis></gold></gray>'
+      - '<gray>Gefangen: <white><anzahl></white></gray>'
+      - '<gray>Dein Rekord: <white><cm> cm, <kg></white></gray>'
+      - '<gray>Beste Qualität: <gold><sterne></gold></gray>'
+    eintragen: '<green>Klicken zum Eintragen (der günstigste wird abgegeben)</green>'
+    fortschritt:
+      name: '<gold>Fortschritt: <anzahl>/<gesamt></gold>'
+      offen: '<gray><prozent> %: <gold><geld></gold> und <erfahrung> Erfahrung</gray>'
+      bereit: '<green><prozent> %: bereit, klicken zum Abholen</green>'
+      abgeholt: '<dark_green><prozent> %: abgeholt</dark_green>'
+  verkauf:
+    titel: 'Fische verkaufen'
+    fisch: ['', '<green>Klicken: für <gold><preis></gold> verkaufen</green>']
+    leer: '<red>Du hast keine eigenen Fische dabei.</red>'
+    alle: '<gold>Alle verkaufen</gold>'
+    alle-bestaetigen: '<green>Wirklich alle verkaufen? Nochmal klicken</green>'
+    alle-text: ['<gray><anzahl> Fisch(e) für <gold><preis></gold></gray>']
+  upgrade:
+    titel: 'Angel verbessern'
+    stufe: ['', '<gray>Stufe: <white><stufe>/<max></white></gray>']
+    geld: '<gray>Kosten: <gold><geld></gold></gray>'
+    level: '<gray>Kosten: <green><level> Erfahrungslevel</green></gray>'
+    kaufen: '<green>Klicken zum Verbessern</green>'
+    maximal: '<gold>Höchste Stufe erreicht</gold>'
+
+hilfe:
+  - '<dark_aqua>So funktioniert das Angeln</dark_aqua>'
+  - '<gray>Beißt ein besonderer Fisch an, startet ein Minispiel. <white>Schleichen</white> bewegt die Markierung nach rechts, <white>loslassen</white> nach links. Halte sie im grünen Bereich.</gray>'
+  - '<gray>Braten: Ofen, Räucherofen oder Lagerfeuer. Ausstellen: in einen Rahmen legen.</gray>'
+  - '<aqua>/<befehl></aqua> <gray>Menü,</gray> <aqua>/<befehl> verkaufen</aqua> <gray>Verkauf,</gray> <aqua>/<befehl> upgrades</aqua> <gray>Angel verbessern</gray>'
+  - '<aqua>/<befehl> lexikon</aqua> <gray>Lexikon,</gray> <aqua>/<befehl> eintragen</aqua> <gray>Fisch in der Hand eintragen,</gray> <aqua>/<befehl> event</aqua> <gray>Angel-Event</gray>'
+
+reload:
+  erfolg: '<green>Neu geladen: <anzahl> Fischarten.</green>'
+  fehler: '<red>Nicht geladen, die alten Einstellungen gelten weiter: <fehler></red>'
+gib:
+  hilfe: '<red>Benutzung: /<befehl> gib <white>Spieler Fischkennung</white></red>'
+  erfolg: '<green><spieler> erhält <fang>.</green>'
+fehler:
+  rechte: '<red>Dafür fehlt dir die Berechtigung.</red>'
+  nur-spieler: '<red>Das geht nur im Spiel.</red>'
+  befehl: '<red>Unbekannter Befehl. Hilfe: /<befehl> hilfe</red>'
+  zahlung: '<red>Die Zahlung ist fehlgeschlagen. Es wurde nichts geändert.</red>'
+  keine-wirtschaft: '<red>Der Verkauf ist nicht verfügbar, weil keine Wirtschaft gefunden wurde.</red>'

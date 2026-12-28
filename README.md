@@ -60,6 +60,10 @@ Gewertet werden nur eigene Fische aus dem Minispiel, die während des Events gef
 
 In der `event.yml` schaltet `aktiv: false` alle Events ab. Unter `arten` lassen sich einzelne Arten abschalten. Mit `zeitplan: []` gibt es nur noch Starts per Befehl. Danach `/fischen reload`; ein laufendes Event endet beim Abschalten ohne Wertung.
 
+### Neue Einträge
+
+Kommen mit einer neuen Version Einstellungen oder Texte dazu, ergänzt das Plugin sie beim Start oder Neuladen in `config.yml`, `event.yml` und `nachrichten.yml`, samt Kommentar. Vorhandene Werte bleiben unverändert, die alte Datei liegt danach in `sicherungen/`. Nicht ergänzt werden Belohnungsstufen, Seltenheiten und die `fische.yml`, damit absichtlich Gelöschtes nicht zurückkommt.
+
 ## Umstieg von 0.2.0 oder neuer
 
 Nur die JAR ersetzen. Steht in der `config.yml` schon ein Abschnitt `event`, werden die Werte beim ersten Start in die neue `event.yml` übernommen. Der alte Abschnitt kann danach gelöscht werden.

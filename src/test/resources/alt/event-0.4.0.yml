@@ -1,0 +1,44 @@
+# Angel-Events: Alle Spieler angeln um die Wette. Es zählen nur eigene Fische aus dem Minispiel,
+# die während des Events gefangen werden, keine Vanilla-Fische.
+# Arten:
+#   gesamtlaenge = größte Länge aller Fische zusammen
+#   kuerzeste    = kleinste Länge aller Fische zusammen
+#   seltenster   = seltenster Fisch, bei gleicher Seltenheit zählen die Sterne
+#   meiste       = die meisten Fische
+#   zufall       = eine der vier Arten
+# Neu laden mit /angeln reload.
+
+# false = Events komplett aus: keine geplanten Starts, kein Start per Befehl, kein Knopf im Menü.
+aktiv: true
+# Einzelne Arten abschalten. Sie werden dann nicht ausgelost, nicht nach Zeitplan und nicht per Befehl gestartet.
+arten:
+  gesamtlaenge: true
+  kuerzeste: true
+  seltenster: true
+  meiste: true
+
+dauer-minuten: 15
+# So viele Spieler müssen für einen geplanten Start online sein. Gilt nicht für /angeln event start.
+mindestspieler: 3
+# So viele Minuten vor dem Start wird das Event angekündigt (0 = nie).
+ankuendigung-minuten: 5
+# Ansage, wenn nur noch so viele Minuten bleiben ([] = keine).
+restzeit-ansagen: [5, 1]
+# Leiste oben mit Restzeit und eigenem Platz
+leiste: true
+# Bei "kuerzeste" wird erst gewertet, wer so viele Fische hat. Sonst gewinnt ein einziger kleiner Fisch.
+kuerzeste-mindestfaenge: 3
+# Zeitzone für den Zeitplan ("" = Zeitzone des Servers)
+zeitzone: Europe/Berlin
+# Automatische Starts ([] = nur per Befehl). Ohne "tage" gilt der Eintrag täglich.
+# Beispiel: - {uhrzeit: '20:00', art: seltenster, tage: [freitag, samstag]}
+zeitplan:
+  - {uhrzeit: '18:00', art: zufall}
+  - {uhrzeit: '20:30', art: zufall}
+# Plätze ab 1. "teilnahme" bekommt jeder mit mindestens einem Fisch, der keine Platzbelohnung erhält.
+# In den Befehlen werden %spieler% und %platz% ersetzt. Wer offline ist, bekommt alles beim nächsten Beitritt.
+belohnungen:
+  '1': {geld: 2000, erfahrung: 500, befehle: []}
+  '2': {geld: 1000, erfahrung: 300, befehle: []}
+  '3': {geld: 500,  erfahrung: 150, befehle: []}
+  teilnahme: {geld: 100, erfahrung: 50, befehle: []}

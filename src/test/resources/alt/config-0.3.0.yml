@@ -1,0 +1,98 @@
+# Craftplay Angeln - Haupteinstellungen
+# Fischarten stehen in fische.yml, alle Texte in nachrichten.yml. Neu laden mit /angeln reload.
+
+angeln:
+  # Anteil der Bisse, die normale Vanilla-Beute bringen (Fische, Schätze, Müll).
+  # Diese Bisse laufen komplett wie in Vanilla ab, ohne Minispiel. 0.0 bis 1.0
+  vanilla-anteil: 0.35
+  # In diesen Welten bleibt alles Vanilla.
+  gesperrte-welten: []
+  # Fänge ab dieser Seltenheit werden auf dem Server angesagt ("" = nie).
+  ansage-ab: legendaer
+  # Dieses Biom gilt, wenn ein fremdes Biom keinem Vanilla-Biom zugeordnet werden kann.
+  standard-biom: river
+
+minispiel:
+  # titel = große Anzeige in der Bildmitte, actionbar = über der Hotbar
+  anzeige: titel
+  # Nach so vielen Sekunden reißt sich der Fisch los.
+  zeitlimit-sekunden: 30
+  # Allgemeiner Schwierigkeitsfaktor (1.0 = normal, kleiner = leichter)
+  schwierigkeit: 1.0
+
+verkauf:
+  # Multipliziert alle Fischpreise aus fische.yml.
+  preis-faktor: 1.0
+  # Multiplikator für 1 bis 5 Sterne
+  sterne-faktor: [1.0, 1.25, 1.5, 2.0, 3.0]
+
+lexikon:
+  # Beim Eintragen wird der Fisch abgegeben (verbraucht).
+  fisch-verbrauchen: true
+  # Nur selbst gefangene Fische dürfen eingetragen werden.
+  nur-eigene-faenge: true
+  # Einmalige Belohnungen, sobald so viel Prozent aller Arten eingetragen sind.
+  # In den Befehlen wird %spieler% ersetzt; sie laufen über die Konsole.
+  belohnungen:
+    '10':  {geld: 2000,  erfahrung: 400,  befehle: []}
+    '25':  {geld: 5000,  erfahrung: 1000, befehle: []}
+    '50':  {geld: 12000, erfahrung: 2000, befehle: []}
+    '75':  {geld: 20000, erfahrung: 3500, befehle: []}
+    '100': {geld: 40000, erfahrung: 6000, befehle: []}
+
+# Angel-Events: Alle Spieler angeln um die Wette. Es zählen nur eigene Fische aus dem Minispiel,
+# die während des Events gefangen werden, keine Vanilla-Fische.
+# Arten:
+#   gesamtlaenge = größte Länge aller Fische zusammen
+#   kuerzeste    = kleinste Länge aller Fische zusammen
+#   seltenster   = seltenster Fisch, bei gleicher Seltenheit zählen die Sterne
+#   meiste       = die meisten Fische
+#   zufall       = eine der vier Arten
+event:
+  dauer-minuten: 15
+  # So viele Spieler müssen für einen geplanten Start online sein. Gilt nicht für /angeln event start.
+  mindestspieler: 3
+  # So viele Minuten vor dem Start wird das Event angekündigt (0 = nie).
+  ankuendigung-minuten: 5
+  # Ansage, wenn nur noch so viele Minuten bleiben ([] = keine).
+  restzeit-ansagen: [5, 1]
+  # Leiste oben mit Restzeit und eigenem Platz
+  leiste: true
+  # Bei "kuerzeste" wird erst gewertet, wer so viele Fische hat. Sonst gewinnt ein einziger kleiner Fisch.
+  kuerzeste-mindestfaenge: 3
+  # Zeitzone für den Zeitplan ("" = Zeitzone des Servers)
+  zeitzone: Europe/Berlin
+  # Automatische Starts ([] = nur per Befehl). Ohne "tage" gilt der Eintrag täglich.
+  # Beispiel: - {uhrzeit: '20:00', art: seltenster, tage: [freitag, samstag]}
+  zeitplan:
+    - {uhrzeit: '18:00', art: zufall}
+    - {uhrzeit: '20:30', art: zufall}
+  # Plätze ab 1. "teilnahme" bekommt jeder mit mindestens einem Fisch, der keine Platzbelohnung erhält.
+  # In den Befehlen werden %spieler% und %platz% ersetzt. Wer offline ist, bekommt alles beim nächsten Beitritt.
+  belohnungen:
+    '1': {geld: 2000, erfahrung: 500, befehle: []}
+    '2': {geld: 1000, erfahrung: 300, befehle: []}
+    '3': {geld: 500,  erfahrung: 150, befehle: []}
+    teilnahme: {geld: 100, erfahrung: 50, befehle: []}
+
+# gewicht: Chance im Verhältnis zu den anderen Seltenheiten
+# schwierigkeit: 0.0 (zahm) bis 1.0 (sehr wild) im Minispiel
+# Die Reihenfolge zählt: oben häufig, unten selten.
+# gericht: Wirkung nach dem Essen des gebratenen Fisches
+seltenheiten:
+  gewoehnlich:   {name: Gewöhnlich,   farbe: '#c8c8c8', gewicht: 58, schwierigkeit: 0.10, erfahrung: 3,  gericht: {hunger: 6,  saettigung: 7}}
+  ungewoehnlich: {name: Ungewöhnlich, farbe: '#5fd35f', gewicht: 26, schwierigkeit: 0.28, erfahrung: 6,  gericht: {hunger: 7,  saettigung: 9}}
+  selten:        {name: Selten,       farbe: '#4a90ff', gewicht: 11, schwierigkeit: 0.48, erfahrung: 12, gericht: {hunger: 8,  saettigung: 12, effekt: speed, sekunden: 60, staerke: 1}}
+  episch:        {name: Episch,       farbe: '#b45cff', gewicht: 4,  schwierigkeit: 0.68, erfahrung: 25, gericht: {hunger: 9,  saettigung: 14, effekt: water_breathing, sekunden: 180, staerke: 1}}
+  legendaer:     {name: Legendär,     farbe: '#ffb52e', gewicht: 1,  schwierigkeit: 0.88, erfahrung: 60, gericht: {hunger: 10, saettigung: 18, effekt: regeneration, sekunden: 30, staerke: 2}}
+
+# geld/level: Kosten je Stufe (Anzahl der Einträge = höchste Stufe).
+# Ohne Vault-Wirtschaft werden nur die Erfahrungslevel verlangt.
+# wirkung: Stärke je Stufe
+upgrades:
+  schnur:    {wirkung: 0.08,  geld: [250, 750, 2000, 5000, 12000], level: [5, 8, 12, 18, 25]}
+  rolle:     {wirkung: 0.08,  geld: [250, 750, 2000, 5000, 12000], level: [5, 8, 12, 18, 25]}
+  griff:     {wirkung: 0.015, geld: [300, 900, 2500, 6000, 15000], level: [5, 8, 12, 18, 25]}
+  koeder:    {wirkung: 0.08,  geld: [500, 1500, 4000, 10000, 25000], level: [8, 12, 18, 25, 30]}
+  haken:     {wirkung: 0.02,  geld: [400, 1200, 3000, 8000, 20000], level: [5, 10, 15, 20, 30]}
+  lockstoff: {wirkung: 0.07,  geld: [300, 900, 2500, 6000, 15000], level: [5, 8, 12, 18, 25]}

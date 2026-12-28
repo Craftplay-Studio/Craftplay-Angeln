@@ -8,3 +8,4 @@
 - Stabil halten: Fischkennungen, PDC-Schlüssel in `FishItems` und `Rods`, Format der Dateien in `spieler/`.
 - `fish/`, `game/ReelGame`, `event/Contest` und `event/ContestSettings` bleiben ohne Serverzugriff, damit sie testbar sind.
 - `run/` (Testserver) und `work/` werden nicht committet.
+- Neue Einträge in `config.yml`, `event.yml` und `nachrichten.yml` ergänzt `FileUpdater` in vorhandenen Dateien. Ändert ein Text oder Wert seine Bedeutung, braucht er einen neuen Schlüssel, sonst bleibt der alte stehen. Abschnitte mit frei wählbaren Einträgen gehören in `AngelnPlugin.FREE_SECTIONS`.
