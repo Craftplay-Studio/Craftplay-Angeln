@@ -1,0 +1,194 @@
+# Alle eigenen Fischarten. Vanilla-Fische sind hier nicht enthalten und bleiben unverändert.
+# gebiet: Eintrag aus gebiete.yml     seltenheit: Eintrag aus config.yml
+# cm: [kleinste, größte] Länge        kg: Gewicht bei größter Länge
+# preis: Grundpreis (mittlere Größe, 1 Stern)
+# modell: Aussehen, z. B. cod, salmon, tropical_fish, pufferfish oder ein Modell
+#         aus dem Resourcepack wie craftplay:goldforelle
+# zeit: tag oder nacht (weglassen = immer)
+# biome: nur in diesen Biomen des Gebiets (weglassen = im ganzen Gebiet)
+# Die Kennung vorne nach dem Livegang nicht mehr ändern, daran hängen Lexikon und Items.
+
+fische:
+
+  # --- Flüsse und Küsten ---
+  rotauge: {name: Rotauge, gebiet: fluss, seltenheit: gewoehnlich, cm: [12, 40], kg: 1.2, preis: 7, modell: cod}
+  gruendling: {name: Gründling, gebiet: fluss, seltenheit: gewoehnlich, cm: [6, 18], kg: 0.08, preis: 5, modell: cod}
+  ukelei: {name: Ukelei, gebiet: fluss, seltenheit: gewoehnlich, cm: [8, 22], kg: 0.1, preis: 5, modell: cod}
+  flussbarsch: {name: Flussbarsch, gebiet: fluss, seltenheit: gewoehnlich, cm: [14, 48], kg: 2.2, preis: 10, modell: tropical_fish}
+  doebel: {name: Döbel, gebiet: fluss, seltenheit: gewoehnlich, cm: [20, 65], kg: 4, preis: 11, modell: cod}
+  bachforelle: {name: Bachforelle, gebiet: fluss, seltenheit: ungewoehnlich, cm: [18, 70], kg: 5, preis: 22, modell: salmon}
+  barbe: {name: Barbe, gebiet: fluss, seltenheit: ungewoehnlich, cm: [25, 90], kg: 9, preis: 25, modell: cod}
+  aesche: {name: Äsche, gebiet: fluss, seltenheit: ungewoehnlich, cm: [20, 55], kg: 2, preis: 28, modell: salmon}
+  zander: {name: Zander, gebiet: fluss, seltenheit: selten, cm: [35, 110], kg: 14, preis: 75, modell: cod, zeit: nacht}
+  goldforelle: {name: Goldforelle, gebiet: fluss, seltenheit: selten, cm: [25, 80], kg: 7, preis: 95, modell: salmon, zeit: tag}
+  flussaal: {name: Europäischer Aal, gebiet: fluss, seltenheit: episch, cm: [40, 130], kg: 5.5, preis: 210, modell: cod, zeit: nacht}
+  wels: {name: Europäischer Wels, gebiet: fluss, seltenheit: episch, cm: [80, 260], kg: 120, preis: 290, modell: cod}
+  flusskoenig: {name: Flusskönig, gebiet: fluss, seltenheit: legendaer, cm: [120, 220], kg: 85, preis: 850, modell: salmon}
+
+  # --- Wiesenteiche ---
+  karausche: {name: Karausche, gebiet: wiesen, seltenheit: gewoehnlich, cm: [10, 45], kg: 2.5, preis: 7, modell: cod}
+  rotfeder: {name: Rotfeder, gebiet: wiesen, seltenheit: gewoehnlich, cm: [12, 42], kg: 1.6, preis: 8, modell: cod}
+  moderlieschen: {name: Moderlieschen, gebiet: wiesen, seltenheit: gewoehnlich, cm: [4, 11], kg: 0.015, preis: 5, modell: cod}
+  stichling: {name: Dreistachliger Stichling, gebiet: wiesen, seltenheit: gewoehnlich, cm: [3, 9], kg: 0.01, preis: 5, modell: cod}
+  giebel: {name: Giebel, gebiet: wiesen, seltenheit: gewoehnlich, cm: [12, 45], kg: 2.8, preis: 9, modell: cod}
+  schleie: {name: Schleie, gebiet: wiesen, seltenheit: ungewoehnlich, cm: [20, 68], kg: 6, preis: 24, modell: cod}
+  spiegelkarpfen: {name: Spiegelkarpfen, gebiet: wiesen, seltenheit: ungewoehnlich, cm: [30, 105], kg: 28, preis: 32, modell: cod}
+  goldfisch: {name: Goldfisch, gebiet: wiesen, seltenheit: ungewoehnlich, cm: [6, 35], kg: 1, preis: 30, modell: tropical_fish}
+  koi: {name: Koi, gebiet: wiesen, seltenheit: selten, cm: [25, 95], kg: 16, preis: 100, modell: tropical_fish}
+  graskarpfen: {name: Graskarpfen, gebiet: wiesen, seltenheit: selten, cm: [40, 130], kg: 40, preis: 80, modell: cod}
+  bluetenkarpfen: {name: Kirschblütenkarpfen, gebiet: wiesen, seltenheit: episch, cm: [30, 90], kg: 15, preis: 240, modell: tropical_fish, biome: [cherry_grove]}
+  sonnenkoi: {name: Sonnenkoi, gebiet: wiesen, seltenheit: legendaer, cm: [60, 120], kg: 30, preis: 800, modell: tropical_fish, zeit: tag}
+
+  # --- Waldseen ---
+  brachse: {name: Brachse, gebiet: wald, seltenheit: gewoehnlich, cm: [18, 75], kg: 7, preis: 9, modell: cod}
+  guester: {name: Güster, gebiet: wald, seltenheit: gewoehnlich, cm: [12, 38], kg: 1, preis: 7, modell: cod}
+  kaulbarsch: {name: Kaulbarsch, gebiet: wald, seltenheit: gewoehnlich, cm: [7, 25], kg: 0.3, preis: 6, modell: cod}
+  elritze: {name: Elritze, gebiet: wald, seltenheit: gewoehnlich, cm: [4, 13], kg: 0.02, preis: 5, modell: cod}
+  aland: {name: Aland, gebiet: wald, seltenheit: gewoehnlich, cm: [20, 72], kg: 5, preis: 11, modell: cod}
+  hecht: {name: Hecht, gebiet: wald, seltenheit: ungewoehnlich, cm: [35, 140], kg: 25, preis: 38, modell: cod}
+  quappe: {name: Quappe, gebiet: wald, seltenheit: ungewoehnlich, cm: [20, 95], kg: 12, preis: 30, modell: cod, zeit: nacht}
+  schlammpeitzger: {name: Schlammpeitzger, gebiet: wald, seltenheit: ungewoehnlich, cm: [12, 32], kg: 0.2, preis: 26, modell: cod}
+  laubbarsch: {name: Laubbarsch, gebiet: wald, seltenheit: selten, cm: [18, 55], kg: 3, preis: 85, modell: tropical_fish}
+  moosschleie: {name: Moosschleie, gebiet: wald, seltenheit: selten, cm: [22, 70], kg: 7, preis: 90, modell: cod}
+  mondhecht: {name: Mondhecht, gebiet: wald, seltenheit: episch, cm: [60, 150], kg: 30, preis: 260, modell: cod, zeit: nacht}
+  blasskarpfen: {name: Blasskarpfen, gebiet: wald, seltenheit: episch, cm: [35, 100], kg: 22, preis: 300, modell: cod, biome: [pale_garden]}
+  waldgeist: {name: Waldgeist, gebiet: wald, seltenheit: legendaer, cm: [70, 160], kg: 26, preis: 900, modell: salmon, zeit: nacht}
+
+  # --- Sümpfe und Mangroven ---
+  zwergwels: {name: Zwergwels, gebiet: sumpf, seltenheit: gewoehnlich, cm: [12, 45], kg: 2.2, preis: 8, modell: cod}
+  schlammbarsch: {name: Schlammbarsch, gebiet: sumpf, seltenheit: gewoehnlich, cm: [10, 35], kg: 0.8, preis: 7, modell: cod}
+  hundsfisch: {name: Hundsfisch, gebiet: sumpf, seltenheit: gewoehnlich, cm: [5, 14], kg: 0.04, preis: 6, modell: cod}
+  sonnenbarsch: {name: Sonnenbarsch, gebiet: sumpf, seltenheit: gewoehnlich, cm: [8, 32], kg: 0.7, preis: 9, modell: tropical_fish}
+  schlammspringer: {name: Schlammspringer, gebiet: sumpf, seltenheit: ungewoehnlich, cm: [6, 25], kg: 0.15, preis: 28, modell: cod, biome: [mangrove_swamp]}
+  schlangenkopf: {name: Schlangenkopffisch, gebiet: sumpf, seltenheit: ungewoehnlich, cm: [30, 110], kg: 14, preis: 35, modell: cod}
+  schlammfisch: {name: Kahlhecht, gebiet: sumpf, seltenheit: ungewoehnlich, cm: [35, 105], kg: 9.5, preis: 34, modell: cod}
+  schuetzenfisch: {name: Schützenfisch, gebiet: sumpf, seltenheit: selten, cm: [10, 35], kg: 0.8, preis: 80, modell: tropical_fish, biome: [mangrove_swamp]}
+  knochenhecht: {name: Knochenhecht, gebiet: sumpf, seltenheit: selten, cm: [50, 180], kg: 40, preis: 105, modell: cod}
+  sumpfaal: {name: Sumpfaal, gebiet: sumpf, seltenheit: selten, cm: [40, 115], kg: 4, preis: 90, modell: cod, zeit: nacht}
+  alligatorhecht: {name: Alligatorhecht, gebiet: sumpf, seltenheit: episch, cm: [100, 300], kg: 140, preis: 320, modell: cod}
+  irrlichtwels: {name: Irrlichtwels, gebiet: sumpf, seltenheit: legendaer, cm: [90, 210], kg: 75, preis: 950, modell: cod, zeit: nacht}
+
+  # --- Dschungelströme ---
+  guppy: {name: Guppy, gebiet: dschungel, seltenheit: gewoehnlich, cm: [2, 6], kg: 0.002, preis: 7, modell: tropical_fish}
+  neonsalmler: {name: Neonsalmler, gebiet: dschungel, seltenheit: gewoehnlich, cm: [2, 4.5], kg: 0.001, preis: 8, modell: tropical_fish}
+  skalar: {name: Skalar, gebiet: dschungel, seltenheit: gewoehnlich, cm: [6, 16], kg: 0.15, preis: 11, modell: tropical_fish}
+  beilbauchfisch: {name: Beilbauchfisch, gebiet: dschungel, seltenheit: gewoehnlich, cm: [3, 9], kg: 0.01, preis: 8, modell: cod}
+  antennenwels: {name: Antennenwels, gebiet: dschungel, seltenheit: ungewoehnlich, cm: [6, 16], kg: 0.1, preis: 24, modell: cod}
+  diskus: {name: Diskusfisch, gebiet: dschungel, seltenheit: ungewoehnlich, cm: [8, 22], kg: 0.4, preis: 38, modell: tropical_fish}
+  piranha: {name: Roter Piranha, gebiet: dschungel, seltenheit: ungewoehnlich, cm: [14, 50], kg: 3.9, preis: 36, modell: tropical_fish}
+  tigersalmler: {name: Tigersalmler, gebiet: dschungel, seltenheit: selten, cm: [35, 105], kg: 15, preis: 110, modell: cod}
+  zitteraal: {name: Zitteraal, gebiet: dschungel, seltenheit: selten, cm: [80, 250], kg: 20, preis: 120, modell: cod, zeit: nacht}
+  pfauenbarsch: {name: Pfauenbarsch, gebiet: dschungel, seltenheit: selten, cm: [30, 100], kg: 12, preis: 105, modell: tropical_fish}
+  arowana: {name: Silber-Arowana, gebiet: dschungel, seltenheit: episch, cm: [50, 120], kg: 6, preis: 280, modell: salmon}
+  arapaima: {name: Arapaima, gebiet: dschungel, seltenheit: episch, cm: [120, 300], kg: 200, preis: 390, modell: salmon}
+  smaragdarowana: {name: Smaragd-Arowana, gebiet: dschungel, seltenheit: legendaer, cm: [80, 140], kg: 10, preis: 1050, modell: tropical_fish}
+
+  # --- Bergseen und Taiga ---
+  bachsaibling: {name: Bachsaibling, gebiet: gebirge, seltenheit: gewoehnlich, cm: [15, 55], kg: 3, preis: 11, modell: salmon}
+  regenbogenforelle: {name: Regenbogenforelle, gebiet: gebirge, seltenheit: gewoehnlich, cm: [20, 80], kg: 9, preis: 13, modell: salmon}
+  kleine_maraene: {name: Kleine Maräne, gebiet: gebirge, seltenheit: gewoehnlich, cm: [10, 32], kg: 0.3, preis: 8, modell: cod}
+  groppe: {name: Groppe, gebiet: gebirge, seltenheit: gewoehnlich, cm: [5, 16], kg: 0.06, preis: 6, modell: cod}
+  renke: {name: Renke, gebiet: gebirge, seltenheit: ungewoehnlich, cm: [20, 70], kg: 5, preis: 24, modell: cod}
+  seeforelle: {name: Seeforelle, gebiet: gebirge, seltenheit: ungewoehnlich, cm: [35, 130], kg: 28, preis: 38, modell: salmon}
+  nase: {name: Nase, gebiet: gebirge, seltenheit: ungewoehnlich, cm: [20, 55], kg: 2, preis: 20, modell: cod}
+  huchen: {name: Huchen, gebiet: gebirge, seltenheit: selten, cm: [60, 150], kg: 45, preis: 115, modell: salmon}
+  marmorforelle: {name: Marmorforelle, gebiet: gebirge, seltenheit: selten, cm: [30, 120], kg: 20, preis: 105, modell: salmon}
+  stoer: {name: Sterlet, gebiet: gebirge, seltenheit: selten, cm: [40, 120], kg: 15, preis: 120, modell: cod}
+  kristallsaibling: {name: Kristallsaibling, gebiet: gebirge, seltenheit: episch, cm: [30, 90], kg: 11, preis: 300, modell: salmon}
+  gipfelhuchen: {name: Gipfelhuchen, gebiet: gebirge, seltenheit: legendaer, cm: [110, 190], kg: 60, preis: 980, modell: salmon}
+
+  # --- Wüste, Savanne und Tafelberge ---
+  tilapia: {name: Nil-Tilapia, gebiet: trocken, seltenheit: gewoehnlich, cm: [12, 60], kg: 4.3, preis: 9, modell: cod}
+  wuestenkaerpfling: {name: Wüstenkärpfling, gebiet: trocken, seltenheit: gewoehnlich, cm: [2, 8], kg: 0.01, preis: 8, modell: cod}
+  fiederbartwels: {name: Fiederbartwels, gebiet: trocken, seltenheit: gewoehnlich, cm: [8, 30], kg: 0.4, preis: 9, modell: cod}
+  savannenbarbe: {name: Savannenbarbe, gebiet: trocken, seltenheit: gewoehnlich, cm: [12, 45], kg: 1.5, preis: 10, modell: cod}
+  killifisch: {name: Prachtkärpfling, gebiet: trocken, seltenheit: ungewoehnlich, cm: [3, 10], kg: 0.01, preis: 27, modell: tropical_fish}
+  raubwels: {name: Afrikanischer Raubwels, gebiet: trocken, seltenheit: ungewoehnlich, cm: [35, 150], kg: 50, preis: 34, modell: cod}
+  lungenfisch: {name: Lungenfisch, gebiet: trocken, seltenheit: ungewoehnlich, cm: [35, 125], kg: 14, preis: 36, modell: cod}
+  nilbarsch: {name: Nilbarsch, gebiet: trocken, seltenheit: selten, cm: [60, 200], kg: 180, preis: 115, modell: cod}
+  flosselhecht: {name: Flösselhecht, gebiet: trocken, seltenheit: selten, cm: [25, 90], kg: 5, preis: 95, modell: cod, zeit: nacht}
+  tigerfisch: {name: Goliath-Tigerfisch, gebiet: trocken, seltenheit: episch, cm: [60, 150], kg: 50, preis: 330, modell: salmon}
+  sandwels: {name: Dünenwels, gebiet: trocken, seltenheit: episch, cm: [50, 140], kg: 32, preis: 270, modell: cod, biome: [desert]}
+  pharaonenbarsch: {name: Pharaonenbarsch, gebiet: trocken, seltenheit: legendaer, cm: [90, 200], kg: 170, preis: 1000, modell: tropical_fish, zeit: tag}
+
+  # --- Eisgewässer ---
+  stint: {name: Stint, gebiet: eis, seltenheit: gewoehnlich, cm: [8, 28], kg: 0.15, preis: 7, modell: cod}
+  polardorsch: {name: Polardorsch, gebiet: eis, seltenheit: gewoehnlich, cm: [12, 38], kg: 0.5, preis: 9, modell: cod}
+  lodde: {name: Lodde, gebiet: eis, seltenheit: gewoehnlich, cm: [8, 22], kg: 0.05, preis: 6, modell: cod}
+  grauer_saibling: {name: Seesaibling, gebiet: eis, seltenheit: gewoehnlich, cm: [18, 70], kg: 6, preis: 14, modell: salmon}
+  eisfisch: {name: Eisfisch, gebiet: eis, seltenheit: ungewoehnlich, cm: [20, 65], kg: 2.5, preis: 34, modell: cod}
+  nelma: {name: Weißlachs, gebiet: eis, seltenheit: ungewoehnlich, cm: [45, 140], kg: 35, preis: 38, modell: salmon}
+  schwarzer_heilbutt: {name: Schwarzer Heilbutt, gebiet: eis, seltenheit: ungewoehnlich, cm: [40, 115], kg: 18, preis: 40, modell: cod}
+  wolfsfisch: {name: Gestreifter Seewolf, gebiet: eis, seltenheit: selten, cm: [50, 150], kg: 24, preis: 110, modell: cod}
+  nordlichtlachs: {name: Nordlichtlachs, gebiet: eis, seltenheit: selten, cm: [45, 120], kg: 22, preis: 120, modell: salmon, zeit: nacht}
+  groenlandhai: {name: Grönlandhai, gebiet: eis, seltenheit: episch, cm: [240, 620], kg: 900, preis: 400, modell: cod}
+  frostlachs: {name: Frostlachs, gebiet: eis, seltenheit: episch, cm: [50, 130], kg: 25, preis: 310, modell: salmon}
+  eisdrache: {name: Eisdrachenfisch, gebiet: eis, seltenheit: legendaer, cm: [90, 210], kg: 48, preis: 1150, modell: salmon}
+
+  # --- Offener Ozean ---
+  hering: {name: Hering, gebiet: ozean, seltenheit: gewoehnlich, cm: [12, 42], kg: 0.9, preis: 7, modell: cod}
+  makrele: {name: Makrele, gebiet: ozean, seltenheit: gewoehnlich, cm: [18, 60], kg: 3, preis: 10, modell: cod}
+  sardine: {name: Sardine, gebiet: ozean, seltenheit: gewoehnlich, cm: [8, 25], kg: 0.15, preis: 5, modell: cod}
+  schellfisch: {name: Schellfisch, gebiet: ozean, seltenheit: gewoehnlich, cm: [25, 100], kg: 15, preis: 13, modell: cod}
+  scholle: {name: Scholle, gebiet: ozean, seltenheit: gewoehnlich, cm: [18, 90], kg: 6.5, preis: 12, modell: cod}
+  wolfsbarsch: {name: Wolfsbarsch, gebiet: ozean, seltenheit: ungewoehnlich, cm: [30, 100], kg: 11, preis: 34, modell: cod}
+  hornhecht: {name: Hornhecht, gebiet: ozean, seltenheit: ungewoehnlich, cm: [40, 95], kg: 1.3, preis: 26, modell: cod}
+  goldmakrele: {name: Goldmakrele, gebiet: ozean, seltenheit: selten, cm: [50, 180], kg: 35, preis: 105, modell: tropical_fish}
+  steinbutt: {name: Steinbutt, gebiet: ozean, seltenheit: selten, cm: [30, 100], kg: 24, preis: 110, modell: cod}
+  blauflossenthun: {name: Blauflossen-Thunfisch, gebiet: ozean, seltenheit: episch, cm: [120, 330], kg: 600, preis: 380, modell: cod}
+  schwertfisch: {name: Schwertfisch, gebiet: ozean, seltenheit: episch, cm: [150, 440], kg: 530, preis: 390, modell: cod}
+  blauhai: {name: Blauhai, gebiet: ozean, seltenheit: episch, cm: [150, 380], kg: 200, preis: 350, modell: cod, zeit: nacht}
+  marlin: {name: Blauer Marlin, gebiet: ozean, seltenheit: legendaer, cm: [220, 500], kg: 800, preis: 1200, modell: salmon}
+
+  # --- Korallenmeer ---
+  clownfisch: {name: Orange-Clownfisch, gebiet: korallen, seltenheit: gewoehnlich, cm: [4, 11], kg: 0.03, preis: 10, modell: tropical_fish}
+  doktorfisch: {name: Palettendoktorfisch, gebiet: korallen, seltenheit: gewoehnlich, cm: [8, 31], kg: 0.6, preis: 11, modell: tropical_fish}
+  falterfisch: {name: Falterfisch, gebiet: korallen, seltenheit: gewoehnlich, cm: [7, 23], kg: 0.3, preis: 10, modell: tropical_fish}
+  riffbarsch: {name: Preußenfisch, gebiet: korallen, seltenheit: gewoehnlich, cm: [3, 10], kg: 0.03, preis: 9, modell: tropical_fish}
+  papageifisch: {name: Papageifisch, gebiet: korallen, seltenheit: ungewoehnlich, cm: [20, 75], kg: 7, preis: 35, modell: tropical_fish}
+  kaiserfisch: {name: Imperator-Kaiserfisch, gebiet: korallen, seltenheit: ungewoehnlich, cm: [12, 40], kg: 1.4, preis: 38, modell: tropical_fish}
+  igelfisch: {name: Igelfisch, gebiet: korallen, seltenheit: ungewoehnlich, cm: [12, 50], kg: 2.8, preis: 32, modell: pufferfish}
+  feuerfisch: {name: Rotfeuerfisch, gebiet: korallen, seltenheit: selten, cm: [14, 45], kg: 1.2, preis: 110, modell: tropical_fish, zeit: nacht}
+  steinfisch: {name: Steinfisch, gebiet: korallen, seltenheit: selten, cm: [14, 40], kg: 2.4, preis: 100, modell: pufferfish}
+  barrakuda: {name: Großer Barrakuda, gebiet: korallen, seltenheit: selten, cm: [50, 180], kg: 45, preis: 118, modell: cod}
+  napoleon: {name: Napoleon-Lippfisch, gebiet: korallen, seltenheit: episch, cm: [70, 220], kg: 185, preis: 360, modell: tropical_fish}
+  mandarinfisch: {name: Mandarinfisch, gebiet: korallen, seltenheit: episch, cm: [3, 8], kg: 0.01, preis: 320, modell: tropical_fish}
+  regenbogenkaiser: {name: Regenbogenkaiser, gebiet: korallen, seltenheit: legendaer, cm: [40, 90], kg: 14, preis: 1100, modell: tropical_fish}
+
+  # --- Tiefsee ---
+  laternenfisch: {name: Laternenfisch, gebiet: tiefsee, seltenheit: gewoehnlich, cm: [4, 15], kg: 0.03, preis: 12, modell: cod}
+  silberbeil: {name: Silberbeilfisch, gebiet: tiefsee, seltenheit: gewoehnlich, cm: [3, 12], kg: 0.02, preis: 12, modell: cod}
+  grenadier: {name: Grenadierfisch, gebiet: tiefsee, seltenheit: gewoehnlich, cm: [30, 100], kg: 4, preis: 15, modell: cod}
+  rotbarsch: {name: Rotbarsch, gebiet: tiefsee, seltenheit: gewoehnlich, cm: [20, 70], kg: 6, preis: 15, modell: tropical_fish}
+  borstenmaul: {name: Borstenmaul, gebiet: tiefsee, seltenheit: ungewoehnlich, cm: [3, 9], kg: 0.005, preis: 30, modell: cod}
+  seeteufel: {name: Seeteufel, gebiet: tiefsee, seltenheit: ungewoehnlich, cm: [40, 170], kg: 45, preis: 40, modell: cod}
+  kaiserbarsch: {name: Granatbarsch, gebiet: tiefsee, seltenheit: ungewoehnlich, cm: [25, 75], kg: 7, preis: 40, modell: tropical_fish}
+  viperfisch: {name: Viperfisch, gebiet: tiefsee, seltenheit: selten, cm: [12, 35], kg: 0.1, preis: 115, modell: cod, zeit: nacht}
+  pelikanaal: {name: Pelikanaal, gebiet: tiefsee, seltenheit: selten, cm: [30, 90], kg: 1, preis: 118, modell: cod}
+  anglerfisch: {name: Tiefsee-Anglerfisch, gebiet: tiefsee, seltenheit: episch, cm: [20, 120], kg: 20, preis: 380, modell: pufferfish}
+  riemenfisch: {name: Riemenfisch, gebiet: tiefsee, seltenheit: episch, cm: [250, 800], kg: 250, preis: 400, modell: cod}
+  quastenflosser: {name: Quastenflosser, gebiet: tiefsee, seltenheit: legendaer, cm: [90, 200], kg: 95, preis: 1300, modell: cod}
+  abyssleuchter: {name: Abyss-Leuchter, gebiet: tiefsee, seltenheit: legendaer, cm: [80, 180], kg: 60, preis: 1400, modell: pufferfish, zeit: nacht}
+
+  # --- Höhlengewässer ---
+  hoehlensalmler: {name: Blinder Höhlensalmler, gebiet: hoehlen, seltenheit: gewoehnlich, cm: [4, 12], kg: 0.03, preis: 12, modell: cod}
+  grottenbarbe: {name: Grottenbarbe, gebiet: hoehlen, seltenheit: gewoehnlich, cm: [5, 18], kg: 0.08, preis: 11, modell: cod}
+  steinschmerle: {name: Steinschmerle, gebiet: hoehlen, seltenheit: gewoehnlich, cm: [6, 18], kg: 0.05, preis: 10, modell: cod}
+  tropfsteinwels: {name: Tropfsteinwels, gebiet: hoehlen, seltenheit: ungewoehnlich, cm: [10, 45], kg: 1, preis: 32, modell: cod, biome: [dripstone_caves]}
+  leuchtbeerenbarsch: {name: Leuchtbeerenbarsch, gebiet: hoehlen, seltenheit: ungewoehnlich, cm: [12, 40], kg: 1.2, preis: 36, modell: tropical_fish, biome: [lush_caves]}
+  blindaal: {name: Blindaal, gebiet: hoehlen, seltenheit: ungewoehnlich, cm: [20, 75], kg: 1.4, preis: 34, modell: cod}
+  kristallfisch: {name: Amethystfisch, gebiet: hoehlen, seltenheit: selten, cm: [12, 45], kg: 1.5, preis: 118, modell: tropical_fish}
+  erzkarpfen: {name: Erzkarpfen, gebiet: hoehlen, seltenheit: selten, cm: [25, 80], kg: 18, preis: 120, modell: cod}
+  schwefelgrundel: {name: Schwefelgrundel, gebiet: hoehlen, seltenheit: selten, cm: [6, 25], kg: 0.3, preis: 105, modell: tropical_fish, biome: [sulfur_caves]}
+  sculkflosser: {name: Sculkflosser, gebiet: hoehlen, seltenheit: episch, cm: [40, 120], kg: 14, preis: 390, modell: cod, biome: [deep_dark]}
+  magmawels: {name: Magmawels, gebiet: hoehlen, seltenheit: episch, cm: [60, 160], kg: 48, preis: 350, modell: salmon}
+  urzeitfisch: {name: Urzeitfisch, gebiet: hoehlen, seltenheit: legendaer, cm: [80, 220], kg: 130, preis: 1350, modell: cod}
+
+  # --- Pilzinsel-Lagunen ---
+  sporengrundel: {name: Sporengrundel, gebiet: pilz, seltenheit: gewoehnlich, cm: [4, 14], kg: 0.05, preis: 13, modell: cod}
+  myzelkarpfen: {name: Myzelkarpfen, gebiet: pilz, seltenheit: gewoehnlich, cm: [15, 60], kg: 4, preis: 15, modell: cod}
+  kappenbarsch: {name: Kappenbarsch, gebiet: pilz, seltenheit: ungewoehnlich, cm: [12, 45], kg: 1.6, preis: 38, modell: tropical_fish}
+  morchelwels: {name: Morchelwels, gebiet: pilz, seltenheit: ungewoehnlich, cm: [25, 90], kg: 8, preis: 40, modell: cod}
+  fliegenpilzfisch: {name: Fliegenpilzfisch, gebiet: pilz, seltenheit: selten, cm: [10, 35], kg: 1, preis: 120, modell: pufferfish}
+  leuchtsporenaal: {name: Leuchtsporenaal, gebiet: pilz, seltenheit: episch, cm: [40, 130], kg: 5, preis: 390, modell: cod, zeit: nacht}
+  myzelkoenig: {name: Myzelkönig, gebiet: pilz, seltenheit: legendaer, cm: [80, 170], kg: 55, preis: 1450, modell: tropical_fish}

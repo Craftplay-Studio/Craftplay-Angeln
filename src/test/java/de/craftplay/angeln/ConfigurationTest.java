@@ -1,0 +1,163 @@
+package de.craftplay.angeln;
+
+import de.craftplay.angeln.fish.Area;
+import de.craftplay.angeln.fish.Catalog;
+import de.craftplay.angeln.fish.Catch;
+import de.craftplay.angeln.fish.CatchRoller;
+import de.craftplay.angeln.fish.Species;
+import de.craftplay.angeln.player.PlayerData;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.junit.jupiter.api.Test;
+
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class ConfigurationTest {
+    private static final Path RESOURCES = Path.of("src/main/resources");
+
+    static YamlConfiguration yaml(String name) throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.load(new File(RESOURCES.toFile(), name));
+        return yaml;
+    }
+
+    static Catalog catalog() throws Exception {
+        return new Catalog(yaml("config.yml"), yaml("gebiete.yml"), yaml("fische.yml"));
+    }
+
+    @Test
+    void bundledFilesAreValid() throws Exception {
+        Catalog catalog = catalog();
+        Settings settings = Settings.read(yaml("config.yml"), catalog);
+        assertEquals(157, catalog.species().size());
+        assertEquals("legendaer", settings.announceFrom().id());
+        assertEquals(6, settings.upgrades().size());
+        assertEquals(catalog.species().size(), catalog.species().stream().map(Species::name).distinct().count(), "doppelte Namen");
+        for (Area area : catalog.areas()) {
+            assertEquals(5, catalog.speciesIn(area).stream().map(Species::rarity).distinct().count(), area.id());
+        }
+    }
+
+    @Test
+    void rarerFishAreAlwaysMoreExpensive() throws Exception {
+        Catalog catalog = catalog();
+        for (Area area : catalog.areas()) {
+            Map<Integer, List<Double>> prices = catalog.speciesIn(area).stream()
+                    .collect(Collectors.groupingBy(s -> s.rarity().rank(), Collectors.mapping(Species::price, Collectors.toList())));
+            for (int rank = 1; rank < 5; rank++) {
+                double below = prices.get(rank - 1).stream().max(Double::compare).orElseThrow();
+                double above = prices.get(rank).stream().min(Double::compare).orElseThrow();
+                assertTrue(above > below, area.id() + " Stufe " + rank);
+            }
+        }
+    }
+
+    @Test
+    void biomesMapToAreas() throws Exception {
+        Catalog catalog = catalog();
+        assertEquals("fluss", catalog.areaFor("minecraft:river", false).id());
+        assertEquals("korallen", catalog.areaFor("minecraft:warm_ocean", false).id());
+        assertEquals("tiefsee", catalog.areaFor("terralith:deep_ocean_trench", false).id());
+        assertEquals("dschungel", catalog.areaFor("terralith:amethyst_rainforest", false).id());
+        assertEquals("fluss", catalog.areaFor("andere:unbekannt", false).id());
+        assertEquals("hoehlen", catalog.areaFor("minecraft:plains", true).id());
+    }
+
+    @Test
+    void everySpeciesCanBeCaughtAndLuckHelps() throws Exception {
+        Catalog catalog = catalog();
+        Random random = new Random(1);
+        for (Species species : catalog.species()) {
+            String biome = Stream.concat(species.biomes().stream(), species.area().biomes().stream()).findFirst().orElseThrow();
+            boolean day = species.time() != Species.Time.NACHT;
+            assertTrue(IntStream.range(0, 40_000).anyMatch(i ->
+                    catalog.pick(biome, false, day, 0, random).orElseThrow() == species), species.id());
+        }
+        assertTrue(legendaryShare(catalog, 0.55) > 3 * legendaryShare(catalog, 0));
+    }
+
+    private static double legendaryShare(Catalog catalog, double luck) {
+        Random random = new Random(2);
+        return IntStream.range(0, 50_000).filter(i ->
+                catalog.pick("river", false, true, luck, random).orElseThrow().rarity().rank() == 4).count() / 50_000.0;
+    }
+
+    @Test
+    void rolledFishStayInRangeAndPriceFollowsQuality() throws Exception {
+        Random random = new Random(3);
+        List<Double> stars = List.of(1.0, 1.25, 1.5, 2.0, 3.0);
+        for (Species species : catalog().species()) {
+            for (int i = 0; i < 200; i++) {
+                Catch fish = CatchRoller.roll(species, random.nextDouble(), 0.1, new UUID(0, 1), random);
+                assertTrue(fish.cm() >= species.minCm() - 0.5 && fish.cm() <= species.maxCm() + 0.5, species.id());
+                assertTrue(fish.kg() > 0 && fish.kg() <= species.maxKg() * 1.1, species.id());
+                assertTrue(fish.stars() >= 1 && fish.stars() <= 5);
+            }
+            Catch low = new Catch(species, species.minCm(), 1, 1, new UUID(0, 1));
+            Catch high = new Catch(species, species.maxCm(), 1, 5, new UUID(0, 1));
+            assertTrue(CatchRoller.price(high, 1, stars) > CatchRoller.price(low, 1, stars));
+        }
+    }
+
+    @Test
+    void brokenFishFileNamesTheProblem() throws Exception {
+        YamlConfiguration fish = yaml("fische.yml");
+        fish.set("fische.wels.gebiet", "mond");
+        fish.set("fische.hering.cm", List.of(5));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> new Catalog(yaml("config.yml"), yaml("gebiete.yml"), fish));
+        assertTrue(error.getMessage().contains("fische.wels") && error.getMessage().contains("fische.hering"));
+    }
+
+    @Test
+    void playerDataSurvivesSaving() throws Exception {
+        Catalog catalog = catalog();
+        Species species = catalog.species("goldforelle");
+        PlayerData data = new PlayerData();
+        assertFalse(data.addCatch(new Catch(species, 62, 3, 3, new UUID(0, 1))), "erster Fang ist kein gebrochener Rekord");
+        assertTrue(data.addCatch(new Catch(species, 70, 4, 2, new UUID(0, 1))));
+        data.enter(new Catch(species, 62, 3, 3, new UUID(0, 1)));
+        data.claim(species.area());
+        YamlConfiguration loaded = new YamlConfiguration();
+        loaded.loadFromString(data.toYaml().saveToString());
+        PlayerData copy = PlayerData.fromYaml(loaded);
+        assertEquals(new PlayerData.Entry(2, 70, 4, 3, true), copy.entry("goldforelle"));
+        assertTrue(copy.claimed(species.area()));
+        assertEquals(1, copy.entered(catalog, species.area()));
+        assertFalse(copy.complete(catalog, species.area()));
+    }
+
+    /** Jeder feste Textschlüssel aus dem Code muss in der nachrichten.yml stehen. */
+    @Test
+    void allTextKeysExist() throws Exception {
+        YamlConfiguration texts = yaml("nachrichten.yml");
+        Pattern call = Pattern.compile("(?:\\.send\\([^\"]*?|\\.get\\(|\\.lines\\(|\\bget\\()\"([a-z]+(?:[.-][a-z]+)*)\"(?!\\s*\\+)");
+        int found = 0;
+        try (Stream<Path> files = Files.walk(Path.of("src/main/java"))) {
+            for (Path file : files.filter(f -> f.toString().endsWith(".java")).toList()) {
+                Matcher matcher = call.matcher(Files.readString(file));
+                while (matcher.find()) {
+                    found++;
+                    assertTrue(texts.contains(matcher.group(1)), file.getFileName() + ": " + matcher.group(1));
+                }
+            }
+        }
+        assertTrue(found > 50, "nur " + found + " Schlüssel gefunden");
+        for (String key : List.of("menue.gebiet.eingetragen", "menue.gebiet.gefangen", "menue.gebiet.unbekannt",
+                "menue.gebiet.belohnung.offen", "menue.gebiet.belohnung.bereit", "menue.gebiet.belohnung.abgeholt",
+                "minispiel.leiste-leicht", "minispiel.leiste-mittel", "minispiel.leiste-stark",
+                "zeit.immer", "zeit.tag", "zeit.nacht")) assertTrue(texts.contains(key), key);
+    }
+}

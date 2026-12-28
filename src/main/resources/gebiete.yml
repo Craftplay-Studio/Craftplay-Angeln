@@ -1,0 +1,89 @@
+# Gebiete des Fischlexikons.
+# biome: genaue Biome. stichworte: für Biome eigener Weltgeneratoren, wenn der
+# Biomname eines dieser Wörter enthält. unterirdisch: gilt zusätzlich unter Y 50
+# ohne Himmelslicht. belohnung: einmalig, wenn alle Arten eingetragen sind.
+# In den Befehlen wird %spieler% ersetzt; sie laufen über die Konsole.
+
+# Gebiet für Biome, die nirgends passen
+standard-gebiet: fluss
+
+gebiete:
+  hoehlen:
+    name: Höhlengewässer
+    symbol: pointed_dripstone
+    unterirdisch: true
+    biome: [lush_caves, dripstone_caves, deep_dark, sulfur_caves]
+    stichworte: [cave, cavern]
+    belohnung: {geld: 6000, erfahrung: 1200, befehle: []}
+  fluss:
+    name: Flüsse und Küsten
+    symbol: water_bucket
+    biome: [river, beach, stony_shore]
+    stichworte: [river, beach, shore]
+    belohnung: {geld: 3000, erfahrung: 600, befehle: []}
+  wiesen:
+    name: Wiesenteiche
+    symbol: sunflower
+    biome: [plains, sunflower_plains, meadow, cherry_grove]
+    stichworte: [plain, meadow, field, cherry]
+    belohnung: {geld: 3000, erfahrung: 600, befehle: []}
+  dschungel:
+    name: Dschungelströme
+    symbol: jungle_sapling
+    biome: [jungle, sparse_jungle, bamboo_jungle]
+    stichworte: [jungle, tropic, rainforest]
+    belohnung: {geld: 5000, erfahrung: 1000, befehle: []}
+  sumpf:
+    name: Sümpfe und Mangroven
+    symbol: lily_pad
+    biome: [swamp, mangrove_swamp]
+    stichworte: [swamp, marsh, bog, bayou]
+    belohnung: {geld: 4500, erfahrung: 900, befehle: []}
+  eis:
+    name: Eisgewässer
+    symbol: blue_ice
+    biome: [snowy_plains, snowy_beach, snowy_taiga, snowy_slopes, ice_spikes, frozen_river, frozen_ocean, deep_frozen_ocean, grove, frozen_peaks, jagged_peaks]
+    stichworte: [snow, ice, frozen, glacier]
+    belohnung: {geld: 5500, erfahrung: 1100, befehle: []}
+  gebirge:
+    name: Bergseen und Taiga
+    symbol: spruce_sapling
+    biome: [taiga, old_growth_pine_taiga, old_growth_spruce_taiga, windswept_hills, windswept_forest, windswept_gravelly_hills, stony_peaks]
+    stichworte: [taiga, mountain, hill, peak, highland]
+    belohnung: {geld: 4000, erfahrung: 800, befehle: []}
+  trocken:
+    name: Wüste, Savanne und Tafelberge
+    symbol: cactus
+    biome: [desert, savanna, savanna_plateau, windswept_savanna, badlands, eroded_badlands, wooded_badlands]
+    stichworte: [desert, savanna, badland, mesa, dune]
+    belohnung: {geld: 5000, erfahrung: 1000, befehle: []}
+  wald:
+    name: Waldseen
+    symbol: oak_sapling
+    biome: [forest, flower_forest, birch_forest, old_growth_birch_forest, dark_forest, pale_garden, dappled_forest]
+    stichworte: [forest, wood, grove]
+    belohnung: {geld: 3500, erfahrung: 700, befehle: []}
+  korallen:
+    name: Korallenmeer
+    symbol: tube_coral
+    biome: [warm_ocean]
+    stichworte: [warm_ocean, coral, reef]
+    belohnung: {geld: 5500, erfahrung: 1100, befehle: []}
+  tiefsee:
+    name: Tiefsee
+    symbol: prismarine_crystals
+    biome: [deep_ocean, deep_cold_ocean, deep_lukewarm_ocean]
+    stichworte: [deep_ocean, abyss, trench]
+    belohnung: {geld: 8000, erfahrung: 1600, befehle: []}
+  ozean:
+    name: Offener Ozean
+    symbol: heart_of_the_sea
+    biome: [ocean, cold_ocean, lukewarm_ocean]
+    stichworte: [ocean, sea]
+    belohnung: {geld: 5000, erfahrung: 1000, befehle: []}
+  pilz:
+    name: Pilzinsel-Lagunen
+    symbol: red_mushroom
+    biome: [mushroom_fields]
+    stichworte: [mushroom, fungal]
+    belohnung: {geld: 7000, erfahrung: 1400, befehle: []}

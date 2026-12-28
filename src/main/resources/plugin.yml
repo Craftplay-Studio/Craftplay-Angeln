@@ -1,0 +1,30 @@
+name: CraftplayAngeln
+version: '${project.version}'
+main: de.craftplay.angeln.AngelnPlugin
+api-version: '26.3'
+description: Erweitertes Angeln mit eigenen Fischarten, Minispiel, Upgrades und Fischlexikon
+authors: [Craftplay-Studio]
+softdepend: [Vault]
+commands:
+  angeln:
+    description: Hauptmenü und alle Funktionen rund ums Angeln
+    usage: /angeln hilfe
+    permission: craftplayangeln.nutzen
+  fischlexikon:
+    description: Öffnet das Fischlexikon
+    usage: /fischlexikon
+    aliases: [lexikon]
+    permission: craftplayangeln.nutzen
+permissions:
+  craftplayangeln.nutzen:
+    description: Eigene Fische fangen, Menüs und Lexikon benutzen
+    default: true
+  craftplayangeln.verkaufen:
+    description: Fische verkaufen
+    default: true
+  craftplayangeln.upgrade:
+    description: Angel verbessern
+    default: true
+  craftplayangeln.admin:
+    description: Neu laden und Fische vergeben
+    default: op
