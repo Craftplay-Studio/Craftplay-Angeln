@@ -1,6 +1,5 @@
 # Craftplay Angeln - Haupteinstellungen
-# Fischarten stehen in fische.yml, Gebiete und Belohnungen in gebiete.yml,
-# alle Texte in nachrichten.yml. Neu laden mit /angeln reload.
+# Fischarten stehen in fische.yml, alle Texte in nachrichten.yml. Neu laden mit /angeln reload.
 
 angeln:
   # Anteil der Bisse, die normale Vanilla-Beute bringen (Fische, Schätze, Müll).
@@ -10,6 +9,8 @@ angeln:
   gesperrte-welten: []
   # Fänge ab dieser Seltenheit werden auf dem Server angesagt ("" = nie).
   ansage-ab: legendaer
+  # Dieses Biom gilt, wenn ein fremdes Biom keinem Vanilla-Biom zugeordnet werden kann.
+  standard-biom: river
 
 minispiel:
   # titel = große Anzeige in der Bildmitte, actionbar = über der Hotbar
@@ -30,6 +31,14 @@ lexikon:
   fisch-verbrauchen: true
   # Nur selbst gefangene Fische dürfen eingetragen werden.
   nur-eigene-faenge: true
+  # Einmalige Belohnungen, sobald so viel Prozent aller Arten eingetragen sind.
+  # In den Befehlen wird %spieler% ersetzt; sie laufen über die Konsole.
+  belohnungen:
+    '10':  {geld: 2000,  erfahrung: 400,  befehle: []}
+    '25':  {geld: 5000,  erfahrung: 1000, befehle: []}
+    '50':  {geld: 12000, erfahrung: 2000, befehle: []}
+    '75':  {geld: 20000, erfahrung: 3500, befehle: []}
+    '100': {geld: 40000, erfahrung: 6000, befehle: []}
 
 # gewicht: Chance im Verhältnis zu den anderen Seltenheiten
 # schwierigkeit: 0.0 (zahm) bis 1.0 (sehr wild) im Minispiel

@@ -1,7 +1,7 @@
 package de.craftplay.angeln.player;
 
 import de.craftplay.angeln.AngelnPlugin;
-import de.craftplay.angeln.fish.Area;
+import de.craftplay.angeln.Settings;
 import de.craftplay.angeln.fish.Catch;
 import de.craftplay.angeln.fish.Species;
 import org.bukkit.Sound;
@@ -10,7 +10,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Optional;
 
-/** Eintragen von Fischen und Auszahlen der Gebietsbelohnungen. */
+/** Eintragen von Fischen und Auszahlen der Belohnungen. */
 public final class Lexicon {
     private final AngelnPlugin plugin;
 
@@ -61,34 +61,43 @@ public final class Lexicon {
             item.setAmount(item.getAmount() - 1);
             player.getInventory().setItem(slot, item.isEmpty() ? null : item);
         }
+        int ready = readyReward(data);
         data.enter(fish);
         plugin.players().save(player.getUniqueId());
-        Area area = fish.species().area();
         player.playSound(player, Sound.ITEM_BOOK_PAGE_TURN, 1f, 1f);
-        plugin.texts().send(player, "lexikon.eingetragen", "fisch", plugin.items().name(fish.species()), "gebiet", area.name(),
-                "anzahl", data.entered(plugin.catalog(), area), "gesamt", plugin.catalog().speciesIn(area).size());
-        if (data.complete(plugin.catalog(), area) && !data.claimed(area)) {
-            plugin.texts().send(player, "lexikon.gebiet-fertig", "gebiet", area.name());
+        plugin.texts().send(player, "lexikon.eingetragen", "fisch", plugin.items().name(fish.species()),
+                "anzahl", data.entered(plugin.catalog()), "gesamt", plugin.catalog().species().size());
+        if (ready < 0 && readyReward(data) > 0) {
+            plugin.texts().send(player, "lexikon.belohnung-bereit", "prozent", readyReward(data));
         }
     }
 
-    public void claim(Player player, Area area) {
+    /** Kleinste erreichte, noch nicht abgeholte Stufe in Prozent oder -1. */
+    public int readyReward(PlayerData data) {
+        for (int percent : plugin.settings().rewards().keySet()) {
+            if (!data.claimed(percent) && data.reached(plugin.catalog(), percent)) return percent;
+        }
+        return -1;
+    }
+
+    public void claimNext(Player player) {
         PlayerData data = plugin.players().get(player.getUniqueId());
-        if (data.claimed(area) || !data.complete(plugin.catalog(), area)) return;
-        Area.Reward reward = area.reward();
+        int percent = readyReward(data);
+        if (percent < 0) return;
+        Settings.Reward reward = plugin.settings().rewards().get(percent);
         boolean pay = reward.money() > 0 && plugin.economy().available();
         if (pay && !plugin.economy().deposit(player, reward.money())) {
             plugin.texts().send(player, "fehler.zahlung");
             return;
         }
-        data.claim(area);
+        data.claim(percent);
         plugin.players().save(player.getUniqueId());
         player.giveExp(reward.experience());
         for (String command : reward.commands()) {
             plugin.getServer().dispatchCommand(plugin.getServer().getConsoleSender(), command.replace("%spieler%", player.getName()));
         }
         player.playSound(player, Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 1f);
-        plugin.texts().send(player, pay ? "lexikon.belohnung" : "lexikon.belohnung-ohne-geld", "gebiet", area.name(),
+        plugin.texts().send(player, pay ? "lexikon.belohnung" : "lexikon.belohnung-ohne-geld", "prozent", percent,
                 "geld", plugin.economy().format(reward.money()), "erfahrung", reward.experience());
     }
 }

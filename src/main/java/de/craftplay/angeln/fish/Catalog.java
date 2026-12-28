@@ -5,6 +5,7 @@ import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -14,21 +15,24 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 
-/** Alle Seltenheiten, Gebiete und Fischarten. Unveränderlich; bei einem Reload entsteht ein neuer Katalog. */
+/** Alle Seltenheiten und Fischarten. Unveränderlich; bei einem Reload entsteht ein neuer Katalog. */
 public final class Catalog {
+    /** Platzhalter-Biom für Höhlengewässer in Biomen ohne eigene Höhlenfische. */
+    public static final String UNDERGROUND = "unterirdisch";
+
     private final Map<String, Rarity> rarities = new LinkedHashMap<>();
-    private final Map<String, Area> areas = new LinkedHashMap<>();
     private final Map<String, Species> species = new LinkedHashMap<>();
-    private final Area defaultArea;
+    private final Set<String> knownBiomes = new HashSet<>();
+    private final String defaultBiome;
 
     /** @throws IllegalArgumentException mit allen gefundenen Fehlern */
-    public Catalog(ConfigurationSection config, ConfigurationSection areaFile, ConfigurationSection fishFile) {
+    public Catalog(ConfigurationSection config, ConfigurationSection fishFile) {
         List<String> errors = new ArrayList<>();
         each(config, "seltenheiten", errors, (id, s) -> rarities.put(id, readRarity(id, s, rarities.size())));
-        each(areaFile, "gebiete", errors, (id, s) -> areas.put(id, readArea(id, s)));
         each(fishFile, "fische", errors, (id, s) -> species.put(id, readSpecies(id, s)));
-        defaultArea = areas.get(areaFile.getString("standard-gebiet", ""));
-        if (defaultArea == null) errors.add("gebiete.yml: standard-gebiet ist unbekannt");
+        species.values().forEach(fish -> knownBiomes.addAll(fish.biomes()));
+        defaultBiome = normalize(config.getString("angeln.standard-biom", "river"));
+        if (!knownBiomes.contains(defaultBiome)) errors.add("angeln.standard-biom: dort gibt es keine Fische");
         if (!errors.isEmpty()) throw new IllegalArgumentException(String.join("\n", errors));
     }
 
@@ -66,17 +70,7 @@ public final class Catalog {
                 Math.clamp(s.getDouble("schwierigkeit"), 0, 1), Math.max(0, s.getInt("erfahrung")), meal);
     }
 
-    private static Area readArea(String id, ConfigurationSection s) {
-        return new Area(id, s.getString("name", id), s.getString("symbol", "cod"), s.getBoolean("unterirdisch"),
-                biomes(s), s.getStringList("stichworte").stream().map(k -> k.toLowerCase(Locale.ROOT)).toList(),
-                new Area.Reward(Math.max(0, s.getDouble("belohnung.geld")),
-                        Math.max(0, s.getInt("belohnung.erfahrung")),
-                        List.copyOf(s.getStringList("belohnung.befehle"))));
-    }
-
     private Species readSpecies(String id, ConfigurationSection s) {
-        Area area = areas.get(s.getString("gebiet", ""));
-        check(area != null, "gebiet '" + s.getString("gebiet") + "' ist unbekannt");
         Rarity rarity = rarities.get(s.getString("seltenheit", ""));
         check(rarity != null, "seltenheit '" + s.getString("seltenheit") + "' ist unbekannt");
         List<Double> cm = s.getDoubleList("cm");
@@ -85,13 +79,14 @@ public final class Catalog {
         check(s.getDouble("preis") >= 0, "preis darf nicht negativ sein");
         String model = s.getString("modell", "cod");
         check(model.matches("([a-z0-9_.-]+:)?[a-z0-9_./-]+"), "modell '" + model + "' ist ungültig");
+        check(!s.getStringList("biome").isEmpty(), "biome fehlt");
         Species.Time time;
         try {
             time = Species.Time.valueOf(s.getString("zeit", "immer").toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("zeit muss tag, nacht oder immer sein");
         }
-        return new Species(id, s.getString("name", id), area, rarity, cm.get(0), cm.get(1), s.getDouble("kg"),
+        return new Species(id, s.getString("name", id), rarity, cm.get(0), cm.get(1), s.getDouble("kg"),
                 s.getDouble("preis"), model, biomes(s), time);
     }
 
@@ -111,14 +106,17 @@ public final class Catalog {
         return key.startsWith("minecraft:") ? key.substring("minecraft:".length()) : key;
     }
 
-    public Area areaFor(String biome, boolean underground) {
+    /** Ordnet ein beliebiges Biom einem zu, für das es Fische gibt. */
+    public String habitat(String biome, boolean underground) {
         String key = normalize(biome);
-        if (underground) {
-            for (Area area : areas.values()) if (area.underground()) return area;
+        if (!knownBiomes.contains(key)) {
+            key = knownBiomes.stream().filter(key::contains)
+                    .max(Comparator.comparingInt(String::length).thenComparing(Comparator.naturalOrder())).orElse(defaultBiome);
         }
-        for (Area area : areas.values()) if (area.biomes().contains(key)) return area;
-        for (Area area : areas.values()) if (area.keywords().stream().anyMatch(key::contains)) return area;
-        return defaultArea;
+        if (!underground || !knownBiomes.contains(UNDERGROUND)) return key;
+        String habitat = key;
+        boolean caveBiome = species.values().stream().anyMatch(s -> s.livesIn(habitat) && s.livesIn(UNDERGROUND));
+        return caveBiome ? habitat : UNDERGROUND;
     }
 
     /**
@@ -127,12 +125,11 @@ public final class Catalog {
      * @param luck 0 = normal; höhere Werte verschieben die Chance zu selteneren Fischen
      */
     public Optional<Species> pick(String biome, boolean underground, boolean day, double luck, RandomGenerator random) {
-        Area area = areaFor(biome, underground);
-        String key = normalize(biome);
+        String habitat = habitat(biome, underground);
         Map<Rarity, List<Species>> pool = new LinkedHashMap<>();
         double total = 0;
         for (Species s : species.values()) {
-            if (s.area() == area && s.time().matches(day) && s.livesIn(key)) {
+            if (s.time().matches(day) && s.livesIn(habitat)) {
                 pool.computeIfAbsent(s.rarity(), r -> new ArrayList<>()).add(s);
             }
         }
@@ -161,17 +158,5 @@ public final class Catalog {
 
     public Collection<Species> species() {
         return species.values();
-    }
-
-    public List<Species> speciesIn(Area area) {
-        return species.values().stream().filter(s -> s.area() == area).toList();
-    }
-
-    public Collection<Area> areas() {
-        return areas.values();
-    }
-
-    public Area area(String id) {
-        return areas.get(id);
     }
 }

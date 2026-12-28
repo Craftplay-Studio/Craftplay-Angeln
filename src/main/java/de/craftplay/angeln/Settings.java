@@ -5,15 +5,22 @@ import de.craftplay.angeln.fish.Catalog;
 import de.craftplay.angeln.item.Upgrade;
 import org.bukkit.configuration.ConfigurationSection;
 
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
 /** Geprüfte Werte aus der config.yml. */
 public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity announceFrom, boolean actionBar,
                        int maxGameTicks, double difficultyFactor, double priceFactor, List<Double> starFactors,
-                       boolean consumeOnEntry, boolean ownCatchesOnly, Map<Upgrade, UpgradeSettings> upgrades) {
+                       boolean consumeOnEntry, boolean ownCatchesOnly, SortedMap<Integer, Reward> rewards, Map<Upgrade, UpgradeSettings> upgrades) {
+
+    /** Belohnung für einen Anteil eingetragener Arten. */
+    public record Reward(double money, int experience, List<String> commands) {
+    }
 
     public record UpgradeSettings(double effect, List<Double> money, List<Integer> levels) {
         public int maxLevel() {
@@ -44,12 +51,25 @@ public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity an
             }
             upgrades.put(upgrade, new UpgradeSettings(Math.max(0, c.getDouble(path + ".wirkung")), money, levels));
         }
+        SortedMap<Integer, Reward> rewards = new TreeMap<>();
+        ConfigurationSection rewardSection = c.getConfigurationSection("lexikon.belohnungen");
+        if (rewardSection != null) {
+            for (String key : rewardSection.getKeys(false)) {
+                if (!key.matches("[1-9][0-9]?|100")) {
+                    throw new IllegalArgumentException("lexikon.belohnungen." + key + ": muss eine Prozentzahl von 1 bis 100 sein");
+                }
+                rewards.put(Integer.parseInt(key), new Reward(Math.max(0, rewardSection.getDouble(key + ".geld")),
+                        Math.max(0, rewardSection.getInt(key + ".erfahrung")),
+                        List.copyOf(rewardSection.getStringList(key + ".befehle"))));
+            }
+        }
         return new Settings(Math.clamp(c.getDouble("angeln.vanilla-anteil", 0.35), 0, 1),
                 Set.copyOf(c.getStringList("angeln.gesperrte-welten")), announceFrom,
                 "actionbar".equalsIgnoreCase(c.getString("minispiel.anzeige")),
                 Math.max(5, c.getInt("minispiel.zeitlimit-sekunden", 30)) * 20,
                 Math.max(0, c.getDouble("minispiel.schwierigkeit", 1)), priceFactor, stars,
                 c.getBoolean("lexikon.fisch-verbrauchen", true), c.getBoolean("lexikon.nur-eigene-faenge", true),
+                Collections.unmodifiableSortedMap(rewards),
                 upgrades);
     }
 }

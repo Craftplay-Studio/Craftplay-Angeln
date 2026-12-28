@@ -67,7 +67,7 @@ public final class FishItems {
         item.editMeta(meta -> {
             meta.displayName(title(fish));
             meta.lore(plugin.texts().lines("item.beschreibung", "seltenheit", rarity(species.rarity()),
-                    "gebiet", species.area().name(), "kg", Texts.kg(fish.kg()),
+                    "kg", Texts.kg(fish.kg()),
                     "wert", plugin.economy().format(price(fish)),
                     "angler", angler.getName() == null ? "?" : angler.getName()));
             meta.setItemModel(NamespacedKey.fromString(species.model()));

@@ -1,6 +1,5 @@
 package de.craftplay.angeln;
 
-import de.craftplay.angeln.fish.Area;
 import de.craftplay.angeln.fish.Catalog;
 import de.craftplay.angeln.fish.Catch;
 import de.craftplay.angeln.fish.CatchRoller;
@@ -12,9 +11,11 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -34,45 +35,64 @@ class ConfigurationTest {
     }
 
     static Catalog catalog() throws Exception {
-        return new Catalog(yaml("config.yml"), yaml("gebiete.yml"), yaml("fische.yml"));
+        return new Catalog(yaml("config.yml"), yaml("fische.yml"));
     }
 
     @Test
     void bundledFilesAreValid() throws Exception {
         Catalog catalog = catalog();
         Settings settings = Settings.read(yaml("config.yml"), catalog);
-        assertEquals(157, catalog.species().size());
+        assertEquals(158, catalog.species().size());
         assertEquals("legendaer", settings.announceFrom().id());
         assertEquals(6, settings.upgrades().size());
         assertEquals(catalog.species().size(), catalog.species().stream().map(Species::name).distinct().count(), "doppelte Namen");
-        for (Area area : catalog.areas()) {
-            assertEquals(5, catalog.speciesIn(area).stream().map(Species::rarity).distinct().count(), area.id());
+        assertEquals(List.of(10, 25, 50, 75, 100), List.copyOf(settings.rewards().keySet()));
+    }
+
+    /** Jedes Oberwelt-Biom hat alle Seltenheiten; je nach Tageszeit dürfen die seltensten fehlen. */
+    @Test
+    void everyOverworldBiomeHasFish() throws Exception {
+        Catalog catalog = catalog();
+        List<String> others = List.of("BASALT_DELTAS", "CRIMSON_FOREST", "NETHER_WASTES", "SOUL_SAND_VALLEY", "WARPED_FOREST",
+                "END_BARRENS", "END_HIGHLANDS", "END_MIDLANDS", "SMALL_END_ISLANDS", "THE_END", "THE_VOID", "CUSTOM");
+        List<String> biomes = Stream.of(org.bukkit.block.Biome.class.getDeclaredFields())
+                .filter(f -> f.getType() == org.bukkit.block.Biome.class && !others.contains(f.getName()))
+                .map(f -> f.getName().toLowerCase(java.util.Locale.ROOT)).toList();
+        assertTrue(biomes.size() > 50);
+        for (String biome : Stream.concat(biomes.stream(), Stream.of(Catalog.UNDERGROUND)).toList()) {
+            assertEquals(5, catalog.species().stream().filter(s -> s.livesIn(biome)).map(Species::rarity).distinct().count(), biome);
+            for (boolean day : new boolean[]{true, false}) {
+                long rarities = catalog.species().stream().filter(s -> s.livesIn(biome) && s.time().matches(day))
+                        .map(Species::rarity).distinct().count();
+                assertTrue(rarities >= 3, biome + " Tag=" + day + ": " + rarities);
+            }
         }
+        Set<String> known = new HashSet<>(biomes);
+        known.add(Catalog.UNDERGROUND);
+        for (Species species : catalog.species()) assertTrue(known.containsAll(species.biomes()), species.id());
     }
 
     @Test
     void rarerFishAreAlwaysMoreExpensive() throws Exception {
         Catalog catalog = catalog();
-        for (Area area : catalog.areas()) {
-            Map<Integer, List<Double>> prices = catalog.speciesIn(area).stream()
-                    .collect(Collectors.groupingBy(s -> s.rarity().rank(), Collectors.mapping(Species::price, Collectors.toList())));
-            for (int rank = 1; rank < 5; rank++) {
-                double below = prices.get(rank - 1).stream().max(Double::compare).orElseThrow();
-                double above = prices.get(rank).stream().min(Double::compare).orElseThrow();
-                assertTrue(above > below, area.id() + " Stufe " + rank);
-            }
+        Map<Integer, List<Double>> prices = catalog.species().stream()
+                .collect(Collectors.groupingBy(s -> s.rarity().rank(), Collectors.mapping(Species::price, Collectors.toList())));
+        for (int rank = 1; rank < 5; rank++) {
+            double below = prices.get(rank - 1).stream().max(Double::compare).orElseThrow();
+            double above = prices.get(rank).stream().min(Double::compare).orElseThrow();
+            assertTrue(above > below, "Stufe " + rank);
         }
     }
 
     @Test
-    void biomesMapToAreas() throws Exception {
+    void unknownBiomesFindAHabitat() throws Exception {
         Catalog catalog = catalog();
-        assertEquals("fluss", catalog.areaFor("minecraft:river", false).id());
-        assertEquals("korallen", catalog.areaFor("minecraft:warm_ocean", false).id());
-        assertEquals("tiefsee", catalog.areaFor("terralith:deep_ocean_trench", false).id());
-        assertEquals("dschungel", catalog.areaFor("terralith:amethyst_rainforest", false).id());
-        assertEquals("fluss", catalog.areaFor("andere:unbekannt", false).id());
-        assertEquals("hoehlen", catalog.areaFor("minecraft:plains", true).id());
+        assertEquals("river", catalog.habitat("minecraft:river", false));
+        assertEquals("deep_ocean", catalog.habitat("terralith:deep_ocean_trench", false));
+        assertEquals("river", catalog.habitat("andere:unbekannt", false));
+        assertEquals("unterirdisch", catalog.habitat("minecraft:plains", true));
+        assertEquals("deep_dark", catalog.habitat("minecraft:deep_dark", true));
+        assertEquals("plains", catalog.habitat("minecraft:plains", false));
     }
 
     @Test
@@ -80,10 +100,10 @@ class ConfigurationTest {
         Catalog catalog = catalog();
         Random random = new Random(1);
         for (Species species : catalog.species()) {
-            String biome = Stream.concat(species.biomes().stream(), species.area().biomes().stream()).findFirst().orElseThrow();
+            String biome = species.biomes().iterator().next();
             boolean day = species.time() != Species.Time.NACHT;
             assertTrue(IntStream.range(0, 40_000).anyMatch(i ->
-                    catalog.pick(biome, false, day, 0, random).orElseThrow() == species), species.id());
+                    catalog.pick(biome, biome.equals(Catalog.UNDERGROUND), day, 0, random).orElseThrow() == species), species.id());
         }
         assertTrue(legendaryShare(catalog, 0.55) > 3 * legendaryShare(catalog, 0));
     }
@@ -114,10 +134,10 @@ class ConfigurationTest {
     @Test
     void brokenFishFileNamesTheProblem() throws Exception {
         YamlConfiguration fish = yaml("fische.yml");
-        fish.set("fische.wels.gebiet", "mond");
+        fish.set("fische.wels.seltenheit", "mond");
         fish.set("fische.hering.cm", List.of(5));
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new Catalog(yaml("config.yml"), yaml("gebiete.yml"), fish));
+                () -> new Catalog(yaml("config.yml"), fish));
         assertTrue(error.getMessage().contains("fische.wels") && error.getMessage().contains("fische.hering"));
     }
 
@@ -129,14 +149,14 @@ class ConfigurationTest {
         assertFalse(data.addCatch(new Catch(species, 62, 3, 3, new UUID(0, 1))), "erster Fang ist kein gebrochener Rekord");
         assertTrue(data.addCatch(new Catch(species, 70, 4, 2, new UUID(0, 1))));
         data.enter(new Catch(species, 62, 3, 3, new UUID(0, 1)));
-        data.claim(species.area());
+        data.claim(10);
         YamlConfiguration loaded = new YamlConfiguration();
         loaded.loadFromString(data.toYaml().saveToString());
         PlayerData copy = PlayerData.fromYaml(loaded);
         assertEquals(new PlayerData.Entry(2, 70, 4, 3, true), copy.entry("goldforelle"));
-        assertTrue(copy.claimed(species.area()));
-        assertEquals(1, copy.entered(catalog, species.area()));
-        assertFalse(copy.complete(catalog, species.area()));
+        assertTrue(copy.claimed(10));
+        assertEquals(1, copy.entered(catalog));
+        assertFalse(copy.reached(catalog, 1));
     }
 
     /** Jeder feste Textschlüssel aus dem Code muss in der nachrichten.yml stehen. */
@@ -155,8 +175,8 @@ class ConfigurationTest {
             }
         }
         assertTrue(found > 50, "nur " + found + " Schlüssel gefunden");
-        for (String key : List.of("menue.gebiet.eingetragen", "menue.gebiet.gefangen", "menue.gebiet.unbekannt",
-                "menue.gebiet.belohnung.offen", "menue.gebiet.belohnung.bereit", "menue.gebiet.belohnung.abgeholt",
+        for (String key : List.of("menue.lexikon.eingetragen", "menue.lexikon.gefangen", "menue.lexikon.unbekannt",
+                "menue.lexikon.fortschritt.offen", "menue.lexikon.fortschritt.bereit", "menue.lexikon.fortschritt.abgeholt",
                 "minispiel.leiste-leicht", "minispiel.leiste-mittel", "minispiel.leiste-stark",
                 "zeit.immer", "zeit.tag", "zeit.nacht")) assertTrue(texts.contains(key), key);
     }

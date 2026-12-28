@@ -61,7 +61,7 @@ public final class AngelnPlugin extends JavaPlugin {
         }
         getServer().getScheduler().runTaskTimer(this, sessions::tick, 1, 1);
         getServer().getScheduler().runTaskTimer(this, players::saveAll, 1200, 1200);
-        getLogger().info(catalog.species().size() + " Fischarten in " + catalog.areas().size() + " Gebieten geladen.");
+        getLogger().info(catalog.species().size() + " Fischarten geladen.");
     }
 
     @Override
@@ -78,7 +78,7 @@ public final class AngelnPlugin extends JavaPlugin {
      */
     void loadFiles() {
         YamlConfiguration config = read("config.yml", true);
-        Catalog newCatalog = new Catalog(config, read("gebiete.yml", false), read("fische.yml", false));
+        Catalog newCatalog = new Catalog(config, read("fische.yml", false));
         Settings newSettings = Settings.read(config, newCatalog);
         Texts newTexts = new Texts(read("nachrichten.yml", true));
         catalog = newCatalog;

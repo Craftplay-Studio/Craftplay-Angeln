@@ -7,7 +7,6 @@ item:
   name: '<fisch><gray>, <white><cm> cm</white>, <gold><sterne></gold></gray>'
   beschreibung:
     - '<gray>Seltenheit: <seltenheit></gray>'
-    - '<gray>Gebiet: <white><gebiet></white></gray>'
     - '<gray>Gewicht: <white><kg></white></gray>'
     - '<gray>Wert: <gold><wert></gold></gray>'
     - '<gray>Geangelt von <white><angler></white></gray>'
@@ -48,10 +47,10 @@ lexikon:
   kein-fisch: '<red>Halte einen eigenen Fisch in der Hand.</red>'
   fremder-fisch: '<red>Du kannst nur selbst geangelte Fische eintragen.</red>'
   schon-eingetragen: '<gray><fisch> steht schon in deinem Lexikon.</gray>'
-  eingetragen: '<green><fisch> eingetragen. <gebiet>: <anzahl>/<gesamt></green>'
-  gebiet-fertig: '<gold>Gebiet „<gebiet>“ vollständig! Hol dir die Belohnung im Fischlexikon ab.</gold>'
-  belohnung: '<gold>Belohnung für „<gebiet>“: <geld> und <erfahrung> Erfahrung.</gold>'
-  belohnung-ohne-geld: '<gold>Belohnung für „<gebiet>“: <erfahrung> Erfahrung.</gold>'
+  eingetragen: '<green><fisch> eingetragen. Fischlexikon: <anzahl>/<gesamt></green>'
+  belohnung-bereit: '<gold><prozent> % aller Arten eingetragen! Hol dir die Belohnung im Fischlexikon ab.</gold>'
+  belohnung: '<gold>Belohnung für <prozent> % aller Arten: <geld> und <erfahrung> Erfahrung.</gold>'
+  belohnung-ohne-geld: '<gold>Belohnung für <prozent> % aller Arten: <erfahrung> Erfahrung.</gold>'
 
 upgrade:
   keine-angel: '<red>Nimm die Angel in die Haupthand, die du verbessern willst.</red>'
@@ -102,14 +101,8 @@ menue:
       text: ['<gray>So funktioniert das Angeln.</gray>']
   lexikon:
     titel: 'Fischlexikon'
-    gebiet-name: '<aqua><gebiet></aqua>'
-    gebiet: ['<gray>Eingetragen: <white><anzahl>/<gesamt></white></gray>']
-    bereit: '<gold>Belohnung bereit!</gold>'
-    abgeholt: '<green>Vollständig</green>'
-    gesamt: '<gold>Gesamt: <anzahl>/<gesamt></gold>'
-    anleitung: ['<gray>Öffne ein Gebiet und klicke auf eine</gray>', '<gray>leuchtende Art, um sie einzutragen.</gray>']
-  gebiet:
-    titel: '<gebiet>'
+    biome: '<gray>Biome:</gray>'
+    unterirdisch: 'Höhlengewässer'
     unbekannt-name: '<dark_gray>???</dark_gray>'
     unbekannt:
       - '<gray>Seltenheit: <seltenheit></gray>'
@@ -125,20 +118,15 @@ menue:
       - '<gray>Beißt: <white><zeit></white></gray>'
       - '<gray>Größe: <white><min> bis <max> cm</white></gray>'
       - '<gray>Grundpreis: <gold><preis></gold></gray>'
-      - ''
       - '<gray>Gefangen: <white><anzahl></white></gray>'
       - '<gray>Dein Rekord: <white><cm> cm, <kg></white></gray>'
       - '<gray>Beste Qualität: <gold><sterne></gold></gray>'
     eintragen: '<green>Klicken zum Eintragen (der günstigste wird abgegeben)</green>'
-    belohnung:
-      name: '<gold>Gebietsbelohnung</gold>'
-      text:
-        - '<gray>Eingetragen: <white><anzahl>/<gesamt></white></gray>'
-        - '<gray>Geld: <gold><geld></gold></gray>'
-        - '<gray>Erfahrung: <green><erfahrung></green></gray>'
-      offen: '<dark_gray>Trage zuerst alle Arten ein</dark_gray>'
-      bereit: '<green>Klicken zum Abholen</green>'
-      abgeholt: '<green>Bereits abgeholt</green>'
+    fortschritt:
+      name: '<gold>Fortschritt: <anzahl>/<gesamt></gold>'
+      offen: '<gray><prozent> %: <gold><geld></gold> und <erfahrung> Erfahrung</gray>'
+      bereit: '<green><prozent> %: bereit, klicken zum Abholen</green>'
+      abgeholt: '<dark_green><prozent> %: abgeholt</dark_green>'
   verkauf:
     titel: 'Fische verkaufen'
     fisch: ['', '<green>Klicken: für <gold><preis></gold> verkaufen</green>']

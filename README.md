@@ -4,12 +4,12 @@ Erweitertes Angel-Plugin für Purpur 26.3 (Java 25). Es ergänzt eigene Fischart
 
 ## Funktionen
 
-- **157 eigene Fische** in 13 Gebieten mit fünf Seltenheiten, siehe [FISCHLISTE.md](FISCHLISTE.md)
+- **158 eigene Fische** mit eigenen Biomen und fünf Seltenheiten, siehe [FISCHLISTE.md](FISCHLISTE.md)
 - **Minispiel beim Biss:** Schleichen bewegt die Markierung nach rechts, loslassen nach links. Sie muss im grünen Bereich bleiben. Seltene Fische wehren sich stärker.
 - **Zufällige Größe und Qualität**, zum Beispiel „Goldforelle, 62 cm, ★★★“. Gutes Spielen verbessert die Qualität.
 - **Verkaufen** über Vault, **braten** in Ofen, Räucherofen oder am Lagerfeuer, **ausstellen** im Rahmen oder ins **Lexikon eintragen**
 - **Sechs Upgrades** mit je fünf Stufen, gespeichert auf der Angel: Schnur, Rolle, Griff, Köder, Haken und Lockstoff
-- **Fischlexikon** mit entdeckten Arten, eigenem Rekord und einer einmaligen Belohnung je vollständigem Gebiet
+- **Fischlexikon** mit entdeckten Arten, eigenem Rekord und einmaligen Belohnungen bei 10, 25, 50, 75 und 100 % aller Arten
 
 ## Vanilla-Fische
 
@@ -35,11 +35,14 @@ Ein einstellbarer Teil der Bisse (`vanilla-anteil`, Standard 35 %) läuft komple
 
 ## Dateien
 
-- `config.yml`: Minispiel, Seltenheiten, Verkauf und Upgrades
-- `fische.yml`: Fischarten
-- `gebiete.yml`: Biome und Belohnungen
+- `config.yml`: Minispiel, Seltenheiten, Verkauf, Upgrades und Lexikon-Belohnungen
+- `fische.yml`: Fischarten und ihre Biome
 - `nachrichten.yml`: alle Texte
 - `spieler/`: Lexikon und Rekorde je Spieler
+
+## Umstieg von 0.1.0
+
+Die alten Dateien `fische.yml`, `gebiete.yml` und `nachrichten.yml` in `plugins/CraftplayAngeln` vor dem Start sichern und löschen. Die `fische.yml` hat ein neues Format, die `gebiete.yml` entfällt.
 
 ## Bauen
 

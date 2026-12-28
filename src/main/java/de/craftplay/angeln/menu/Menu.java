@@ -3,8 +3,6 @@ package de.craftplay.angeln.menu;
 import de.craftplay.angeln.AngelnPlugin;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
@@ -64,12 +62,6 @@ public abstract class Menu implements InventoryHolder {
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
         });
         return item;
-    }
-
-    protected static Material material(String key, Material fallback) {
-        NamespacedKey parsed = NamespacedKey.fromString(key);
-        Material material = parsed == null ? null : Registry.MATERIAL.get(parsed);
-        return material == null || !material.isItem() || material.isAir() ? fallback : material;
     }
 
     @Override

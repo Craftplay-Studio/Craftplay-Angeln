@@ -1,6 +1,5 @@
 package de.craftplay.angeln.player;
 
-import de.craftplay.angeln.fish.Area;
 import de.craftplay.angeln.fish.Catalog;
 import de.craftplay.angeln.fish.Catch;
 import org.bukkit.configuration.ConfigurationSection;
@@ -19,7 +18,7 @@ public final class PlayerData {
     }
 
     private final Map<String, Entry> entries = new LinkedHashMap<>();
-    private final Set<String> claimedAreas = new HashSet<>();
+    private final Set<Integer> claimedRewards = new HashSet<>();
     private boolean dirty;
 
     public static PlayerData fromYaml(YamlConfiguration yaml) {
@@ -32,7 +31,7 @@ public final class PlayerData {
                         section.getDouble(path + "kg"), section.getInt(path + "sterne"), section.getBoolean(path + "eingetragen")));
             }
         }
-        data.claimedAreas.addAll(yaml.getStringList("belohnungen"));
+        data.claimedRewards.addAll(yaml.getIntegerList("belohnungen-prozent"));
         return data;
     }
 
@@ -46,7 +45,7 @@ public final class PlayerData {
             yaml.set(path + "sterne", e.stars());
             yaml.set(path + "eingetragen", e.entered());
         });
-        yaml.set("belohnungen", claimedAreas.stream().sorted().toList());
+        yaml.set("belohnungen-prozent", claimedRewards.stream().sorted().toList());
         return yaml;
     }
 
@@ -70,21 +69,21 @@ public final class PlayerData {
         dirty = true;
     }
 
-    public int entered(Catalog catalog, Area area) {
-        return (int) catalog.speciesIn(area).stream().filter(s -> entry(s.id()).entered()).count();
+    public int entered(Catalog catalog) {
+        return (int) catalog.species().stream().filter(s -> entry(s.id()).entered()).count();
     }
 
-    public boolean complete(Catalog catalog, Area area) {
-        int total = catalog.speciesIn(area).size();
-        return total > 0 && entered(catalog, area) == total;
+    /** Sind mindestens so viel Prozent aller Arten eingetragen? */
+    public boolean reached(Catalog catalog, int percent) {
+        return entered(catalog) * 100 >= percent * catalog.species().size();
     }
 
-    public boolean claimed(Area area) {
-        return claimedAreas.contains(area.id());
+    public boolean claimed(int percent) {
+        return claimedRewards.contains(percent);
     }
 
-    public void claim(Area area) {
-        claimedAreas.add(area.id());
+    public void claim(int percent) {
+        claimedRewards.add(percent);
         dirty = true;
     }
 
