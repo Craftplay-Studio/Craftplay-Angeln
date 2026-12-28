@@ -72,14 +72,14 @@ class ContestTest {
 
     private static YamlConfiguration bundled() throws Exception {
         YamlConfiguration yaml = new YamlConfiguration();
-        yaml.load(new File("src/main/resources/config.yml"));
+        yaml.load(new File("src/main/resources/event.yml"));
         return yaml;
     }
 
     @Test
-    void olderConfigUsesBundledValues() throws Exception {
+    void missingValuesComeFromTheBundledFile() throws Exception {
         YamlConfiguration old = new YamlConfiguration();
-        old.set("event.mindestspieler", 1);
+        old.set("mindestspieler", 1);
         old.setDefaults(bundled());
         ContestSettings settings = ContestSettings.read(old);
         assertEquals(1, settings.minPlayers());
@@ -95,12 +95,12 @@ class ContestTest {
     void scheduleFindsTheNextStart() throws Exception {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.loadFromString("""
-                event:
-                  zeitzone: Europe/Berlin
-                  zeitplan:
-                    - {uhrzeit: 18:00, art: meiste}
-                    - {uhrzeit: '9:30', art: zufall, tage: [sa, sonntag]}
+                zeitzone: Europe/Berlin
+                zeitplan:
+                  - {uhrzeit: 18:00, art: meiste}
+                  - {uhrzeit: '9:30', art: zufall, tage: [sa, sonntag]}
                 """);
+        yaml.setDefaults(bundled());
         ContestSettings settings = ContestSettings.read(yaml);
         // Montag, 28.12.2026
         var evening = settings.next(ZonedDateTime.parse("2026-12-28T17:59:00+01:00[Europe/Berlin]")).orElseThrow();
@@ -117,8 +117,49 @@ class ContestTest {
         for (Map<String, ?> entry : List.of(Map.of("uhrzeit", "25:00"), Map.of("art", "meiste"),
                 Map.of("uhrzeit", "18:00", "art", "groesster"), Map.of("uhrzeit", "18:00", "tage", List.of("funday")))) {
             YamlConfiguration yaml = bundled();
-            yaml.set("event.zeitplan", List.of(entry));
+            yaml.set("zeitplan", List.of(entry));
             assertThrows(IllegalArgumentException.class, () -> ContestSettings.read(yaml), entry.toString());
         }
+    }
+
+    @Test
+    void contestsCanBeSwitchedOff() throws Exception {
+        YamlConfiguration yaml = bundled();
+        yaml.set("arten.meiste", false);
+        yaml.set("zeitplan", List.of(Map.of("uhrzeit", "18:00", "art", "meiste"), Map.of("uhrzeit", "19:00", "art", "zufall")));
+        ContestSettings some = ContestSettings.read(yaml);
+        assertEquals(Set.of(ContestMode.GESAMTLAENGE, ContestMode.KUERZESTE, ContestMode.SELTENSTER), some.modes());
+        assertEquals(1, some.schedule().size(), "abgeschaltete Art wird nicht geplant");
+
+        yaml.set("aktiv", false);
+        ContestSettings off = ContestSettings.read(yaml);
+        assertFalse(off.enabled());
+        assertTrue(off.next(ZonedDateTime.now()).isEmpty());
+        assertEquals(Set.of(0, 1, 2, 3), off.rewards().keySet(), "vorgemerkte Belohnungen bleiben auszahlbar");
+    }
+
+    @Test
+    void settingsFromOldConfigAreKept() throws Exception {
+        YamlConfiguration old = new YamlConfiguration();
+        old.loadFromString("""
+                event:
+                  dauer-minuten: 30
+                  zeitplan:
+                    - {uhrzeit: '19:15', art: meiste, tage: [montag]}
+                  belohnungen:
+                    '1': {geld: 777, erfahrung: 5, befehle: ['say hallo']}
+                """);
+        YamlConfiguration target = bundled();
+        ContestSettings.migrate(old.getConfigurationSection("event"), target);
+        YamlConfiguration saved = new YamlConfiguration();
+        saved.loadFromString(target.saveToString());
+        ContestSettings settings = ContestSettings.read(saved);
+        assertEquals(30, settings.minutes());
+        assertEquals(3, settings.minPlayers());
+        assertEquals("19:15", settings.schedule().getFirst().time().toString());
+        assertEquals(Set.of(1), settings.rewards().keySet());
+        assertEquals(777, settings.rewards().get(1).money());
+        assertEquals(List.of("say hallo"), settings.rewards().get(1).commands());
+        assertTrue(target.saveToString().contains("# false = Events komplett aus"), "Kommentare bleiben");
     }
 }

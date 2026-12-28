@@ -60,18 +60,25 @@ public final class Contests {
         return contest != null;
     }
 
+    /** Übernimmt neue Einstellungen. Wurden Events abgeschaltet, endet ein laufendes ohne Wertung. */
+    public void reload() {
+        if (!settings().enabled()) abort();
+        reschedule();
+    }
+
     /** Sucht den nächsten Termin. Ein unveränderter Termin behält seine schon ausgeloste Art. */
-    public void reschedule() {
+    private void reschedule() {
         ContestSettings.Start found = settings().next(ZonedDateTime.now()).orElse(null);
-        if (found != null && found.equals(next)) return;
+        if (found != null && found.equals(next) && settings().modes().contains(nextMode)) return;
         next = found;
         nextAnnounced = false;
         nextMode = found == null ? null : found.slot().mode() != null ? found.slot().mode() : randomMode();
     }
 
-    public static ContestMode randomMode() {
-        ContestMode[] modes = ContestMode.values();
-        return modes[ThreadLocalRandom.current().nextInt(modes.length)];
+    /** Eine der eingeschalteten Arten. Nur aufrufen, wenn Events eingeschaltet sind. */
+    public ContestMode randomMode() {
+        List<ContestMode> modes = List.copyOf(settings().modes());
+        return modes.get(ThreadLocalRandom.current().nextInt(modes.size()));
     }
 
     public void tick() {
@@ -210,7 +217,8 @@ public final class Contests {
     /** Zeigt die laufende Rangliste oder den nächsten Termin. */
     public void showStatus(CommandSender target) {
         if (contest == null) {
-            if (next == null) plugin.texts().send(target, "event.keines");
+            if (!settings().enabled()) plugin.texts().send(target, "event.deaktiviert");
+            else if (next == null) plugin.texts().send(target, "event.keines");
             else plugin.texts().send(target, "event.naechstes", "art", name(nextMode), "zeit", CLOCK.format(next.time()));
             return;
         }

@@ -23,8 +23,8 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
-/** Geprüfte Werte aus dem Abschnitt {@code event} der config.yml. */
-public record ContestSettings(int minutes, int minPlayers, int announceMinutes, Set<Integer> reminders, boolean bossBar,
+/** Geprüfte Werte aus der event.yml. {@code modes} enthält die eingeschalteten Arten und ist leer, wenn Events aus sind. */
+public record ContestSettings(Set<ContestMode> modes, int minutes, int minPlayers, int announceMinutes, Set<Integer> reminders, boolean bossBar,
                               int minCatchesShortest, ZoneId zone, List<Slot> schedule,
                               SortedMap<Integer, Settings.Reward> rewards) {
     /** Schlüssel der Teilnahmebelohnung in {@link #rewards}. */
@@ -43,37 +43,46 @@ public record ContestSettings(int minutes, int minPlayers, int announceMinutes, 
 
     public static ContestSettings read(ConfigurationSection c) {
         ZoneId zone;
-        String zoneName = c.getString("event.zeitzone");
+        String zoneName = c.getString("zeitzone");
         try {
             zone = zoneName == null || zoneName.isBlank() ? ZoneId.systemDefault() : ZoneId.of(zoneName);
         } catch (DateTimeException e) {
-            throw new IllegalArgumentException("event.zeitzone: '" + zoneName + "' ist unbekannt", e);
+            throw new IllegalArgumentException("event.yml, zeitzone: '" + zoneName + "' ist unbekannt", e);
+        }
+        Set<ContestMode> modes = EnumSet.noneOf(ContestMode.class);
+        if (c.getBoolean("aktiv")) {
+            for (ContestMode mode : ContestMode.values()) {
+                if (c.getBoolean("arten." + mode.id())) modes.add(mode);
+            }
         }
         List<Slot> schedule = new ArrayList<>();
-        for (Map<?, ?> entry : c.getMapList("event.zeitplan")) schedule.add(slot(entry));
+        for (Map<?, ?> entry : c.getMapList("zeitplan")) {
+            Slot slot = slot(entry);
+            if (slot.mode() == null ? !modes.isEmpty() : modes.contains(slot.mode())) schedule.add(slot);
+        }
 
-        // Fehlt der Abschnitt in einer älteren Datei, gelten die mitgelieferten Belohnungen.
-        String path = "event.belohnungen";
+        // Fehlt der Abschnitt, gelten die mitgelieferten Belohnungen.
+        String path = "belohnungen";
         Configuration defaults = c.getRoot() == null ? null : c.getRoot().getDefaults();
         ConfigurationSection section = (c.isSet(path) || defaults == null ? c : defaults).getConfigurationSection(path);
         SortedMap<Integer, Settings.Reward> rewards = new TreeMap<>();
         if (section != null) {
             for (String key : section.getKeys(false)) {
                 if (!key.matches("[1-9][0-9]{0,2}|teilnahme")) {
-                    throw new IllegalArgumentException(path + "." + key + ": muss ein Platz ab 1 oder 'teilnahme' sein");
+                    throw new IllegalArgumentException("event.yml, " + path + "." + key + ": muss ein Platz ab 1 oder 'teilnahme' sein");
                 }
                 rewards.put(key.equals("teilnahme") ? PARTICIPATION : Integer.parseInt(key), Settings.Reward.read(section, key));
             }
         }
-        return new ContestSettings(Math.clamp(c.getInt("event.dauer-minuten"), 1, 1440),
-                Math.max(1, c.getInt("event.mindestspieler")), Math.max(0, c.getInt("event.ankuendigung-minuten")),
-                Set.copyOf(c.getIntegerList("event.restzeit-ansagen")), c.getBoolean("event.leiste"),
-                Math.max(1, c.getInt("event.kuerzeste-mindestfaenge")), zone, List.copyOf(schedule),
+        return new ContestSettings(Collections.unmodifiableSet(modes), Math.clamp(c.getInt("dauer-minuten"), 1, 1440),
+                Math.max(1, c.getInt("mindestspieler")), Math.max(0, c.getInt("ankuendigung-minuten")),
+                Set.copyOf(c.getIntegerList("restzeit-ansagen")), c.getBoolean("leiste"),
+                Math.max(1, c.getInt("kuerzeste-mindestfaenge")), zone, List.copyOf(schedule),
                 Collections.unmodifiableSortedMap(rewards));
     }
 
     private static Slot slot(Map<?, ?> entry) {
-        String where = "event.zeitplan " + entry + ": ";
+        String where = "event.yml, zeitplan " + entry + ": ";
         LocalTime time;
         try {
             // Ohne Anführungszeichen liest YAML 18:00 als Zahl der Minuten.
@@ -98,6 +107,26 @@ public record ContestSettings(int minutes, int minPlayers, int announceMinutes, 
         }
         if (days.isEmpty()) days = EnumSet.allOf(DayOfWeek.class);
         return new Slot(time, days, mode);
+    }
+
+    public boolean enabled() {
+        return !modes.isEmpty();
+    }
+
+    /** Übernimmt den Abschnitt {@code event} aus einer config.yml der Version 0.3.0. */
+    public static void migrate(ConfigurationSection old, ConfigurationSection target) {
+        for (String key : old.getKeys(false)) {
+            ConfigurationSection section = old.getConfigurationSection(key);
+            if (section == null) {
+                target.set(key, old.get(key));
+                continue;
+            }
+            target.set(key, null);
+            target.createSection(key);
+            for (String path : section.getKeys(true)) {
+                if (!section.isConfigurationSection(path)) target.set(key + "." + path, section.get(path));
+            }
+        }
     }
 
     /** Der erste Termin nach diesem Zeitpunkt. */

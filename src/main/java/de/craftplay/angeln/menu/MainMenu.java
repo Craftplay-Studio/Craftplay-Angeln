@@ -14,10 +14,12 @@ public final class MainMenu extends Menu {
         button(10, Material.KNOWLEDGE_BOOK, "lexikon", () -> new LexiconMenu(plugin, player).open());
         button(12, Material.GOLD_INGOT, "verkaufen", () -> SellMenu.openFor(plugin, player));
         button(14, Material.FISHING_ROD, "upgrades", () -> UpgradeMenu.openFor(plugin, player));
-        button(22, Material.CLOCK, "event", () -> {
-            player.closeInventory();
-            plugin.contests().showStatus(player);
-        });
+        if (plugin.settings().contests().enabled()) {
+            button(22, Material.CLOCK, "event", () -> {
+                player.closeInventory();
+                plugin.contests().showStatus(player);
+            });
+        }
         button(16, Material.PAPER, "hilfe", () -> {
             player.closeInventory();
             plugin.texts().lines("hilfe").forEach(player::sendMessage);

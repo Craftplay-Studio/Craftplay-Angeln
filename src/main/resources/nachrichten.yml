@@ -118,6 +118,8 @@ event:
   belohnung-ohne-geld: '<gold>Belohnung für <wofuer>: <erfahrung> Erfahrung.</gold>'
   keines: '<gray>Gerade läuft kein Angel-Event, und es ist keines geplant.</gray>'
   naechstes: '<gray>Nächstes Angel-Event: <white><art></white> am <white><zeit> Uhr</white></gray>'
+  deaktiviert: '<gray>Angel-Events sind zurzeit abgeschaltet.</gray>'
+  art-deaktiviert: '<red>Diese Event-Art ist in der event.yml abgeschaltet.</red>'
   laeuft-schon: '<red>Es läuft schon ein Angel-Event.</red>'
   laeuft-nicht: '<red>Gerade läuft kein Angel-Event.</red>'
   hilfe: '<red>Benutzung: /angeln event <white>start [gesamtlaenge|kuerzeste|seltenster|meiste|zufall] [Minuten]</white>, <white>ende</white> oder <white>abbruch</white></red>'

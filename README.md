@@ -40,18 +40,23 @@ Ein einstellbarer Teil der Bisse (`vanilla-anteil`, Standard 35 %) läuft komple
 
 ## Dateien
 
-- `config.yml`: Minispiel, Seltenheiten, Verkauf, Upgrades, Lexikon-Belohnungen und Events
+- `config.yml`: Minispiel, Seltenheiten, Verkauf, Upgrades und Lexikon-Belohnungen
+- `event.yml`: Angel-Events mit Zeitplan und Belohnungen
 - `fische.yml`: Fischarten und ihre Biome
 - `nachrichten.yml`: alle Texte
 - `spieler/`: Lexikon und Rekorde je Spieler
 
 ## Angel-Events
 
-Gewertet werden nur eigene Fische aus dem Minispiel, die während des Events gefangen werden. Vanilla-Fische und vergebene Fische zählen nicht. Bei Gleichstand liegt vorne, wer den Stand zuerst erreicht hat. Bei der kürzesten Gesamtlänge wird erst ab 3 Fischen gewertet (`kuerzeste-mindestfaenge`). Zeitplan, Dauer, Mindestspielerzahl und Belohnungen stehen in der `config.yml` unter `event`. Ein Serverneustart bricht ein laufendes Event ohne Wertung ab.
+Gewertet werden nur eigene Fische aus dem Minispiel, die während des Events gefangen werden. Vanilla-Fische und vergebene Fische zählen nicht. Bei Gleichstand liegt vorne, wer den Stand zuerst erreicht hat. Bei der kürzesten Gesamtlänge wird erst ab 3 Fischen gewertet (`kuerzeste-mindestfaenge`). Zeitplan, Dauer, Mindestspielerzahl und Belohnungen stehen in der `event.yml`. Ein Serverneustart bricht ein laufendes Event ohne Wertung ab.
 
-## Umstieg von 0.2.0
+### Events abschalten
 
-Die alten Dateien können bleiben, für Events gelten dann die Standardwerte. Um sie anzupassen, den Abschnitt `event` aus der mitgelieferten [config.yml](src/main/resources/config.yml) in die eigene übernehmen.
+In der `event.yml` schaltet `aktiv: false` alle Events ab. Unter `arten` lassen sich einzelne Arten abschalten. Mit `zeitplan: []` gibt es nur noch Starts per Befehl. Danach `/angeln reload`; ein laufendes Event endet beim Abschalten ohne Wertung.
+
+## Umstieg von 0.2.0 oder 0.3.0
+
+Nur die JAR ersetzen. Steht in der `config.yml` schon ein Abschnitt `event`, werden die Werte beim ersten Start in die neue `event.yml` übernommen. Der alte Abschnitt kann danach gelöscht werden.
 
 ## Umstieg von 0.1.0
 

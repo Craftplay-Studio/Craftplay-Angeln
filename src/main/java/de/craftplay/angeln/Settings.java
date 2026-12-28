@@ -14,7 +14,7 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
-/** Geprüfte Werte aus der config.yml. */
+/** Geprüfte Werte aus der config.yml und der event.yml. */
 public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity announceFrom, boolean actionBar,
                        int maxGameTicks, double difficultyFactor, double priceFactor, List<Double> starFactors,
                        boolean consumeOnEntry, boolean ownCatchesOnly, SortedMap<Integer, Reward> rewards,
@@ -34,7 +34,7 @@ public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity an
         }
     }
 
-    public static Settings read(ConfigurationSection c, Catalog catalog) {
+    public static Settings read(ConfigurationSection c, ConfigurationSection events, Catalog catalog) {
         List<Double> stars = List.copyOf(c.getDoubleList("verkauf.sterne-faktor"));
         if (stars.size() != 5 || stars.stream().anyMatch(f -> f < 0)) {
             throw new IllegalArgumentException("verkauf.sterne-faktor braucht genau 5 Werte ab 0");
@@ -74,6 +74,6 @@ public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity an
                 Math.max(0, c.getDouble("minispiel.schwierigkeit", 1)), priceFactor, stars,
                 c.getBoolean("lexikon.fisch-verbrauchen", true), c.getBoolean("lexikon.nur-eigene-faenge", true),
                 Collections.unmodifiableSortedMap(rewards),
-                upgrades, ContestSettings.read(c));
+                upgrades, ContestSettings.read(events));
     }
 }

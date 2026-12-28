@@ -81,11 +81,19 @@ final class AngelnCommand implements TabExecutor {
         }
         switch (args[1].toLowerCase(Locale.ROOT)) {
             case "start" -> {
+                if (!plugin.settings().contests().enabled()) {
+                    plugin.texts().send(sender, "event.deaktiviert");
+                    return;
+                }
                 boolean random = args.length < 3 || args[2].equalsIgnoreCase("zufall");
-                ContestMode mode = random ? Contests.randomMode() : ContestMode.byId(args[2]);
+                ContestMode mode = random ? contests.randomMode() : ContestMode.byId(args[2]);
                 boolean validTime = args.length < 4 || args[3].matches("[1-9][0-9]{0,2}");
                 if (mode == null || !validTime) {
                     plugin.texts().send(sender, "event.hilfe");
+                    return;
+                }
+                if (!plugin.settings().contests().modes().contains(mode)) {
+                    plugin.texts().send(sender, "event.art-deaktiviert");
                     return;
                 }
                 int minutes = args.length < 4 ? plugin.settings().contests().minutes() : Integer.parseInt(args[3]);
@@ -132,7 +140,7 @@ final class AngelnCommand implements TabExecutor {
         if (admin && args[0].equalsIgnoreCase("event")) {
             if (args.length == 2) options = Stream.of("start", "ende", "abbruch");
             if (args.length == 3 && args[1].equalsIgnoreCase("start")) {
-                options = Stream.concat(Stream.of("zufall"), Stream.of(ContestMode.values()).map(ContestMode::id));
+                options = Stream.concat(Stream.of("zufall"), plugin.settings().contests().modes().stream().map(ContestMode::id));
             }
         }
         String start = args[args.length - 1].toLowerCase(Locale.ROOT);

@@ -1,5 +1,6 @@
 package de.craftplay.angeln;
 
+import de.craftplay.angeln.event.ContestSettings;
 import de.craftplay.angeln.event.Contests;
 import de.craftplay.angeln.fish.Catalog;
 import de.craftplay.angeln.game.FishingListener;
@@ -12,6 +13,7 @@ import de.craftplay.angeln.menu.MenuListener;
 import de.craftplay.angeln.player.Lexicon;
 import de.craftplay.angeln.player.PlayerStore;
 import org.bukkit.command.PluginCommand;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -84,13 +86,33 @@ public final class AngelnPlugin extends JavaPlugin {
     void loadFiles() {
         YamlConfiguration config = read("config.yml", true);
         Catalog newCatalog = new Catalog(config, read("fische.yml", false));
-        Settings newSettings = Settings.read(config, newCatalog);
+        migrateEvents(config);
+        Settings newSettings = Settings.read(config, read("event.yml", true), newCatalog);
         Texts newTexts = new Texts(read("nachrichten.yml", true));
         catalog = newCatalog;
         settings = newSettings;
         texts = newTexts;
-        if (contests != null) contests.reschedule();
+        if (contests != null) contests.reload();
         closeMenus();
+    }
+
+    /** Bis 0.3.0 standen die Events in der config.yml. Beim ersten Start entsteht daraus die event.yml. */
+    private void migrateEvents(YamlConfiguration config) {
+        File file = new File(getDataFolder(), "event.yml");
+        ConfigurationSection old = config.isSet("event") ? config.getConfigurationSection("event") : null;
+        if (old == null) return;
+        if (file.exists()) {
+            getLogger().warning("Der Abschnitt 'event' in der config.yml wird nicht mehr benutzt und kann gelöscht werden. Es gilt die event.yml.");
+            return;
+        }
+        YamlConfiguration events = read("event.yml", false);
+        ContestSettings.migrate(old, events);
+        try {
+            events.save(file);
+        } catch (IOException e) {
+            throw new IllegalArgumentException("event.yml: " + e.getMessage(), e);
+        }
+        getLogger().info("Event-Einstellungen aus der config.yml in die event.yml übernommen.");
     }
 
     /** @param defaults fehlende Werte aus der mitgelieferten Datei ergänzen (nur im Speicher) */

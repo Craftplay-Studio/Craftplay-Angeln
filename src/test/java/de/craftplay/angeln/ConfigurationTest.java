@@ -41,7 +41,7 @@ class ConfigurationTest {
     @Test
     void bundledFilesAreValid() throws Exception {
         Catalog catalog = catalog();
-        Settings settings = Settings.read(yaml("config.yml"), catalog);
+        Settings settings = Settings.read(yaml("config.yml"), yaml("event.yml"), catalog);
         assertEquals(158, catalog.species().size());
         assertEquals("legendaer", settings.announceFrom().id());
         assertEquals(6, settings.upgrades().size());
