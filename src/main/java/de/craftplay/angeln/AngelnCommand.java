@@ -45,7 +45,7 @@ final class AngelnCommand extends Command {
         String action = lexicon ? "lexikon"
                 : args.length == 0 ? "menue" : args[0].toLowerCase(Locale.ROOT);
         switch (action) {
-            case "hilfe" -> plugin.texts().lines("hilfe").forEach(sender::sendMessage);
+            case "hilfe" -> plugin.texts().lines("anleitung").forEach(sender::sendMessage);
             case "reload" -> reload(sender);
             case "gib" -> give(sender, args);
             case "event" -> contest(sender, args);

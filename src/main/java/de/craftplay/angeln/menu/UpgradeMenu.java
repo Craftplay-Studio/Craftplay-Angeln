@@ -40,7 +40,7 @@ public final class UpgradeMenu extends Menu {
             Settings.UpgradeSettings settings = plugin.settings().upgrades().get(upgrade);
             int level = plugin.rods().level(rod, upgrade);
             String key = "upgrade." + upgrade.id();
-            List<Component> lore = new ArrayList<>(plugin.texts().lines(key + ".text"));
+            List<Component> lore = new ArrayList<>(plugin.texts().lines(key + ".beschreibung"));
             lore.addAll(plugin.texts().lines("menue.upgrade.stufe", "stufe", level, "max", settings.maxLevel()));
             boolean maxed = level >= settings.maxLevel();
             if (maxed) {

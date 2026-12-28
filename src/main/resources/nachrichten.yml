@@ -22,8 +22,9 @@ minispiel:
   leiste-leicht: '<white>Ein Fisch hat angebissen!</white>'
   leiste-mittel: '<yellow>Ein kräftiger Fisch kämpft!</yellow>'
   leiste-stark: '<gold>Etwas Gewaltiges zieht an der Schnur!</gold>'
-  titel-gut: '<green>Schnur halten!</green>'
-  titel-schlecht: '<yellow>Schleichen = rechts, loslassen = links</yellow>'
+  titel: '<white>Linksklick im grünen Bereich!</white>'
+  titel-treffer: '<green>Treffer!</green>'
+  titel-daneben: '<red>Daneben!</red>'
   verloren: '<red>Der Fisch hat sich losgerissen.</red>'
   abgebrochen: '<red>Die Schnur ist gerissen.</red>'
 
@@ -60,22 +61,22 @@ upgrade:
   gekauft: '<green><upgrade> ist jetzt auf Stufe <stufe>.</green>'
   schnur:
     name: '<white>Starke Schnur</white>'
-    text: ['<gray>Außerhalb des grünen Bereichs</gray>', '<gray>verlierst du langsamer Fortschritt.</gray>']
+    beschreibung: ['<gray>Klicks daneben werfen</gray>', '<gray>dich weniger zurück.</gray>']
   rolle:
     name: '<white>Schnelle Rolle</white>'
-    text: ['<gray>Im grünen Bereich ziehst du</gray>', '<gray>den Fisch schneller heran.</gray>']
+    beschreibung: ['<gray>Jeder Treffer zieht den</gray>', '<gray>Fisch weiter heran.</gray>']
   griff:
     name: '<white>Ruhiger Griff</white>'
-    text: ['<gray>Der grüne Bereich wird breiter.</gray>']
+    beschreibung: ['<gray>Der grüne Bereich wird breiter.</gray>']
   koeder:
     name: '<white>Edler Köder</white>'
-    text: ['<gray>Seltene Fische beißen öfter an.</gray>']
+    beschreibung: ['<gray>Seltene Fische beißen öfter an.</gray>']
   haken:
     name: '<white>Feiner Haken</white>'
-    text: ['<gray>Bessere Chance auf viele Sterne.</gray>']
+    beschreibung: ['<gray>Bessere Chance auf viele Sterne.</gray>']
   lockstoff:
     name: '<white>Lockstoff</white>'
-    text: ['<gray>Fische beißen schneller an.</gray>']
+    beschreibung: ['<gray>Fische beißen schneller an.</gray>']
 
 event:
   art:
@@ -194,9 +195,9 @@ menue:
     kaufen: '<green>Klicken zum Verbessern</green>'
     maximal: '<gold>Höchste Stufe erreicht</gold>'
 
-hilfe:
+anleitung:
   - '<dark_aqua>So funktioniert das Angeln</dark_aqua>'
-  - '<gray>Beißt ein besonderer Fisch an, startet ein Minispiel. <white>Schleichen</white> bewegt die Markierung nach rechts, <white>loslassen</white> nach links. Halte sie im grünen Bereich.</gray>'
+  - '<gray>Beißt ein besonderer Fisch an, startet ein Minispiel. Ein weißer Strich fährt hin und her. Mach einen <white>Linksklick</white>, wenn er im grünen Bereich ist. Seltene Fische brauchen mehrere Treffer.</gray>'
   - '<gray>Braten: Ofen, Räucherofen oder Lagerfeuer. Ausstellen: in einen Rahmen legen.</gray>'
   - '<aqua>/<befehl></aqua> <gray>Menü,</gray> <aqua>/<befehl> verkaufen</aqua> <gray>Verkauf,</gray> <aqua>/<befehl> upgrades</aqua> <gray>Angel verbessern</gray>'
   - '<aqua>/<befehl> lexikon</aqua> <gray>Lexikon,</gray> <aqua>/<befehl> eintragen</aqua> <gray>Fisch in der Hand eintragen,</gray> <aqua>/<befehl> event</aqua> <gray>Angel-Event</gray>'

@@ -22,7 +22,7 @@ public final class MainMenu extends Menu {
         }
         button(16, Material.PAPER, "hilfe", () -> {
             player.closeInventory();
-            plugin.texts().lines("hilfe").forEach(player::sendMessage);
+            plugin.texts().lines("anleitung").forEach(player::sendMessage);
         });
     }
 

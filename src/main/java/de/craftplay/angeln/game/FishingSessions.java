@@ -35,8 +35,28 @@ public final class FishingSessions {
     private static final int CELLS = 60;
     private static final Title.Times TIMES = Title.Times.times(Duration.ZERO, Duration.ofMillis(600), Duration.ofMillis(100));
 
-    private record Session(Player player, FishHook hook, EquipmentSlot hand, Species species, double quality,
-                           TensionGame game, BossBar bar) {
+    private static final class Session {
+        final Player player;
+        final FishHook hook;
+        final EquipmentSlot hand;
+        final Species species;
+        final double quality;
+        final ReelGame game;
+        final BossBar bar;
+        ReelGame.Click feedback = ReelGame.Click.IGNORED;
+        int feedbackUntil;
+        int rightClick = -10;
+        int leftInput = -10;
+
+        Session(Player player, FishHook hook, EquipmentSlot hand, Species species, double quality, ReelGame game, BossBar bar) {
+            this.player = player;
+            this.hook = hook;
+            this.hand = hand;
+            this.species = species;
+            this.quality = quality;
+            this.game = game;
+            this.bar = bar;
+        }
     }
 
     private final AngelnPlugin plugin;
@@ -54,7 +74,7 @@ public final class FishingSessions {
     public void start(Player player, FishHook hook, EquipmentSlot hand, Species species) {
         ItemStack rod = player.getInventory().getItem(hand);
         double difficulty = species.rarity().difficulty() * plugin.settings().difficultyFactor();
-        TensionGame game = new TensionGame(difficulty, plugin.rods().gameBonus(rod),
+        ReelGame game = new ReelGame(difficulty, plugin.rods().gameBonus(rod),
                 plugin.settings().maxGameTicks(), ThreadLocalRandom.current());
         BossBar bar = BossBar.bossBar(plugin.texts().get("minispiel.leiste-" + strength(species.rarity())),
                 (float) game.progress(), BossBar.Color.BLUE, BossBar.Overlay.PROGRESS);
@@ -82,20 +102,48 @@ public final class FishingSessions {
                 plugin.texts().send(player, "minispiel.abgebrochen");
                 continue;
             }
-            TensionGame.State state = session.game.tick(player.isSneaking());
-            if (state == TensionGame.State.RUNNING) {
-                if (tick % 2 == 0) show(session);
+            ReelGame.State state = session.game.tick();
+            if (state == ReelGame.State.RUNNING) {
+                show(session);
                 if (tick % 10 == 0) effects(session);
                 continue;
             }
-            end(session);
-            if (state == TensionGame.State.WON) win(session);
-            else lose(session);
+            finish(session);
         }
     }
 
+    private void finish(Session session) {
+        end(session);
+        if (session.game.state() == ReelGame.State.WON) win(session);
+        else lose(session);
+    }
+
+    /** Linksklick des Spielers. Die Verzögerung seiner Verbindung wird ausgeglichen. */
+    public void click(Player player) {
+        Session session = sessions.get(player.getUniqueId());
+        // Ein Rechtsklick schwingt den Arm ebenfalls und soll nicht als Linksklick zählen.
+        if (session == null || tick - session.rightClick <= 1) return;
+        // Ein Klick kann mehrere Ereignisse auslösen, und eine gehaltene Taste sendet jeden Tick eines.
+        boolean repeated = tick - session.leftInput <= 2;
+        session.leftInput = tick;
+        if (repeated) return;
+        ReelGame.Click result = session.game.click(Math.round(player.getPing() / 50f));
+        if (result == ReelGame.Click.IGNORED) return;
+        session.feedback = result;
+        session.feedbackUntil = tick + 10;
+        if (result == ReelGame.Click.HIT) player.playSound(player, Sound.BLOCK_NOTE_BLOCK_BELL, 0.8f, (float) (0.8 + session.game.progress() * 0.8));
+        else player.playSound(player, Sound.BLOCK_NOTE_BLOCK_BASS, 0.8f, 0.6f);
+        if (session.game.state() == ReelGame.State.RUNNING) show(session);
+        else finish(session);
+    }
+
+    public void rightClick(Player player) {
+        Session session = sessions.get(player.getUniqueId());
+        if (session != null) session.rightClick = tick;
+    }
+
     private void show(Session session) {
-        TensionGame game = session.game;
+        ReelGame game = session.game;
         session.bar.progress((float) game.progress());
         session.bar.color(game.progress() < 0.25 ? BossBar.Color.RED : game.progress() < 0.6 ? BossBar.Color.YELLOW : BossBar.Color.GREEN);
         Component bar = render(game);
@@ -103,11 +151,16 @@ public final class FishingSessions {
             session.player.sendActionBar(bar);
         } else {
             session.player.sendTitlePart(TitlePart.SUBTITLE, bar);
-            session.player.sendTitlePart(TitlePart.TITLE, plugin.texts().get(game.inZone() ? "minispiel.titel-gut" : "minispiel.titel-schlecht"));
+            session.player.sendTitlePart(TitlePart.TITLE, title(session));
         }
     }
 
-    private static Component render(TensionGame game) {
+    private Component title(Session session) {
+        if (tick >= session.feedbackUntil) return plugin.texts().get("minispiel.titel");
+        return plugin.texts().get(session.feedback == ReelGame.Click.HIT ? "minispiel.titel-treffer" : "minispiel.titel-daneben");
+    }
+
+    private static Component render(ReelGame game) {
         int marker = Math.clamp(Math.round(game.marker() * (CELLS - 1)), 1, CELLS - 2);
         TextComponent.Builder line = Component.text();
         StringBuilder run = new StringBuilder();

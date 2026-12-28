@@ -5,8 +5,8 @@ Erweitertes Angel-Plugin für Purpur 26.3 (Java 25). Es ergänzt eigene Fischart
 ## Funktionen
 
 - **158 eigene Fische** mit eigenen Biomen und fünf Seltenheiten, siehe [FISCHLISTE.md](FISCHLISTE.md)
-- **Minispiel beim Biss:** Schleichen bewegt die Markierung nach rechts, loslassen nach links. Sie muss im grünen Bereich bleiben. Seltene Fische wehren sich stärker.
-- **Zufällige Größe und Qualität**, zum Beispiel „Goldforelle, 62 cm, ★★★“. Gutes Spielen verbessert die Qualität.
+- **Minispiel beim Biss:** Ein Strich fährt hin und her. Ein Linksklick im grünen Bereich holt den Fisch heran, daneben wirft zurück. Bei seltenen Fischen ist der Strich schneller, der Bereich schmaler, und es sind mehrere Treffer nötig.
+- **Zufällige Größe und Qualität**, zum Beispiel „Goldforelle, 62 cm, ★★★“. Genaues Treffen verbessert die Qualität.
 - **Verkaufen** über Vault, **braten** in Ofen, Räucherofen oder am Lagerfeuer, **ausstellen** im Rahmen oder ins **Lexikon eintragen**
 - **Sechs Upgrades** mit je fünf Stufen, gespeichert auf der Angel: Schnur, Rolle, Griff, Köder, Haken und Lockstoff
 - **Angel-Events** nach Zeitplan oder per Befehl: größte Gesamtlänge, kürzeste Gesamtlänge, seltenster Fisch oder meiste Fische, mit Leiste, Rangliste und Belohnungen

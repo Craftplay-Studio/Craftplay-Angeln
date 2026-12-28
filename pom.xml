@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>de.craftplay</groupId>
   <artifactId>CraftplayAngeln</artifactId>
-  <version>0.5.0</version>
+  <version>0.6.0</version>
   <name>Craftplay Angeln</name>
   <description>Erweitertes Angeln mit eigenen Fischarten, Minispiel, Upgrades und Fischlexikon</description>
 

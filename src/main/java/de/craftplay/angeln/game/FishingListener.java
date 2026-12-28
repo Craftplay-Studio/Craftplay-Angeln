@@ -3,6 +3,8 @@ package de.craftplay.angeln.game;
 import de.craftplay.angeln.AngelnPlugin;
 import de.craftplay.angeln.item.Rods;
 import de.craftplay.angeln.item.Upgrade;
+import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
+import io.papermc.paper.event.player.PlayerArmSwingEvent;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.enchantments.Enchantment;
@@ -77,12 +79,31 @@ public final class FishingListener implements Listener {
         hook.setWaitTime(min, (int) Math.max(min, hook.getMaxWaitTime() * factor));
     }
 
-    /** Ein Rechtsklick im Minispiel würde sonst die Schnur einholen. */
+    /** Linksklicks steuern das Minispiel. Ein Rechtsklick würde sonst die Schnur einholen. */
     @EventHandler(priority = EventPriority.LOWEST)
     public void onUse(PlayerInteractEvent event) {
-        if (event.getAction().isRightClick() && Rods.isRod(event.getItem()) && plugin.sessions().active(event.getPlayer())) {
-            event.setUseItemInHand(Event.Result.DENY);
+        if (!plugin.sessions().active(event.getPlayer())) return;
+        if (event.getAction().isRightClick()) {
+            plugin.sessions().rightClick(event.getPlayer());
+            if (Rods.isRod(event.getItem())) event.setUseItemInHand(Event.Result.DENY);
+        } else if (event.getAction().isLeftClick()) {
+            event.setCancelled(true);
+            plugin.sessions().click(event.getPlayer());
         }
+    }
+
+    /** Fängt Klicks ab, für die der Server kein Interact-Ereignis auslöst, etwa wenn der Schwimmer im Blick ist. */
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onSwing(PlayerArmSwingEvent event) {
+        if (event.getHand() == EquipmentSlot.HAND) plugin.sessions().click(event.getPlayer());
+    }
+
+    /** Schwimmt ein Tier vor dem Spieler, zählt der Klick trotzdem für das Minispiel. */
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onAttack(PrePlayerAttackEntityEvent event) {
+        if (!plugin.sessions().active(event.getPlayer())) return;
+        event.setCancelled(true);
+        plugin.sessions().click(event.getPlayer());
     }
 
     @EventHandler

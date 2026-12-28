@@ -1,7 +1,7 @@
 package de.craftplay.angeln.item;
 
 import de.craftplay.angeln.AngelnPlugin;
-import de.craftplay.angeln.game.TensionGame;
+import de.craftplay.angeln.game.ReelGame;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
@@ -40,8 +40,8 @@ public final class Rods {
         return level(rod, upgrade) * plugin.settings().upgrades().get(upgrade).effect();
     }
 
-    public TensionGame.Bonus gameBonus(ItemStack rod) {
-        return new TensionGame.Bonus(effect(rod, Upgrade.SCHNUR), effect(rod, Upgrade.ROLLE), effect(rod, Upgrade.GRIFF));
+    public ReelGame.Bonus gameBonus(ItemStack rod) {
+        return new ReelGame.Bonus(effect(rod, Upgrade.SCHNUR), effect(rod, Upgrade.ROLLE), effect(rod, Upgrade.GRIFF));
     }
 
     public void setLevel(ItemStack rod, Upgrade upgrade, int level) {

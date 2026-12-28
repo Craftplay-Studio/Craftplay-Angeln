@@ -181,7 +181,9 @@ class ConfigurationTest {
         assertTrue(found > 50, "nur " + found + " Schlüssel gefunden");
         for (String key : List.of("menue.lexikon.eingetragen", "menue.lexikon.gefangen", "menue.lexikon.unbekannt",
                 "menue.lexikon.fortschritt.offen", "menue.lexikon.fortschritt.bereit", "menue.lexikon.fortschritt.abgeholt",
-                "minispiel.leiste-leicht", "minispiel.leiste-mittel", "minispiel.leiste-stark",
+                "upgrade.schnur.beschreibung", "upgrade.rolle.beschreibung", "upgrade.griff.beschreibung",
+                "upgrade.koeder.beschreibung", "upgrade.haken.beschreibung", "upgrade.lockstoff.beschreibung",
+                "minispiel.titel-treffer", "minispiel.titel-daneben", "minispiel.leiste-leicht", "minispiel.leiste-mittel", "minispiel.leiste-stark",
                 "event.art.gesamtlaenge.name", "event.art.gesamtlaenge.ziel", "event.art.gesamtlaenge.wert",
                 "event.art.kuerzeste.name", "event.art.kuerzeste.ziel", "event.art.kuerzeste.wert",
                 "event.art.seltenster.name", "event.art.seltenster.ziel", "event.art.seltenster.wert",
