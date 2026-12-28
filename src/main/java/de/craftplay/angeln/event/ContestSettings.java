@@ -25,7 +25,7 @@ import java.util.TreeMap;
 
 /** Geprüfte Werte aus der event.yml. {@code modes} enthält die eingeschalteten Arten und ist leer, wenn Events aus sind. */
 public record ContestSettings(Set<ContestMode> modes, int minutes, int minPlayers, int announceMinutes, Set<Integer> reminders, boolean bossBar,
-                              int minCatchesShortest, ZoneId zone, List<Slot> schedule,
+                              int minCatchesShortest, boolean regionsOnly, ZoneId zone, List<Slot> schedule,
                               SortedMap<Integer, Settings.Reward> rewards) {
     /** Schlüssel der Teilnahmebelohnung in {@link #rewards}. */
     public static final int PARTICIPATION = 0;
@@ -77,7 +77,7 @@ public record ContestSettings(Set<ContestMode> modes, int minutes, int minPlayer
         return new ContestSettings(Collections.unmodifiableSet(modes), Math.clamp(c.getInt("dauer-minuten"), 1, 1440),
                 Math.max(1, c.getInt("mindestspieler")), Math.max(0, c.getInt("ankuendigung-minuten")),
                 Set.copyOf(c.getIntegerList("restzeit-ansagen")), c.getBoolean("leiste"),
-                Math.max(1, c.getInt("kuerzeste-mindestfaenge")), zone, List.copyOf(schedule),
+                Math.max(1, c.getInt("kuerzeste-mindestfaenge")), c.getBoolean("nur-in-regionen"), zone, List.copyOf(schedule),
                 Collections.unmodifiableSortedMap(rewards));
     }
 

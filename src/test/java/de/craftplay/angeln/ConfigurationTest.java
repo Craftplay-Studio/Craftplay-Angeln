@@ -206,4 +206,15 @@ class ConfigurationTest {
         config.set("befehle.haupt", List.of("/fisch en"));
         assertThrows(IllegalArgumentException.class, () -> Settings.read(config, yaml("event.yml"), catalog()));
     }
+
+    @Test
+    void regionsAreRead() throws Exception {
+        YamlConfiguration config = yaml("config.yml");
+        assertTrue(Settings.read(config, yaml("event.yml"), catalog()).regions().isEmpty());
+        config.set("angeln.regionen", List.of("Angelsee", "world:Hafen "));
+        Settings settings = Settings.read(config, yaml("event.yml"), catalog());
+        assertEquals(Set.of("angelsee", "world:hafen"), settings.regions());
+        assertEquals(0, settings.regionVanillaShare());
+        assertTrue(settings.contests().regionsOnly());
+    }
 }

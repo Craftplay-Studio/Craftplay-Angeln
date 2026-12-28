@@ -28,6 +28,9 @@ restzeit-ansagen: [5, 1]
 leiste: true
 # Bei "kuerzeste" wird erst gewertet, wer so viele Fische hat. Sonst gewinnt ein einziger kleiner Fisch.
 kuerzeste-mindestfaenge: 3
+# true = es zählen nur Fänge in den WorldGuard-Regionen aus der config.yml (angeln.regionen).
+# Sind dort keine eingetragen, zählt es überall.
+nur-in-regionen: true
 # Zeitzone für den Zeitplan ("" = Zeitzone des Servers)
 zeitzone: Europe/Berlin
 # Automatische Starts ([] = nur per Befehl). Ohne "tage" gilt der Eintrag täglich.

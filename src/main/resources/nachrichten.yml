@@ -104,6 +104,8 @@ event:
     - '<ziel>'
     - '<gray>Dauer: <white><minuten> Minute(n)</white>. Es zählen nur Fische aus dem Minispiel. Rangliste: <aqua>/<befehl> event</aqua></gray>'
     - ''
+  nur-regionen: '<gray>Es zählen nur Fänge in: <white><regionen></white></gray>'
+  ausserhalb: '<gray>Dieser Fang zählt nicht für das Event. Angle dafür in: <white><regionen></white></gray>'
   leiste: '<gold><art></gold> <gray>|</gray> <white><zeit></white> <gray>|</gray> <stand>'
   stand: '<gray>Du: <white>Platz <platz></white>, <white><wert></white></gray>'
   stand-offen: '<gray>Noch <white><anzahl></white> Fisch(e) bis zur Wertung</gray>'
@@ -204,6 +206,7 @@ anleitung:
 
 reload:
   erfolg: '<green>Neu geladen: <anzahl> Fischarten.</green>'
+  region-fehlt: '<yellow>WorldGuard-Region <white><region></white> wurde nicht gefunden.</yellow>'
   fehler: '<red>Nicht geladen, die alten Einstellungen gelten weiter: <fehler></red>'
 gib:
   hilfe: '<red>Benutzung: /<befehl> gib <white>Spieler Fischkennung</white></red>'

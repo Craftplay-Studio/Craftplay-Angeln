@@ -11,6 +11,12 @@ angeln:
   # Anteil der Bisse, die normale Vanilla-Beute bringen (Fische, Schätze, Müll).
   # Diese Bisse laufen komplett wie in Vanilla ab, ohne Minispiel. 0.0 bis 1.0
   vanilla-anteil: 0.35
+  # WorldGuard-Regionen, in denen (fast) jeder Biss das Minispiel startet. Es zählt, wo der Schwimmer liegt.
+  # Beispiel: [angelsee] oder mit Welt [world:angelsee]. Außerhalb gilt weiter vanilla-anteil von oben;
+  # soll es das Minispiel nur in den Regionen geben, dort 1.0 eintragen.
+  regionen: []
+  # Vanilla-Anteil innerhalb der Regionen (0.0 = jeder Biss startet das Minispiel)
+  regionen-vanilla-anteil: 0.0
   # In diesen Welten bleibt alles Vanilla.
   gesperrte-welten: []
   # Fänge ab dieser Seltenheit werden auf dem Server angesagt ("" = nie).

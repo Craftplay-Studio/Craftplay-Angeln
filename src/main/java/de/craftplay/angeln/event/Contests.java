@@ -9,6 +9,7 @@ import de.craftplay.angeln.player.PlayerData;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandException;
 import org.bukkit.command.CommandSender;
@@ -26,6 +27,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Level;
+import java.util.stream.Collectors;
 
 /** Startet, zeigt und beendet Angel-Events. {@link #tick} läuft einmal pro Sekunde. */
 public final class Contests {
@@ -102,6 +104,16 @@ public final class Contests {
         }
     }
 
+    /** Zählen nur Fänge aus den eingestellten Regionen? */
+    private boolean restricted() {
+        return settings().regionsOnly() && !plugin.settings().regions().isEmpty() && plugin.regions().available();
+    }
+
+    private String regionNames() {
+        return plugin.settings().regions().stream().map(name -> name.substring(name.indexOf(':') + 1))
+                .distinct().sorted().collect(Collectors.joining(", "));
+    }
+
     private Component name(ContestMode mode) {
         return plugin.texts().get("event.art." + mode.id() + ".name");
     }
@@ -122,6 +134,7 @@ public final class Contests {
         for (Component line : plugin.texts().lines("event.start", "art", name(mode), "ziel", goal(mode), "minuten", minutes)) {
             plugin.getServer().sendMessage(line);
         }
+        if (restricted()) plugin.texts().send(plugin.getServer(), "event.nur-regionen", "regionen", regionNames());
         playSound(Sound.EVENT_RAID_HORN);
         updateBars(contest.ranking());
         return true;
@@ -159,8 +172,12 @@ public final class Contests {
     }
 
     /** Wertet einen selbst geangelten Fisch, falls gerade ein Event läuft. */
-    public void record(Player player, Catch fish) {
+    public void record(Player player, Catch fish, Location place) {
         if (contest == null || remaining() == 0) return;
+        if (restricted() && !plugin.regions().contains(plugin.settings().regions(), place)) {
+            plugin.texts().send(player, "event.ausserhalb", "regionen", regionNames());
+            return;
+        }
         contest.add(player.getUniqueId(), player.getName(), fish);
         updateBars(contest.ranking());
     }
@@ -225,6 +242,7 @@ public final class Contests {
         List<Score> ranking = contest.ranking();
         plugin.texts().send(target, "event.rangliste", "art", name(contest.mode()), "zeit", clock(remaining()));
         target.sendMessage(goal(contest.mode()));
+        if (restricted()) plugin.texts().send(target, "event.nur-regionen", "regionen", regionNames());
         sendPlaces(target, ranking, SHOWN_PLACES);
         if (target instanceof Player player) target.sendMessage(standing(ranking, player.getUniqueId()));
     }

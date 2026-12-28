@@ -9,17 +9,20 @@ import org.bukkit.configuration.ConfigurationSection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 /** Geprüfte Werte aus der config.yml und der event.yml. */
 public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity announceFrom, boolean actionBar,
                        int maxGameTicks, double difficultyFactor, double priceFactor, List<Double> starFactors,
                        boolean consumeOnEntry, boolean ownCatchesOnly, SortedMap<Integer, Reward> rewards,
                        Map<Upgrade, UpgradeSettings> upgrades, ContestSettings contests,
-                       List<String> mainCommand, List<String> lexiconCommand) {
+                       List<String> mainCommand, List<String> lexiconCommand,
+                       Set<String> regions, double regionVanillaShare) {
 
     /** Belohnung für Lexikon oder Event. */
     public record Reward(double money, int experience, List<String> commands) {
@@ -76,7 +79,9 @@ public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity an
                 c.getBoolean("lexikon.fisch-verbrauchen", true), c.getBoolean("lexikon.nur-eigene-faenge", true),
                 Collections.unmodifiableSortedMap(rewards),
                 upgrades, ContestSettings.read(events),
-                commandNames(c, "befehle.haupt"), commandNames(c, "befehle.lexikon"));
+                commandNames(c, "befehle.haupt"), commandNames(c, "befehle.lexikon"),
+                c.getStringList("angeln.regionen").stream().map(name -> name.trim().toLowerCase(Locale.ROOT)).collect(Collectors.toUnmodifiableSet()),
+                Math.clamp(c.getDouble("angeln.regionen-vanilla-anteil", 0), 0, 1));
     }
 
     private static List<String> commandNames(ConfigurationSection c, String path) {

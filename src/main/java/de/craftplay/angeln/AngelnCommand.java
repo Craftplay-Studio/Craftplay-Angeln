@@ -76,6 +76,9 @@ final class AngelnCommand extends Command {
         try {
             plugin.loadFiles();
             plugin.texts().send(sender, "reload.erfolg", "anzahl", plugin.catalog().species().size());
+            for (String region : plugin.regions().missing(plugin.settings().regions())) {
+                plugin.texts().send(sender, "reload.region-fehlt", "region", region);
+            }
         } catch (IllegalArgumentException e) {
             plugin.texts().send(sender, "reload.fehler", "fehler", e.getMessage());
         }

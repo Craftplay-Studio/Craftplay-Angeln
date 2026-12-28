@@ -47,8 +47,9 @@ public final class FishingListener implements Listener {
             shortenWait(event.getHook(), plugin.rods().effect(rod, Upgrade.LOCKSTOFF));
         } else if (event.getState() == PlayerFishEvent.State.BITE) {
             ThreadLocalRandom random = ThreadLocalRandom.current();
-            if (random.nextDouble() < plugin.settings().vanillaShare()) return;
             Location place = event.getHook().getLocation();
+            boolean inRegion = plugin.regions().contains(plugin.settings().regions(), place);
+            if (random.nextDouble() < (inRegion ? plugin.settings().regionVanillaShare() : plugin.settings().vanillaShare())) return;
             World world = place.getWorld();
             double luck = plugin.rods().effect(rod, Upgrade.KOEDER)
                     + rod.getEnchantmentLevel(Enchantment.LUCK_OF_THE_SEA) * 0.05;

@@ -33,6 +33,7 @@ public final class AngelnPlugin extends JavaPlugin {
     private Settings settings;
     private Texts texts;
     private Economy economy;
+    private final Regions regions = new Regions();
     private FishItems items;
     private Rods rods;
     private PlayerStore players;
@@ -66,6 +67,11 @@ public final class AngelnPlugin extends JavaPlugin {
         mainCommand = main.getName();
         texts = texts.withCommand(mainCommand);
         getServer().getScheduler().runTask(this, () -> checkCommands(main, lexiconCommand));
+        getServer().getScheduler().runTask(this, () -> {
+            for (String region : regions.missing(settings.regions())) {
+                getLogger().warning("WorldGuard-Region '" + region + "' nicht gefunden (config.yml, angeln.regionen).");
+            }
+        });
         getServer().getScheduler().runTaskTimer(this, sessions::tick, 1, 1);
         getServer().getScheduler().runTaskTimer(this, contests::tick, 20, 20);
         getServer().getScheduler().runTaskTimer(this, players::saveAll, 1200, 1200);
@@ -188,6 +194,10 @@ public final class AngelnPlugin extends JavaPlugin {
 
     public Economy economy() {
         return economy;
+    }
+
+    public Regions regions() {
+        return regions;
     }
 
     public FishItems items() {

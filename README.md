@@ -48,6 +48,10 @@ Die Namen `/fischen` und `/fischlexikon` lassen sich in der `config.yml` unter `
 - `nachrichten.yml`: alle Texte
 - `spieler/`: Lexikon und Rekorde je Spieler
 
+## WorldGuard-Regionen
+
+In der `config.yml` unter `angeln.regionen` lassen sich WorldGuard-Regionen eintragen, zum Beispiel `[angelsee]`. Dort startet jeder Biss das Minispiel. Außerhalb gilt weiter `vanilla-anteil`; mit `1.0` gibt es das Minispiel nur in den Regionen. Bei Events zählen dann nur Fänge aus diesen Regionen (`nur-in-regionen` in der `event.yml`).
+
 ## Angel-Events
 
 Gewertet werden nur eigene Fische aus dem Minispiel, die während des Events gefangen werden. Vanilla-Fische und vergebene Fische zählen nicht. Bei Gleichstand liegt vorne, wer den Stand zuerst erreicht hat. Bei der kürzesten Gesamtlänge wird erst ab 3 Fischen gewertet (`kuerzeste-mindestfaenge`). Zeitplan, Dauer, Mindestspielerzahl und Belohnungen stehen in der `event.yml`. Ein Serverneustart bricht ein laufendes Event ohne Wertung ab.
@@ -56,7 +60,7 @@ Gewertet werden nur eigene Fische aus dem Minispiel, die während des Events gef
 
 In der `event.yml` schaltet `aktiv: false` alle Events ab. Unter `arten` lassen sich einzelne Arten abschalten. Mit `zeitplan: []` gibt es nur noch Starts per Befehl. Danach `/fischen reload`; ein laufendes Event endet beim Abschalten ohne Wertung.
 
-## Umstieg von 0.2.0 bis 0.4.0
+## Umstieg von 0.2.0 oder neuer
 
 Nur die JAR ersetzen. Steht in der `config.yml` schon ein Abschnitt `event`, werden die Werte beim ersten Start in die neue `event.yml` übernommen. Der alte Abschnitt kann danach gelöscht werden.
 

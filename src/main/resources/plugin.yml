@@ -4,7 +4,7 @@ main: de.craftplay.angeln.AngelnPlugin
 api-version: '26.3'
 description: Erweitertes Angeln mit eigenen Fischarten, Minispiel, Upgrades, Events und Fischlexikon
 authors: [Craftplay-Studio]
-softdepend: [Vault]
+softdepend: [Vault, WorldGuard]
 permissions:
   craftplayangeln.nutzen:
     description: Eigene Fische fangen, Menüs und Lexikon benutzen

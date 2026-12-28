@@ -220,7 +220,7 @@ public final class FishingSessions {
         if (!plugin.players().get(player.getUniqueId()).entry(fish.species().id()).entered()) {
             plugin.texts().send(player, "fang.neu");
         }
-        plugin.contests().record(player, fish);
+        plugin.contests().record(player, fish, session.hook.getLocation());
         Rarity from = plugin.settings().announceFrom();
         if (from != null && rarity.rank() >= from.rank()) {
             plugin.texts().send(plugin.getServer(), "fang.ansage", "spieler", player.getName(), "fang", shown);
