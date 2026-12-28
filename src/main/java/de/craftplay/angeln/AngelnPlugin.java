@@ -1,5 +1,6 @@
 package de.craftplay.angeln;
 
+import de.craftplay.angeln.event.Contests;
 import de.craftplay.angeln.fish.Catalog;
 import de.craftplay.angeln.game.FishingListener;
 import de.craftplay.angeln.game.FishingSessions;
@@ -33,6 +34,7 @@ public final class AngelnPlugin extends JavaPlugin {
     private PlayerStore players;
     private Lexicon lexicon;
     private FishingSessions sessions;
+    private Contests contests;
 
     @Override
     public void onEnable() {
@@ -49,6 +51,7 @@ public final class AngelnPlugin extends JavaPlugin {
         players = new PlayerStore(getDataPath().resolve("spieler"), getLogger());
         lexicon = new Lexicon(this);
         sessions = new FishingSessions(this);
+        contests = new Contests(this);
 
         getServer().getPluginManager().registerEvents(new FishingListener(this), this);
         getServer().getPluginManager().registerEvents(new ItemListener(this), this);
@@ -60,6 +63,7 @@ public final class AngelnPlugin extends JavaPlugin {
             command.setTabCompleter(executor);
         }
         getServer().getScheduler().runTaskTimer(this, sessions::tick, 1, 1);
+        getServer().getScheduler().runTaskTimer(this, contests::tick, 20, 20);
         getServer().getScheduler().runTaskTimer(this, players::saveAll, 1200, 1200);
         getLogger().info(catalog.species().size() + " Fischarten geladen.");
     }
@@ -67,6 +71,7 @@ public final class AngelnPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         if (sessions != null) sessions.cancelAll();
+        if (contests != null) contests.abort();
         closeMenus();
         if (players != null) players.close();
     }
@@ -84,6 +89,7 @@ public final class AngelnPlugin extends JavaPlugin {
         catalog = newCatalog;
         settings = newSettings;
         texts = newTexts;
+        if (contests != null) contests.reschedule();
         closeMenus();
     }
 
@@ -145,5 +151,9 @@ public final class AngelnPlugin extends JavaPlugin {
 
     public FishingSessions sessions() {
         return sessions;
+    }
+
+    public Contests contests() {
+        return contests;
     }
 }

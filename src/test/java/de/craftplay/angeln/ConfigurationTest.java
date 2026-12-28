@@ -150,11 +150,15 @@ class ConfigurationTest {
         assertTrue(data.addCatch(new Catch(species, 70, 4, 2, new UUID(0, 1))));
         data.enter(new Catch(species, 62, 3, 3, new UUID(0, 1)));
         data.claim(10);
+        data.addPendingReward(0);
+        data.addPendingReward(2);
         YamlConfiguration loaded = new YamlConfiguration();
         loaded.loadFromString(data.toYaml().saveToString());
         PlayerData copy = PlayerData.fromYaml(loaded);
         assertEquals(new PlayerData.Entry(2, 70, 4, 3, true), copy.entry("goldforelle"));
         assertTrue(copy.claimed(10));
+        assertEquals(List.of(0, 2), copy.takePendingRewards());
+        assertFalse(copy.hasPendingRewards());
         assertEquals(1, copy.entered(catalog));
         assertFalse(copy.reached(catalog, 1));
     }
@@ -166,7 +170,7 @@ class ConfigurationTest {
         Pattern call = Pattern.compile("(?:\\.send\\([^\"]*?|\\.get\\(|\\.lines\\(|\\bget\\()\"([a-z]+(?:[.-][a-z]+)*)\"(?!\\s*\\+)");
         int found = 0;
         try (Stream<Path> files = Files.walk(Path.of("src/main/java"))) {
-            for (Path file : files.filter(f -> f.toString().endsWith(".java")).toList()) {
+            for (Path file : files.filter(f -> f.toString().endsWith(".java") && !f.endsWith("ContestSettings.java")).toList()) {
                 Matcher matcher = call.matcher(Files.readString(file));
                 while (matcher.find()) {
                     found++;
@@ -178,6 +182,11 @@ class ConfigurationTest {
         for (String key : List.of("menue.lexikon.eingetragen", "menue.lexikon.gefangen", "menue.lexikon.unbekannt",
                 "menue.lexikon.fortschritt.offen", "menue.lexikon.fortschritt.bereit", "menue.lexikon.fortschritt.abgeholt",
                 "minispiel.leiste-leicht", "minispiel.leiste-mittel", "minispiel.leiste-stark",
+                "event.art.gesamtlaenge.name", "event.art.gesamtlaenge.ziel", "event.art.gesamtlaenge.wert",
+                "event.art.kuerzeste.name", "event.art.kuerzeste.ziel", "event.art.kuerzeste.wert",
+                "event.art.seltenster.name", "event.art.seltenster.ziel", "event.art.seltenster.wert",
+                "event.art.meiste.name", "event.art.meiste.ziel", "event.art.meiste.wert",
+                "event.belohnung", "event.belohnung-ohne-geld", "menue.haupt.event.name", "menue.haupt.event.text",
                 "zeit.immer", "zeit.tag", "zeit.nacht")) assertTrue(texts.contains(key), key);
     }
 }

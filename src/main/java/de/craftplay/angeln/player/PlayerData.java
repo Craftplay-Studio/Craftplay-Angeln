@@ -5,8 +5,10 @@ import de.craftplay.angeln.fish.Catch;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -19,6 +21,7 @@ public final class PlayerData {
 
     private final Map<String, Entry> entries = new LinkedHashMap<>();
     private final Set<Integer> claimedRewards = new HashSet<>();
+    private final List<Integer> pendingRewards = new ArrayList<>();
     private boolean dirty;
 
     public static PlayerData fromYaml(YamlConfiguration yaml) {
@@ -32,6 +35,7 @@ public final class PlayerData {
             }
         }
         data.claimedRewards.addAll(yaml.getIntegerList("belohnungen-prozent"));
+        data.pendingRewards.addAll(yaml.getIntegerList("event-belohnungen-offen"));
         return data;
     }
 
@@ -46,6 +50,7 @@ public final class PlayerData {
             yaml.set(path + "eingetragen", e.entered());
         });
         yaml.set("belohnungen-prozent", claimedRewards.stream().sorted().toList());
+        if (!pendingRewards.isEmpty()) yaml.set("event-belohnungen-offen", List.copyOf(pendingRewards));
         return yaml;
     }
 
@@ -85,6 +90,23 @@ public final class PlayerData {
     public void claim(int percent) {
         claimedRewards.add(percent);
         dirty = true;
+    }
+
+    /** Merkt eine Event-Belohnung vor, weil der Spieler am Ende nicht online war. */
+    public void addPendingReward(int place) {
+        pendingRewards.add(place);
+        dirty = true;
+    }
+
+    public boolean hasPendingRewards() {
+        return !pendingRewards.isEmpty();
+    }
+
+    public List<Integer> takePendingRewards() {
+        List<Integer> result = List.copyOf(pendingRewards);
+        pendingRewards.clear();
+        dirty = true;
+        return result;
     }
 
     boolean takeDirty() {

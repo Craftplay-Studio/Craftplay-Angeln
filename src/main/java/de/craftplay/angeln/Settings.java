@@ -1,5 +1,6 @@
 package de.craftplay.angeln;
 
+import de.craftplay.angeln.event.ContestSettings;
 import de.craftplay.angeln.fish.Rarity;
 import de.craftplay.angeln.fish.Catalog;
 import de.craftplay.angeln.item.Upgrade;
@@ -16,10 +17,15 @@ import java.util.TreeMap;
 /** Geprüfte Werte aus der config.yml. */
 public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity announceFrom, boolean actionBar,
                        int maxGameTicks, double difficultyFactor, double priceFactor, List<Double> starFactors,
-                       boolean consumeOnEntry, boolean ownCatchesOnly, SortedMap<Integer, Reward> rewards, Map<Upgrade, UpgradeSettings> upgrades) {
+                       boolean consumeOnEntry, boolean ownCatchesOnly, SortedMap<Integer, Reward> rewards,
+                       Map<Upgrade, UpgradeSettings> upgrades, ContestSettings contests) {
 
-    /** Belohnung für einen Anteil eingetragener Arten. */
+    /** Belohnung für Lexikon oder Event. */
     public record Reward(double money, int experience, List<String> commands) {
+        public static Reward read(ConfigurationSection section, String key) {
+            return new Reward(Math.max(0, section.getDouble(key + ".geld")), Math.max(0, section.getInt(key + ".erfahrung")),
+                    List.copyOf(section.getStringList(key + ".befehle")));
+        }
     }
 
     public record UpgradeSettings(double effect, List<Double> money, List<Integer> levels) {
@@ -58,9 +64,7 @@ public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity an
                 if (!key.matches("[1-9][0-9]?|100")) {
                     throw new IllegalArgumentException("lexikon.belohnungen." + key + ": muss eine Prozentzahl von 1 bis 100 sein");
                 }
-                rewards.put(Integer.parseInt(key), new Reward(Math.max(0, rewardSection.getDouble(key + ".geld")),
-                        Math.max(0, rewardSection.getInt(key + ".erfahrung")),
-                        List.copyOf(rewardSection.getStringList(key + ".befehle"))));
+                rewards.put(Integer.parseInt(key), Reward.read(rewardSection, key));
             }
         }
         return new Settings(Math.clamp(c.getDouble("angeln.vanilla-anteil", 0.35), 0, 1),
@@ -70,6 +74,6 @@ public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity an
                 Math.max(0, c.getDouble("minispiel.schwierigkeit", 1)), priceFactor, stars,
                 c.getBoolean("lexikon.fisch-verbrauchen", true), c.getBoolean("lexikon.nur-eigene-faenge", true),
                 Collections.unmodifiableSortedMap(rewards),
-                upgrades);
+                upgrades, ContestSettings.read(c));
     }
 }

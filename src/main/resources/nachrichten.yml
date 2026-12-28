@@ -76,6 +76,52 @@ upgrade:
     name: '<white>Lockstoff</white>'
     text: ['<gray>Fische beißen schneller an.</gray>']
 
+event:
+  art:
+    gesamtlaenge:
+      name: 'Größte Gesamtlänge'
+      ziel: '<gray>Die Längen all deiner Fische werden addiert. Die größte Summe gewinnt.</gray>'
+      wert: '<cm> cm'
+    kuerzeste:
+      name: 'Kürzeste Gesamtlänge'
+      ziel: '<gray>Die Längen all deiner Fische werden addiert. Die kleinste Summe gewinnt, gewertet wird ab <white><anzahl></white> Fischen.</gray>'
+      wert: '<cm> cm'
+    seltenster:
+      name: 'Seltenster Fisch'
+      ziel: '<gray>Der seltenste Fisch gewinnt. Bei gleicher Seltenheit zählen die Sterne.</gray>'
+      wert: '<fang>'
+    meiste:
+      name: 'Meiste Fische'
+      ziel: '<gray>Wer die meisten Fische fängt, gewinnt.</gray>'
+      wert: '<anzahl> Fisch(e)'
+  ankuendigung: '<gold>In <minuten> Minute(n) startet ein Angel-Event: <white><art></white></gold>'
+  zu-wenig-spieler: '<gray>Das Angel-Event fällt aus. Dafür müssen mindestens <anzahl> Spieler online sein.</gray>'
+  start:
+    - ''
+    - '<gold>Angel-Event gestartet: <white><art></white></gold>'
+    - '<ziel>'
+    - '<gray>Dauer: <white><minuten> Minute(n)</white>. Es zählen nur Fische aus dem Minispiel. Rangliste: <aqua>/angeln event</aqua></gray>'
+    - ''
+  leiste: '<gold><art></gold> <gray>|</gray> <white><zeit></white> <gray>|</gray> <stand>'
+  stand: '<gray>Du: <white>Platz <platz></white>, <white><wert></white></gray>'
+  stand-offen: '<gray>Noch <white><anzahl></white> Fisch(e) bis zur Wertung</gray>'
+  fuehrung: '<gold><spieler></gold> <gray>führt jetzt im Angel-Event: <white><wert></white></gray>'
+  restzeit: '<gold>Das Angel-Event läuft noch <minuten> Minute(n).</gold>'
+  rangliste: '<gold><art></gold> <gray>noch <white><zeit></white> Minuten</gray>'
+  platz: '<gold><platz>.</gold> <white><spieler></white> <gray><wert></gray>'
+  niemand: '<gray>Noch ist niemand in der Wertung.</gray>'
+  ende: '<gold>Das Angel-Event ist vorbei: <white><art></white></gold>'
+  abgebrochen: '<red>Das Angel-Event wurde ohne Wertung abgebrochen.</red>'
+  fuer-platz: 'Platz <platz>'
+  fuer-teilnahme: 'deine Teilnahme'
+  belohnung: '<gold>Belohnung für <wofuer>: <geld> und <erfahrung> Erfahrung.</gold>'
+  belohnung-ohne-geld: '<gold>Belohnung für <wofuer>: <erfahrung> Erfahrung.</gold>'
+  keines: '<gray>Gerade läuft kein Angel-Event, und es ist keines geplant.</gray>'
+  naechstes: '<gray>Nächstes Angel-Event: <white><art></white> am <white><zeit> Uhr</white></gray>'
+  laeuft-schon: '<red>Es läuft schon ein Angel-Event.</red>'
+  laeuft-nicht: '<red>Gerade läuft kein Angel-Event.</red>'
+  hilfe: '<red>Benutzung: /angeln event <white>start [gesamtlaenge|kuerzeste|seltenster|meiste|zufall] [Minuten]</white>, <white>ende</white> oder <white>abbruch</white></red>'
+
 zeit:
   immer: 'Tag und Nacht'
   tag: 'nur am Tag'
@@ -96,6 +142,9 @@ menue:
     upgrades:
       name: '<green>Angel verbessern</green>'
       text: ['<gray>Halte die Angel in der Haupthand.</gray>']
+    event:
+      name: '<light_purple>Angel-Event</light_purple>'
+      text: ['<gray>Laufende Rangliste oder</gray>', '<gray>nächster Termin</gray>']
     hilfe:
       name: '<white>Hilfe</white>'
       text: ['<gray>So funktioniert das Angeln.</gray>']
@@ -147,7 +196,7 @@ hilfe:
   - '<gray>Beißt ein besonderer Fisch an, startet ein Minispiel. <white>Schleichen</white> bewegt die Markierung nach rechts, <white>loslassen</white> nach links. Halte sie im grünen Bereich.</gray>'
   - '<gray>Braten: Ofen, Räucherofen oder Lagerfeuer. Ausstellen: in einen Rahmen legen.</gray>'
   - '<aqua>/angeln</aqua> <gray>Menü,</gray> <aqua>/angeln verkaufen</aqua> <gray>Verkauf,</gray> <aqua>/angeln upgrades</aqua> <gray>Angel verbessern</gray>'
-  - '<aqua>/fischlexikon</aqua> <gray>Lexikon,</gray> <aqua>/angeln eintragen</aqua> <gray>Fisch in der Hand eintragen</gray>'
+  - '<aqua>/fischlexikon</aqua> <gray>Lexikon,</gray> <aqua>/angeln eintragen</aqua> <gray>Fisch in der Hand eintragen,</gray> <aqua>/angeln event</aqua> <gray>Angel-Event</gray>'
 
 reload:
   erfolg: '<green>Neu geladen: <anzahl> Fischarten.</green>'

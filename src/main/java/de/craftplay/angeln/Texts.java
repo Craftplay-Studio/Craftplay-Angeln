@@ -22,7 +22,9 @@ public final class Texts {
     }
 
     public Component get(String key, Object... placeholders) {
-        return parse(source.getString(key, key), placeholders);
+        // getString(key, key) würde Texte übergehen, die nur in der mitgelieferten Datei stehen.
+        String text = source.getString(key);
+        return parse(text == null ? key : text, placeholders);
     }
 
     /** Mehrzeiliger Text, z. B. für Item-Beschreibungen. */

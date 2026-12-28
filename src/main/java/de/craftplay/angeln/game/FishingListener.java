@@ -88,11 +88,13 @@ public final class FishingListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         plugin.players().get(event.getPlayer().getUniqueId());
+        plugin.contests().join(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onQuit(PlayerQuitEvent event) {
         plugin.sessions().cancel(event.getPlayer());
+        plugin.contests().quit(event.getPlayer());
         plugin.players().unload(event.getPlayer().getUniqueId());
     }
 }

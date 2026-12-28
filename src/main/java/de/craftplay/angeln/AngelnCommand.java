@@ -1,5 +1,7 @@
 package de.craftplay.angeln;
 
+import de.craftplay.angeln.event.ContestMode;
+import de.craftplay.angeln.event.Contests;
 import de.craftplay.angeln.fish.Catch;
 import de.craftplay.angeln.fish.CatchRoller;
 import de.craftplay.angeln.fish.Species;
@@ -34,6 +36,7 @@ final class AngelnCommand implements TabExecutor {
             case "hilfe" -> plugin.texts().lines("hilfe").forEach(sender::sendMessage);
             case "reload" -> reload(sender);
             case "gib" -> give(sender, args);
+            case "event" -> contest(sender, args);
             case "menue", "lexikon", "verkaufen", "upgrades", "eintragen" -> {
                 if (sender instanceof Player player) playerAction(player, action);
                 else plugin.texts().send(sender, "fehler.nur-spieler");
@@ -66,6 +69,37 @@ final class AngelnCommand implements TabExecutor {
         }
     }
 
+    private void contest(CommandSender sender, String[] args) {
+        Contests contests = plugin.contests();
+        if (args.length < 2) {
+            contests.showStatus(sender);
+            return;
+        }
+        if (!sender.hasPermission(ADMIN)) {
+            plugin.texts().send(sender, "fehler.rechte");
+            return;
+        }
+        switch (args[1].toLowerCase(Locale.ROOT)) {
+            case "start" -> {
+                boolean random = args.length < 3 || args[2].equalsIgnoreCase("zufall");
+                ContestMode mode = random ? Contests.randomMode() : ContestMode.byId(args[2]);
+                boolean validTime = args.length < 4 || args[3].matches("[1-9][0-9]{0,2}");
+                if (mode == null || !validTime) {
+                    plugin.texts().send(sender, "event.hilfe");
+                    return;
+                }
+                int minutes = args.length < 4 ? plugin.settings().contests().minutes() : Integer.parseInt(args[3]);
+                if (!contests.start(mode, minutes)) plugin.texts().send(sender, "event.laeuft-schon");
+            }
+            case "ende", "abbruch" -> {
+                if (!contests.running()) plugin.texts().send(sender, "event.laeuft-nicht");
+                else if (args[1].equalsIgnoreCase("ende")) contests.finish();
+                else contests.abort();
+            }
+            default -> plugin.texts().send(sender, "event.hilfe");
+        }
+    }
+
     private void give(CommandSender sender, String[] args) {
         if (!sender.hasPermission(ADMIN)) {
             plugin.texts().send(sender, "fehler.rechte");
@@ -88,12 +122,18 @@ final class AngelnCommand implements TabExecutor {
         boolean admin = sender.hasPermission(ADMIN);
         Stream<String> options = Stream.empty();
         if (args.length == 1) {
-            List<String> all = new ArrayList<>(List.of("lexikon", "verkaufen", "upgrades", "eintragen", "hilfe"));
+            List<String> all = new ArrayList<>(List.of("lexikon", "verkaufen", "upgrades", "eintragen", "event", "hilfe"));
             if (admin) all.addAll(List.of("reload", "gib"));
             options = all.stream();
         } else if (admin && args[0].equalsIgnoreCase("gib")) {
             if (args.length == 2) options = plugin.getServer().getOnlinePlayers().stream().map(Player::getName);
             if (args.length == 3) options = plugin.catalog().species().stream().map(Species::id);
+        }
+        if (admin && args[0].equalsIgnoreCase("event")) {
+            if (args.length == 2) options = Stream.of("start", "ende", "abbruch");
+            if (args.length == 3 && args[1].equalsIgnoreCase("start")) {
+                options = Stream.concat(Stream.of("zufall"), Stream.of(ContestMode.values()).map(ContestMode::id));
+            }
         }
         String start = args[args.length - 1].toLowerCase(Locale.ROOT);
         return options.filter(o -> o.toLowerCase(Locale.ROOT).startsWith(start)).toList();

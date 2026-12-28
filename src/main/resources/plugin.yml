@@ -2,7 +2,7 @@ name: CraftplayAngeln
 version: '${project.version}'
 main: de.craftplay.angeln.AngelnPlugin
 api-version: '26.3'
-description: Erweitertes Angeln mit eigenen Fischarten, Minispiel, Upgrades und Fischlexikon
+description: Erweitertes Angeln mit eigenen Fischarten, Minispiel, Upgrades, Events und Fischlexikon
 authors: [Craftplay-Studio]
 softdepend: [Vault]
 commands:
@@ -26,5 +26,5 @@ permissions:
     description: Angel verbessern
     default: true
   craftplayangeln.admin:
-    description: Neu laden und Fische vergeben
+    description: Neu laden, Fische vergeben und Events steuern
     default: op
