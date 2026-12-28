@@ -11,7 +11,6 @@ import de.craftplay.angeln.menu.SellMenu;
 import de.craftplay.angeln.menu.UpgradeMenu;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -20,17 +19,30 @@ import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Stream;
 
-final class AngelnCommand implements TabExecutor {
+/** Hauptbefehl oder Lexikonbefehl. Die Namen stehen in der config.yml, deshalb nicht in der plugin.yml. */
+final class AngelnCommand extends Command {
     private static final String ADMIN = "craftplayangeln.admin";
     private final AngelnPlugin plugin;
+    private final boolean lexicon;
+    private final List<String> names;
 
-    AngelnCommand(AngelnPlugin plugin) {
+    AngelnCommand(AngelnPlugin plugin, List<String> names, boolean lexicon) {
+        super(names.getFirst(), lexicon ? "Öffnet das Fischlexikon" : "Alle Funktionen rund ums Angeln",
+                "/" + names.getFirst(), names.subList(1, names.size()));
         this.plugin = plugin;
+        this.lexicon = lexicon;
+        this.names = names;
+        setPermission("craftplayangeln.nutzen");
+    }
+
+    List<String> names() {
+        return names;
     }
 
     @Override
-    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        String action = command.getName().equals("fischlexikon") ? "lexikon"
+    public boolean execute(CommandSender sender, String label, String[] args) {
+        if (!plugin.isEnabled() || !testPermission(sender)) return true;
+        String action = lexicon ? "lexikon"
                 : args.length == 0 ? "menue" : args[0].toLowerCase(Locale.ROOT);
         switch (action) {
             case "hilfe" -> plugin.texts().lines("hilfe").forEach(sender::sendMessage);
@@ -125,8 +137,8 @@ final class AngelnCommand implements TabExecutor {
     }
 
     @Override
-    public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
-        if (command.getName().equals("fischlexikon")) return List.of();
+    public List<String> tabComplete(CommandSender sender, String label, String[] args) {
+        if (lexicon || args.length == 0) return List.of();
         boolean admin = sender.hasPermission(ADMIN);
         Stream<String> options = Stream.empty();
         if (args.length == 1) {

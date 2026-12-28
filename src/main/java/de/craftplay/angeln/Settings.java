@@ -18,7 +18,8 @@ import java.util.TreeMap;
 public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity announceFrom, boolean actionBar,
                        int maxGameTicks, double difficultyFactor, double priceFactor, List<Double> starFactors,
                        boolean consumeOnEntry, boolean ownCatchesOnly, SortedMap<Integer, Reward> rewards,
-                       Map<Upgrade, UpgradeSettings> upgrades, ContestSettings contests) {
+                       Map<Upgrade, UpgradeSettings> upgrades, ContestSettings contests,
+                       List<String> mainCommand, List<String> lexiconCommand) {
 
     /** Belohnung für Lexikon oder Event. */
     public record Reward(double money, int experience, List<String> commands) {
@@ -74,6 +75,15 @@ public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity an
                 Math.max(0, c.getDouble("minispiel.schwierigkeit", 1)), priceFactor, stars,
                 c.getBoolean("lexikon.fisch-verbrauchen", true), c.getBoolean("lexikon.nur-eigene-faenge", true),
                 Collections.unmodifiableSortedMap(rewards),
-                upgrades, ContestSettings.read(events));
+                upgrades, ContestSettings.read(events),
+                commandNames(c, "befehle.haupt"), commandNames(c, "befehle.lexikon"));
+    }
+
+    private static List<String> commandNames(ConfigurationSection c, String path) {
+        List<String> names = c.getStringList(path);
+        if (names.isEmpty() || !names.stream().allMatch(n -> n.matches("[a-z0-9äöüß_-]+"))) {
+            throw new IllegalArgumentException(path + ": braucht mindestens einen Namen aus Kleinbuchstaben, ohne Schrägstrich und Leerzeichen");
+        }
+        return List.copyOf(names);
     }
 }

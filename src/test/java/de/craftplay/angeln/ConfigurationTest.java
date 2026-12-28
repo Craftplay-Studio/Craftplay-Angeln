@@ -189,4 +189,19 @@ class ConfigurationTest {
                 "event.belohnung", "event.belohnung-ohne-geld", "menue.haupt.event.name", "menue.haupt.event.text",
                 "zeit.immer", "zeit.tag", "zeit.nacht")) assertTrue(texts.contains(key), key);
     }
+
+    @Test
+    void commandNameIsShownInTexts() throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.set("alt", "Hilfe: /angeln event");
+        yaml.set("neu", "Hilfe: /<befehl> event");
+        Texts texts = new Texts(yaml, "fischen").withCommand("fisch");
+        var plain = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText();
+        assertEquals("Hilfe: /fisch event", plain.serialize(texts.get("alt")));
+        assertEquals("Hilfe: /fisch event", plain.serialize(texts.get("neu")));
+
+        YamlConfiguration config = yaml("config.yml");
+        config.set("befehle.haupt", List.of("/fisch en"));
+        assertThrows(IllegalArgumentException.class, () -> Settings.read(config, yaml("event.yml"), catalog()));
+    }
 }

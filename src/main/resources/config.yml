@@ -1,5 +1,11 @@
 # Craftplay Angeln - Haupteinstellungen
-# Fischarten stehen in fische.yml, Angel-Events in event.yml, alle Texte in nachrichten.yml. Neu laden mit /angeln reload.
+# Fischarten stehen in fische.yml, Angel-Events in event.yml, alle Texte in nachrichten.yml. Neu laden mit /fischen reload.
+
+# Namen der Befehle ohne Schrägstrich. Der erste ist der Hauptname, weitere sind Kurzformen.
+# Belegt ein anderes Plugin einen Namen, hier einen freien eintragen. Änderungen gelten erst nach einem Neustart.
+befehle:
+  haupt: [fischen]
+  lexikon: [fischlexikon, lexikon]
 
 angeln:
   # Anteil der Bisse, die normale Vanilla-Beute bringen (Fische, Schätze, Müll).

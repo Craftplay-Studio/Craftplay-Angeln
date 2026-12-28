@@ -6,7 +6,7 @@
 #   seltenster   = seltenster Fisch, bei gleicher Seltenheit zählen die Sterne
 #   meiste       = die meisten Fische
 #   zufall       = eine der vier Arten
-# Neu laden mit /angeln reload.
+# Neu laden mit /fischen reload.
 
 # false = Events komplett aus: keine geplanten Starts, kein Start per Befehl, kein Knopf im Menü.
 aktiv: true
@@ -18,7 +18,7 @@ arten:
   meiste: true
 
 dauer-minuten: 15
-# So viele Spieler müssen für einen geplanten Start online sein. Gilt nicht für /angeln event start.
+# So viele Spieler müssen für einen geplanten Start online sein. Gilt nicht für /fischen event start.
 mindestspieler: 3
 # So viele Minuten vor dem Start wird das Event angekündigt (0 = nie).
 ankuendigung-minuten: 5

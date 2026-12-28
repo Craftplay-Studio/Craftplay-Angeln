@@ -1,5 +1,6 @@
 # Alle Texte im MiniMessage-Format (https://docs.papermc.io/adventure/minimessage/format/)
 # Wörter in spitzen Klammern wie <fang> sind Platzhalter.
+# <befehl> ist überall der Hauptbefehl aus der config.yml, zum Beispiel fischen.
 
 prefix: '<dark_aqua>Angeln</dark_aqua> <dark_gray>»</dark_gray> '
 
@@ -100,7 +101,7 @@ event:
     - ''
     - '<gold>Angel-Event gestartet: <white><art></white></gold>'
     - '<ziel>'
-    - '<gray>Dauer: <white><minuten> Minute(n)</white>. Es zählen nur Fische aus dem Minispiel. Rangliste: <aqua>/angeln event</aqua></gray>'
+    - '<gray>Dauer: <white><minuten> Minute(n)</white>. Es zählen nur Fische aus dem Minispiel. Rangliste: <aqua>/<befehl> event</aqua></gray>'
     - ''
   leiste: '<gold><art></gold> <gray>|</gray> <white><zeit></white> <gray>|</gray> <stand>'
   stand: '<gray>Du: <white>Platz <platz></white>, <white><wert></white></gray>'
@@ -122,7 +123,7 @@ event:
   art-deaktiviert: '<red>Diese Event-Art ist in der event.yml abgeschaltet.</red>'
   laeuft-schon: '<red>Es läuft schon ein Angel-Event.</red>'
   laeuft-nicht: '<red>Gerade läuft kein Angel-Event.</red>'
-  hilfe: '<red>Benutzung: /angeln event <white>start [gesamtlaenge|kuerzeste|seltenster|meiste|zufall] [Minuten]</white>, <white>ende</white> oder <white>abbruch</white></red>'
+  hilfe: '<red>Benutzung: /<befehl> event <white>start [gesamtlaenge|kuerzeste|seltenster|meiste|zufall] [Minuten]</white>, <white>ende</white> oder <white>abbruch</white></red>'
 
 zeit:
   immer: 'Tag und Nacht'
@@ -197,18 +198,18 @@ hilfe:
   - '<dark_aqua>So funktioniert das Angeln</dark_aqua>'
   - '<gray>Beißt ein besonderer Fisch an, startet ein Minispiel. <white>Schleichen</white> bewegt die Markierung nach rechts, <white>loslassen</white> nach links. Halte sie im grünen Bereich.</gray>'
   - '<gray>Braten: Ofen, Räucherofen oder Lagerfeuer. Ausstellen: in einen Rahmen legen.</gray>'
-  - '<aqua>/angeln</aqua> <gray>Menü,</gray> <aqua>/angeln verkaufen</aqua> <gray>Verkauf,</gray> <aqua>/angeln upgrades</aqua> <gray>Angel verbessern</gray>'
-  - '<aqua>/fischlexikon</aqua> <gray>Lexikon,</gray> <aqua>/angeln eintragen</aqua> <gray>Fisch in der Hand eintragen,</gray> <aqua>/angeln event</aqua> <gray>Angel-Event</gray>'
+  - '<aqua>/<befehl></aqua> <gray>Menü,</gray> <aqua>/<befehl> verkaufen</aqua> <gray>Verkauf,</gray> <aqua>/<befehl> upgrades</aqua> <gray>Angel verbessern</gray>'
+  - '<aqua>/<befehl> lexikon</aqua> <gray>Lexikon,</gray> <aqua>/<befehl> eintragen</aqua> <gray>Fisch in der Hand eintragen,</gray> <aqua>/<befehl> event</aqua> <gray>Angel-Event</gray>'
 
 reload:
   erfolg: '<green>Neu geladen: <anzahl> Fischarten.</green>'
   fehler: '<red>Nicht geladen, die alten Einstellungen gelten weiter: <fehler></red>'
 gib:
-  hilfe: '<red>Benutzung: /angeln gib <white>Spieler Fischkennung</white></red>'
+  hilfe: '<red>Benutzung: /<befehl> gib <white>Spieler Fischkennung</white></red>'
   erfolg: '<green><spieler> erhält <fang>.</green>'
 fehler:
   rechte: '<red>Dafür fehlt dir die Berechtigung.</red>'
   nur-spieler: '<red>Das geht nur im Spiel.</red>'
-  befehl: '<red>Unbekannter Befehl. Hilfe: /angeln hilfe</red>'
+  befehl: '<red>Unbekannter Befehl. Hilfe: /<befehl> hilfe</red>'
   zahlung: '<red>Die Zahlung ist fehlgeschlagen. Es wurde nichts geändert.</red>'
   keine-wirtschaft: '<red>Der Verkauf ist nicht verfügbar, weil keine Wirtschaft gefunden wurde.</red>'

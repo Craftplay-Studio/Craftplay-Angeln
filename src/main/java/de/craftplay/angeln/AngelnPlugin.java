@@ -12,7 +12,7 @@ import de.craftplay.angeln.menu.Menu;
 import de.craftplay.angeln.menu.MenuListener;
 import de.craftplay.angeln.player.Lexicon;
 import de.craftplay.angeln.player.PlayerStore;
-import org.bukkit.command.PluginCommand;
+import org.bukkit.command.CommandMap;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 public final class AngelnPlugin extends JavaPlugin {
@@ -37,6 +39,7 @@ public final class AngelnPlugin extends JavaPlugin {
     private Lexicon lexicon;
     private FishingSessions sessions;
     private Contests contests;
+    private String mainCommand;
 
     @Override
     public void onEnable() {
@@ -58,16 +61,47 @@ public final class AngelnPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new FishingListener(this), this);
         getServer().getPluginManager().registerEvents(new ItemListener(this), this);
         getServer().getPluginManager().registerEvents(new MenuListener(), this);
-        AngelnCommand executor = new AngelnCommand(this);
-        for (String name : new String[]{"angeln", "fischlexikon"}) {
-            PluginCommand command = Objects.requireNonNull(getCommand(name));
-            command.setExecutor(executor);
-            command.setTabCompleter(executor);
-        }
+        AngelnCommand main = registerCommand(settings.mainCommand(), false);
+        AngelnCommand lexiconCommand = registerCommand(settings.lexiconCommand(), true);
+        mainCommand = main.getName();
+        texts = texts.withCommand(mainCommand);
+        getServer().getScheduler().runTask(this, () -> checkCommands(main, lexiconCommand));
         getServer().getScheduler().runTaskTimer(this, sessions::tick, 1, 1);
         getServer().getScheduler().runTaskTimer(this, contests::tick, 20, 20);
         getServer().getScheduler().runTaskTimer(this, players::saveAll, 1200, 1200);
         getLogger().info(catalog.species().size() + " Fischarten geladen.");
+    }
+
+    /** Belegt nur freie Namen, damit kein fremder Befehl überschrieben wird. */
+    private AngelnCommand registerCommand(List<String> names, boolean lexicon) {
+        CommandMap map = getServer().getCommandMap();
+        List<String> free = names.stream().filter(name -> map.getCommand(name) == null).toList();
+        names.stream().filter(name -> !free.contains(name)).forEach(this::warnTaken);
+        String prefix = getName().toLowerCase(Locale.ROOT);
+        AngelnCommand command = new AngelnCommand(this,
+                free.isEmpty() ? List.of(lexicon ? prefix + "-lexikon" : prefix) : free, lexicon);
+        map.register(prefix, command);
+        return command;
+    }
+
+    /** Später geladene Plugins können Namen noch übernehmen, deshalb wird nach dem Start geprüft, was übrig ist. */
+    private void checkCommands(AngelnCommand main, AngelnCommand lexiconCommand) {
+        CommandMap map = getServer().getCommandMap();
+        String usable = null;
+        for (AngelnCommand command : List.of(main, lexiconCommand)) {
+            for (String name : command.names()) {
+                if (map.getCommand(name) != command) warnTaken(name);
+                else if (command == main && usable == null) usable = name;
+            }
+        }
+        mainCommand = usable == null ? getName().toLowerCase(Locale.ROOT) + ":" + main.getName() : usable;
+        texts = texts.withCommand(mainCommand);
+        getLogger().info("Hauptbefehl: /" + mainCommand);
+    }
+
+    private void warnTaken(String name) {
+        getLogger().warning("Der Befehl /" + name + " ist schon belegt. "
+                + "Einen freien Namen in der config.yml unter 'befehle' eintragen und neu starten.");
     }
 
     @Override
@@ -88,7 +122,8 @@ public final class AngelnPlugin extends JavaPlugin {
         Catalog newCatalog = new Catalog(config, read("fische.yml", false));
         migrateEvents(config);
         Settings newSettings = Settings.read(config, read("event.yml", true), newCatalog);
-        Texts newTexts = new Texts(read("nachrichten.yml", true));
+        Texts newTexts = new Texts(read("nachrichten.yml", true),
+                mainCommand == null ? newSettings.mainCommand().getFirst() : mainCommand);
         catalog = newCatalog;
         settings = newSettings;
         texts = newTexts;

@@ -20,23 +20,25 @@ Ein einstellbarer Teil der Bisse (`vanilla-anteil`, Standard 35 %) läuft komple
 
 1. `CraftplayAngeln-<Version>.jar` in den Ordner `plugins` legen.
 2. Für Verkauf und Geldkosten Vault und ein Wirtschafts-Plugin installieren. Ohne beides kosten Upgrades nur Erfahrungslevel, und der Verkauf ist aus.
-3. Server starten. Einstellungen liegen in `plugins/CraftplayAngeln`, neu laden mit `/angeln reload`.
+3. Server starten. Einstellungen liegen in `plugins/CraftplayAngeln`, neu laden mit `/fischen reload`.
 
 ## Befehle
 
 | Befehl | Wirkung | Recht |
 |---|---|---|
-| `/angeln` | Hauptmenü | `craftplayangeln.nutzen` |
+| `/fischen` | Hauptmenü | `craftplayangeln.nutzen` |
 | `/fischlexikon`, `/lexikon` | Fischlexikon | `craftplayangeln.nutzen` |
-| `/angeln eintragen` | Fisch in der Hand eintragen | `craftplayangeln.nutzen` |
-| `/angeln verkaufen` | Fische verkaufen | `craftplayangeln.verkaufen` |
-| `/angeln upgrades` | Angel in der Haupthand verbessern | `craftplayangeln.upgrade` |
-| `/angeln event` | Rangliste oder nächster Termin | `craftplayangeln.nutzen` |
-| `/angeln event start [Art] [Minuten]` | Event starten (`gesamtlaenge`, `kuerzeste`, `seltenster`, `meiste`, `zufall`) | `craftplayangeln.admin` |
-| `/angeln event ende` | Event sofort werten | `craftplayangeln.admin` |
-| `/angeln event abbruch` | Event ohne Wertung beenden | `craftplayangeln.admin` |
-| `/angeln gib <Spieler> <Fischkennung>` | Fisch vergeben | `craftplayangeln.admin` |
-| `/angeln reload` | Einstellungen neu laden | `craftplayangeln.admin` |
+| `/fischen eintragen` | Fisch in der Hand eintragen | `craftplayangeln.nutzen` |
+| `/fischen verkaufen` | Fische verkaufen | `craftplayangeln.verkaufen` |
+| `/fischen upgrades` | Angel in der Haupthand verbessern | `craftplayangeln.upgrade` |
+| `/fischen event` | Rangliste oder nächster Termin | `craftplayangeln.nutzen` |
+| `/fischen event start [Art] [Minuten]` | Event starten (`gesamtlaenge`, `kuerzeste`, `seltenster`, `meiste`, `zufall`) | `craftplayangeln.admin` |
+| `/fischen event ende` | Event sofort werten | `craftplayangeln.admin` |
+| `/fischen event abbruch` | Event ohne Wertung beenden | `craftplayangeln.admin` |
+| `/fischen gib <Spieler> <Fischkennung>` | Fisch vergeben | `craftplayangeln.admin` |
+| `/fischen reload` | Einstellungen neu laden | `craftplayangeln.admin` |
+
+Die Namen `/fischen` und `/fischlexikon` lassen sich in der `config.yml` unter `befehle` ändern, falls ein anderes Plugin sie belegt (gilt nach einem Neustart). Bis 0.4.0 hieß der Hauptbefehl `/angeln`.
 
 ## Dateien
 
@@ -52,9 +54,9 @@ Gewertet werden nur eigene Fische aus dem Minispiel, die während des Events gef
 
 ### Events abschalten
 
-In der `event.yml` schaltet `aktiv: false` alle Events ab. Unter `arten` lassen sich einzelne Arten abschalten. Mit `zeitplan: []` gibt es nur noch Starts per Befehl. Danach `/angeln reload`; ein laufendes Event endet beim Abschalten ohne Wertung.
+In der `event.yml` schaltet `aktiv: false` alle Events ab. Unter `arten` lassen sich einzelne Arten abschalten. Mit `zeitplan: []` gibt es nur noch Starts per Befehl. Danach `/fischen reload`; ein laufendes Event endet beim Abschalten ohne Wertung.
 
-## Umstieg von 0.2.0 oder 0.3.0
+## Umstieg von 0.2.0 bis 0.4.0
 
 Nur die JAR ersetzen. Steht in der `config.yml` schon ein Abschnitt `event`, werden die Werte beim ersten Start in die neue `event.yml` übernommen. Der alte Abschnitt kann danach gelöscht werden.
 
