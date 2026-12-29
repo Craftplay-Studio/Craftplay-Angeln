@@ -1,6 +1,7 @@
 package de.craftplay.angeln.menu;
 
 import de.craftplay.angeln.AngelnPlugin;
+import de.craftplay.angeln.Graphics;
 import de.craftplay.angeln.Texts;
 import de.craftplay.angeln.fish.Catalog;
 import de.craftplay.angeln.fish.Species;
@@ -25,7 +26,7 @@ public final class LexiconMenu extends Menu {
     private int page;
 
     public LexiconMenu(AngelnPlugin plugin, Player player) {
-        super(plugin, player, 6, plugin.texts().get("menue.lexikon.titel"));
+        super(plugin, player, Graphics.Background.LIST, plugin.texts().get("menue.lexikon.titel"));
     }
 
     @Override
@@ -35,10 +36,10 @@ public final class LexiconMenu extends Menu {
         PlayerData data = plugin.players().get(player.getUniqueId());
         for (int i = 0; i < PAGE && page * PAGE + i < species.size(); i++) drawSpecies(i, species.get(page * PAGE + i), data);
 
-        backButton(45, () -> new MainMenu(plugin, player).open());
-        if (page > 0) set(48, icon(Material.SPECTRAL_ARROW, plugin.texts().get("menue.seite-zurueck"), List.of()), () -> turn(-1));
+        navigation(() -> new MainMenu(plugin, player).open());
+        if (page > 0) set(48, icon("vorherige", Material.SPECTRAL_ARROW, plugin.texts().get("menue.seite-zurueck"), List.of()), () -> turn(-1));
         if ((page + 1) * PAGE < species.size()) {
-            set(50, icon(Material.SPECTRAL_ARROW, plugin.texts().get("menue.seite-weiter"), List.of()), () -> turn(1));
+            set(50, icon("naechste", Material.SPECTRAL_ARROW, plugin.texts().get("menue.seite-weiter"), List.of()), () -> turn(1));
         }
         drawProgress(data, species.size());
     }
@@ -56,7 +57,7 @@ public final class LexiconMenu extends Menu {
                     "geld", plugin.economy().format(reward.money()), "erfahrung", reward.experience()));
         });
         boolean ready = plugin.lexicon().readyReward(data) > 0;
-        set(49, icon(ready ? Material.CHEST_MINECART : Material.CHEST, plugin.texts().get("menue.lexikon.fortschritt.name",
+        set(49, icon(ready ? "belohnung" : "fortschritt", ready ? Material.CHEST_MINECART : Material.CHEST, plugin.texts().get("menue.lexikon.fortschritt.name",
                 "anzahl", data.entered(plugin.catalog()), "gesamt", total), lore), ready ? () -> {
             plugin.lexicon().claimNext(player);
             redraw();
@@ -77,7 +78,7 @@ public final class LexiconMenu extends Menu {
         boolean canEnter = !entry.entered() && plugin.lexicon().find(player, species) >= 0;
         if (canEnter) lore.add(plugin.texts().get("menue.lexikon.eintragen"));
 
-        ItemStack icon = icon(entry.entered() ? Material.COD : known ? Material.PAPER : Material.GRAY_DYE,
+        ItemStack icon = icon(known ? "gefangen" : "unbekannt", entry.entered() ? Material.COD : known ? Material.PAPER : Material.GRAY_DYE,
                 known ? plugin.items().name(species) : plugin.texts().get("menue.lexikon.unbekannt-name"), lore);
         icon.editMeta(meta -> {
             if (entry.entered()) meta.setItemModel(NamespacedKey.fromString(species.model()));

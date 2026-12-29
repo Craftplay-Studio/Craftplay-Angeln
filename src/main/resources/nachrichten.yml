@@ -23,6 +23,11 @@ minispiel:
   leiste-mittel: '<yellow>Ein kräftiger Fisch kämpft!</yellow>'
   leiste-stark: '<gold>Etwas Gewaltiges zieht an der Schnur!</gold>'
   titel: '<white>Linksklick im grünen Bereich!</white>'
+  # Kurze Texte auf dem Banner der Grafik, etwa 20 Zeichen haben Platz.
+  banner: 'Linksklick im Grünen!'
+  banner-leicht: 'Fisch am Haken!'
+  banner-mittel: 'Kräftiger Fisch!'
+  banner-stark: 'Etwas Gewaltiges!'
   titel-treffer: '<green>Treffer!</green>'
   titel-daneben: '<red>Daneben!</red>'
   verloren: '<red>Der Fisch hat sich losgerissen.</red>'
@@ -134,9 +139,10 @@ zeit:
   nacht: 'nur bei Nacht'
 
 menue:
-  zurueck: '<gray>Zurück</gray>'
-  seite-zurueck: '<gray>Vorherige Seite</gray>'
-  seite-weiter: '<gray>Nächste Seite</gray>'
+  zurueck: '<yellow>Zurück</yellow>'
+  schliessen: '<red>Schließen</red>'
+  seite-zurueck: '<yellow>Vorherige Seite</yellow>'
+  seite-weiter: '<yellow>Nächste Seite</yellow>'
   haupt:
     titel: 'Angeln'
     lexikon:

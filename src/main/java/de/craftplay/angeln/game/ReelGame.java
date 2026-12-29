@@ -21,6 +21,9 @@ public final class ReelGame {
     static final int CLICK_PAUSE = 4;
     /** So viele Ticks Verzögerung der Verbindung werden höchstens ausgeglichen. */
     static final int MAX_LAG = 6;
+    private static final double MIN_ZONE = 0.03;
+    /** Breiter geht es nicht, sonst fände {@link #moveZone} keinen Platz neben dem Strich mehr. */
+    private static final double MAX_ZONE = 0.36;
 
     private final double difficulty;
     private final Bonus bonus;
@@ -40,12 +43,13 @@ public final class ReelGame {
     private double precision;
     private State state = State.RUNNING;
 
-    public ReelGame(double difficulty, Bonus bonus, int maxTicks, RandomGenerator random) {
+    /** @param zoneFactor Breite des grünen Bereichs im Verhältnis zur Grundbreite */
+    public ReelGame(double difficulty, Bonus bonus, double zoneFactor, int maxTicks, RandomGenerator random) {
         this.difficulty = Math.clamp(difficulty, 0, 1);
         this.bonus = bonus;
         this.maxTicks = maxTicks;
         this.random = random;
-        this.zoneWidth = Math.min(0.6, 0.28 - 0.17 * this.difficulty + bonus.grip());
+        this.zoneWidth = Math.clamp((0.28 - 0.17 * this.difficulty + bonus.grip()) * zoneFactor, MIN_ZONE, MAX_ZONE);
         this.speed = 0.026 + 0.026 * this.difficulty;
         moveZone();
     }

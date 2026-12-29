@@ -19,8 +19,17 @@ Ein einstellbarer Teil der Bisse (`vanilla-anteil`, Standard 35 %) läuft komple
 ## Installation
 
 1. `CraftplayAngeln-<Version>.jar` in den Ordner `plugins` legen.
-2. Für Verkauf und Geldkosten Vault und ein Wirtschafts-Plugin installieren. Ohne beides kosten Upgrades nur Erfahrungslevel, und der Verkauf ist aus.
-3. Server starten. Einstellungen liegen in `plugins/CraftplayAngeln`, neu laden mit `/fischen reload`.
+2. Den Ordner `assets/craftplay_angeln` aus `dist/CraftplayAngeln-ResourcePack.zip` in das Server-Resourcepack kopieren, das Pack neu zippen, hochladen und die neue SHA-1 in der `server.properties` eintragen. Er überschreibt nichts. Siehe [Grafik](#grafik).
+3. Für Verkauf und Geldkosten Vault und ein Wirtschafts-Plugin installieren. Ohne beides kosten Upgrades nur Erfahrungslevel, und der Verkauf ist aus.
+4. Server starten. Einstellungen liegen in `plugins/CraftplayAngeln`, neu laden mit `/fischen reload`.
+
+## Grafik
+
+![Vorschau](dist/Vorschau.png)
+
+Minispiel und Menüs erscheinen im Stil des Craftplay-Rezeptbuchs, sobald das Resourcepack die Bilder enthält. Die `config.yml` steuert das mit `grafik`: `auto` (Spieler mit geladenem Server-Resourcepack), `an` oder `aus`. Ohne Resourcepack und auf Bedrock erscheinen einfache Kistenmenüs und das Minispiel als Text.
+
+Das Plugin erkennt nur, ob ein Server-Resourcepack geladen ist, nicht ob die Angel-Bilder darin liegen. Deshalb zuerst das Resourcepack aktualisieren und dann die JAR, oder bis dahin `grafik: aus` setzen. Sonst sehen Spieler Platzhalter.
 
 ## Befehle
 
@@ -42,7 +51,7 @@ Die Namen `/fischen` und `/fischlexikon` lassen sich in der `config.yml` unter `
 
 ## Dateien
 
-- `config.yml`: Minispiel, Seltenheiten, Verkauf, Upgrades und Lexikon-Belohnungen
+- `config.yml`: Grafik, Minispiel (auch die Breite des grünen Bereichs mit `bereich-breite`), Seltenheiten, Verkauf, Upgrades und Lexikon-Belohnungen
 - `event.yml`: Angel-Events mit Zeitplan und Belohnungen
 - `fische.yml`: Fischarten und ihre Biome
 - `nachrichten.yml`: alle Texte
@@ -66,7 +75,7 @@ Kommen mit einer neuen Version Einstellungen oder Texte dazu, ergänzt das Plugi
 
 ## Umstieg von 0.2.0 oder neuer
 
-Nur die JAR ersetzen. Steht in der `config.yml` schon ein Abschnitt `event`, werden die Werte beim ersten Start in die neue `event.yml` übernommen. Der alte Abschnitt kann danach gelöscht werden.
+Ab 0.9.0 zuerst das Resourcepack ergänzen, siehe [Grafik](#grafik). Dann die JAR ersetzen. Steht in der `config.yml` schon ein Abschnitt `event`, werden die Werte beim ersten Start in die neue `event.yml` übernommen. Der alte Abschnitt kann danach gelöscht werden.
 
 ## Umstieg von 0.1.0
 
@@ -74,7 +83,7 @@ Die alten Dateien `fische.yml`, `gebiete.yml` und `nachrichten.yml` in `plugins/
 
 ## Bauen
 
-Mit JDK 25 und Maven: `mvn clean package`. Die fertige JAR liegt danach in `target`.
+Mit JDK 25 und Maven: `mvn clean package`. Die fertige JAR liegt danach in `target`. Das Resourcepack baut `python tools/pack_bauen.py`, die Vorschau danach `python tools/vorschau.py` (beides braucht Pillow).
 
 ## Bekannte Grenze
 

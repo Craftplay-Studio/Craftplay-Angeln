@@ -1,0 +1,304 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\uf800": -1,
+        "\uf810": 1,
+        "\uf801": -2,
+        "\uf811": 2,
+        "\uf802": -4,
+        "\uf812": 4,
+        "\uf803": -8,
+        "\uf813": 8,
+        "\uf804": -16,
+        "\uf814": 16,
+        "\uf805": -32,
+        "\uf815": 32,
+        "\uf806": -64,
+        "\uf816": 64,
+        "\uf807": -128,
+        "\uf817": 128
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/rahmen.png",
+      "ascent": 13,
+      "height": 38,
+      "chars": [
+        "\ue000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/rahmen_treffer.png",
+      "ascent": 13,
+      "height": 38,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/rahmen_daneben.png",
+      "ascent": 13,
+      "height": 38,
+      "chars": [
+        "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/strich.png",
+      "ascent": -2,
+      "height": 14,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/fisch.png",
+      "ascent": -15,
+      "height": 8,
+      "chars": [
+        "\ue004"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/mitte.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/kante.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue006"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gruen_1.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue010"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/zug_1.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue020"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gefahr_1.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue030"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gruen_2.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue011"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/zug_2.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue021"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gefahr_2.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue031"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gruen_4.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue012"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/zug_4.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue022"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gefahr_4.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue032"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gruen_8.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue013"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/zug_8.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue023"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gefahr_8.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue033"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gruen_16.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue014"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/zug_16.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue024"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gefahr_16.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue034"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gruen_32.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue015"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/zug_32.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue025"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gefahr_32.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue035"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gruen_64.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue016"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/zug_64.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue026"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gefahr_64.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue036"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gruen_128.png",
+      "ascent": -4,
+      "height": 10,
+      "chars": [
+        "\ue017"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/zug_128.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue027"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "craftplay_angeln:spiel/gefahr_128.png",
+      "ascent": -17,
+      "height": 4,
+      "chars": [
+        "\ue037"
+      ]
+    }
+  ]
+}

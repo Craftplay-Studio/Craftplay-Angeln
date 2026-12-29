@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "craftplay_angeln:item/alle"
+  },
+  "oversized_in_gui": true
+}

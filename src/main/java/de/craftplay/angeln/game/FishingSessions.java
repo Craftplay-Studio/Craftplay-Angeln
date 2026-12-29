@@ -1,6 +1,7 @@
 package de.craftplay.angeln.game;
 
 import de.craftplay.angeln.AngelnPlugin;
+import de.craftplay.angeln.Graphics;
 import de.craftplay.angeln.Texts;
 import de.craftplay.angeln.fish.Catch;
 import de.craftplay.angeln.fish.CatchRoller;
@@ -33,6 +34,9 @@ import java.util.concurrent.ThreadLocalRandom;
 /** Verbindet das Minispiel mit den Spielern: Steuerung, Anzeige und Ergebnis. */
 public final class FishingSessions {
     private static final int CELLS = 60;
+    private static final int BANNER_TEXT = 118;
+    /** So lange nennt das Banner die Stärke des Fisches, danach die Steuerung. */
+    private static final int INTRO_TICKS = 30;
     private static final Title.Times TIMES = Title.Times.times(Duration.ZERO, Duration.ofMillis(600), Duration.ofMillis(100));
 
     private static final class Session {
@@ -42,13 +46,16 @@ public final class FishingSessions {
         final Species species;
         final double quality;
         final ReelGame game;
+        /** Fehlt bei der Grafik, dort steht der Fortschritt im Bild. */
         final BossBar bar;
+        final Component intro;
+        final int started;
         ReelGame.Click feedback = ReelGame.Click.IGNORED;
         int feedbackUntil;
         int rightClick = -10;
         int leftInput = -10;
 
-        Session(Player player, FishHook hook, EquipmentSlot hand, Species species, double quality, ReelGame game, BossBar bar) {
+        Session(Player player, FishHook hook, EquipmentSlot hand, Species species, double quality, ReelGame game, BossBar bar, Component intro, int started) {
             this.player = player;
             this.hook = hook;
             this.hand = hand;
@@ -56,6 +63,8 @@ public final class FishingSessions {
             this.quality = quality;
             this.game = game;
             this.bar = bar;
+            this.intro = intro;
+            this.started = started;
         }
     }
 
@@ -74,13 +83,16 @@ public final class FishingSessions {
     public void start(Player player, FishHook hook, EquipmentSlot hand, Species species) {
         ItemStack rod = player.getInventory().getItem(hand);
         double difficulty = species.rarity().difficulty() * plugin.settings().difficultyFactor();
-        ReelGame game = new ReelGame(difficulty, plugin.rods().gameBonus(rod),
+        ReelGame game = new ReelGame(difficulty, plugin.rods().gameBonus(rod), plugin.settings().zoneFactor(),
                 plugin.settings().maxGameTicks(), ThreadLocalRandom.current());
-        BossBar bar = BossBar.bossBar(plugin.texts().get("minispiel.leiste-" + strength(species.rarity())),
+        String strength = strength(species.rarity());
+        boolean graphic = !plugin.settings().actionBar() && Graphics.shownTo(player, plugin.settings().graphics());
+        BossBar bar = graphic ? null : BossBar.bossBar(plugin.texts().get("minispiel.leiste-" + strength),
                 (float) game.progress(), BossBar.Color.BLUE, BossBar.Overlay.PROGRESS);
-        Session session = new Session(player, hook, hand, species, plugin.rods().effect(rod, Upgrade.HAKEN), game, bar);
+        Session session = new Session(player, hook, hand, species, plugin.rods().effect(rod, Upgrade.HAKEN), game, bar,
+                plugin.texts().get("minispiel.banner-" + strength), tick);
         sessions.put(player.getUniqueId(), session);
-        player.showBossBar(bar);
+        if (bar != null) player.showBossBar(bar);
         player.sendTitlePart(TitlePart.TIMES, TIMES);
         player.playSound(player, Sound.ENTITY_FISHING_BOBBER_SPLASH, 0.6f, 1f);
         show(session);
@@ -144,6 +156,10 @@ public final class FishingSessions {
 
     private void show(Session session) {
         ReelGame game = session.game;
+        if (session.bar == null) {
+            showGraphic(session);
+            return;
+        }
         session.bar.progress((float) game.progress());
         session.bar.color(game.progress() < 0.25 ? BossBar.Color.RED : game.progress() < 0.6 ? BossBar.Color.YELLOW : BossBar.Color.GREEN);
         Component bar = render(game);
@@ -153,6 +169,18 @@ public final class FishingSessions {
             session.player.sendTitlePart(TitlePart.SUBTITLE, bar);
             session.player.sendTitlePart(TitlePart.TITLE, title(session));
         }
+    }
+
+    private void showGraphic(Session session) {
+        ReelGame.Click feedback = tick < session.feedbackUntil ? session.feedback : ReelGame.Click.IGNORED;
+        Component banner = switch (feedback) {
+            case HIT -> plugin.texts().get("minispiel.titel-treffer");
+            case MISS -> plugin.texts().get("minispiel.titel-daneben");
+            case IGNORED -> tick - session.started < INTRO_TICKS ? session.intro : plugin.texts().get("minispiel.banner");
+        };
+        session.player.sendTitlePart(TitlePart.SUBTITLE, Graphics.gamePicture(ReelGraphic.WIDTH, BANNER_TEXT, banner,
+                end -> ReelGraphic.render(session.game, feedback, end)));
+        session.player.sendTitlePart(TitlePart.TITLE, Component.empty());
     }
 
     private Component title(Session session) {
@@ -188,7 +216,7 @@ public final class FishingSessions {
 
     private void end(Session session) {
         sessions.remove(session.player.getUniqueId());
-        session.player.hideBossBar(session.bar);
+        if (session.bar != null) session.player.hideBossBar(session.bar);
         session.player.clearTitle();
     }
 

@@ -1,6 +1,7 @@
 package de.craftplay.angeln.menu;
 
 import de.craftplay.angeln.AngelnPlugin;
+import de.craftplay.angeln.Graphics;
 import de.craftplay.angeln.fish.Catch;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -20,7 +21,7 @@ public final class SellMenu extends Menu {
     private Map<Integer, ItemStack> offered = Map.of();
 
     private SellMenu(AngelnPlugin plugin, Player player) {
-        super(plugin, player, 6, plugin.texts().get("menue.verkauf.titel"));
+        super(plugin, player, Graphics.Background.SELL, plugin.texts().get("menue.verkauf.titel"));
     }
 
     public static void openFor(AngelnPlugin plugin, Player player) {
@@ -50,13 +51,13 @@ public final class SellMenu extends Menu {
             int source = slot;
             set(view++, shown, () -> sell(List.of(source)));
         }
-        backButton(45, () -> new MainMenu(plugin, player).open());
+        navigation(() -> new MainMenu(plugin, player).open());
         if (offered.isEmpty()) {
-            set(22, icon(Material.BARRIER, plugin.texts().get("menue.verkauf.leer"), List.of()), null);
+            set(22, icon("warnung", Material.BARRIER, plugin.texts().get("menue.verkauf.leer"), List.of()), null);
             return;
         }
         String key = confirmAll ? "menue.verkauf.alle-bestaetigen" : "menue.verkauf.alle";
-        set(49, icon(confirmAll ? Material.EMERALD_BLOCK : Material.GOLD_BLOCK, plugin.texts().get(key),
+        set(49, icon(confirmAll ? "bestaetigen" : "alle", confirmAll ? Material.EMERALD_BLOCK : Material.GOLD_BLOCK, plugin.texts().get(key),
                 plugin.texts().lines("menue.verkauf.alle-text", "anzahl", offered.size(), "preis", plugin.economy().format(total))), () -> {
             if (confirmAll) {
                 sell(List.copyOf(offered.keySet()));

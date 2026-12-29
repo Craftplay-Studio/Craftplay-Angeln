@@ -1,6 +1,7 @@
 package de.craftplay.angeln.menu;
 
 import de.craftplay.angeln.AngelnPlugin;
+import de.craftplay.angeln.Graphics;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -17,13 +18,16 @@ import java.util.Map;
 public abstract class Menu implements InventoryHolder {
     protected final AngelnPlugin plugin;
     protected final Player player;
+    /** Dieser Spieler sieht die Bilder aus dem Resourcepack. */
+    protected final boolean graphic;
     private final Inventory inventory;
     private final Map<Integer, Runnable> actions = new HashMap<>();
 
-    protected Menu(AngelnPlugin plugin, Player player, int rows, Component title) {
+    protected Menu(AngelnPlugin plugin, Player player, Graphics.Background background, Component title) {
         this.plugin = plugin;
         this.player = player;
-        this.inventory = plugin.getServer().createInventory(this, rows * 9, title);
+        this.graphic = Graphics.shownTo(player, plugin.settings().graphics());
+        this.inventory = plugin.getServer().createInventory(this, 54, Graphics.title(graphic, background, title));
     }
 
     /** Baut den Inhalt mit {@link #set} auf. */
@@ -50,17 +54,24 @@ public abstract class Menu implements InventoryHolder {
         if (action != null) action.run();
     }
 
-    protected final void backButton(int slot, Runnable action) {
-        set(slot, icon(Material.ARROW, plugin.texts().get("menue.zurueck"), List.of()), action);
+    /** Zurück unten links, Schließen unten rechts. */
+    protected final void navigation(Runnable back) {
+        if (back != null) set(45, icon("zurueck", Material.ARROW, plugin.texts().get("menue.zurueck"), List.of()), back);
+        set(53, icon("schliessen", Material.BARRIER, plugin.texts().get("menue.schliessen"), List.of()), player::closeInventory);
     }
 
-    protected static ItemStack icon(Material material, Component name, List<Component> lore) {
+    /**
+     * @param model    Bild aus dem Resourcepack
+     * @param material erscheint ohne Resourcepack
+     */
+    protected final ItemStack icon(String model, Material material, Component name, List<Component> lore) {
         ItemStack item = ItemStack.of(material);
         item.editMeta(meta -> {
             meta.displayName(name);
             meta.lore(lore);
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
         });
+        if (graphic) Graphics.applyModel(item, model);
         return item;
     }
 

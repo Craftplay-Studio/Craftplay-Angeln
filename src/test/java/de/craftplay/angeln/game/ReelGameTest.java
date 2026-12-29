@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ReelGameTest {
     private static final int GAMES = 4000;
+    /** Wie bereich-breite in der mitgelieferten config.yml. */
+    private static final double ZONE = 0.85;
 
     private record Result(double wins, double seconds, double accuracy) {
     }
@@ -19,7 +21,7 @@ class ReelGameTest {
         double accuracy = 0;
         for (int seed = 0; seed < GAMES; seed++) {
             Random random = new Random(seed);
-            ReelGame game = new ReelGame(difficulty, bonus, 600, new Random(seed + 100_000));
+            ReelGame game = new ReelGame(difficulty, bonus, ZONE, 600, new Random(seed + 100_000));
             int wait = -1;
             while (game.tick() == ReelGame.State.RUNNING) {
                 ticks++;
@@ -68,7 +70,7 @@ class ReelGameTest {
     void blindClickingRarelyCatchesRareFish() {
         int wins = 0;
         for (int seed = 0; seed < 1000; seed++) {
-            ReelGame game = new ReelGame(0.88, ReelGame.Bonus.NONE, 600, new Random(seed));
+            ReelGame game = new ReelGame(0.88, ReelGame.Bonus.NONE, ZONE, 600, new Random(seed));
             while (game.tick() == ReelGame.State.RUNNING) game.click(0);
             if (game.state() == ReelGame.State.WON) wins++;
         }
@@ -78,7 +80,7 @@ class ReelGameTest {
     @Test
     void clicksAreJudgedByWhatThePlayerSaw() {
         for (int lag : new int[]{0, 3, 6, 40}) {
-            ReelGame game = new ReelGame(0, ReelGame.Bonus.NONE, 600, new Random(5));
+            ReelGame game = new ReelGame(0, ReelGame.Bonus.NONE, ZONE, 600, new Random(5));
             do game.tick();
             while (Math.abs(game.marker() - game.zoneCenter()) > 0.02 || game.progress() < 0.4);
             for (int i = 0; i < Math.min(lag, ReelGame.MAX_LAG); i++) game.tick();
@@ -88,7 +90,7 @@ class ReelGameTest {
 
     @Test
     void doubleClicksAndEarlyClicksAreIgnored() {
-        ReelGame game = new ReelGame(0.5, ReelGame.Bonus.NONE, 600, new Random(1));
+        ReelGame game = new ReelGame(0.5, ReelGame.Bonus.NONE, ZONE, 600, new Random(1));
         game.tick();
         assertEquals(ReelGame.Click.IGNORED, game.click(0));
         for (int i = 0; i < ReelGame.GRACE_TICKS; i++) game.tick();
@@ -98,10 +100,21 @@ class ReelGameTest {
 
     @Test
     void doingNothingLosesAtTheTimeLimit() {
-        ReelGame game = new ReelGame(0.1, ReelGame.Bonus.NONE, 100, new Random(1));
+        ReelGame game = new ReelGame(0.1, ReelGame.Bonus.NONE, ZONE, 100, new Random(1));
         int ticks = 1;
         while (game.tick() == ReelGame.State.RUNNING) ticks++;
         assertEquals(100, ticks);
         assertEquals(ReelGame.State.LOST, game.state());
+    }
+
+    /** Früher suchte das Spiel bei sehr breitem Bereich endlos nach einem neuen Platz. */
+    @Test
+    void hugeZoneSettingsStillLeaveRoomToAim() {
+        assertTimeoutPreemptively(java.time.Duration.ofSeconds(5), () -> {
+            for (int seed = 0; seed < 500; seed++) {
+                ReelGame game = new ReelGame(0, new ReelGame.Bonus(0, 0, 5), 10, 600, new Random(seed));
+                while (game.tick() == ReelGame.State.RUNNING) game.click(0);
+            }
+        });
     }
 }

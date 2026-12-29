@@ -7,6 +7,13 @@ befehle:
   haupt: [fischen]
   lexikon: [fischlexikon, lexikon]
 
+# Grafik aus dem Resourcepack für Minispiel und Menüs, im Stil des Craftplay-Rezeptbuchs:
+#   auto  für Spieler, die das Server-Resourcepack geladen haben (assets/craftplay_angeln muss darin sein)
+#   an    für alle Java-Spieler
+#   aus   nur Text und einfache Kistenmenüs
+# Bedrock-Spieler bekommen immer die einfache Anzeige.
+grafik: auto
+
 angeln:
   # Anteil der Bisse, die normale Vanilla-Beute bringen (Fische, Schätze, Müll).
   # Diese Bisse laufen komplett wie in Vanilla ab, ohne Minispiel. 0.0 bis 1.0
@@ -25,12 +32,14 @@ angeln:
   standard-biom: river
 
 minispiel:
-  # titel = große Anzeige in der Bildmitte, actionbar = über der Hotbar
+  # titel = große Anzeige in der Bildmitte, actionbar = über der Hotbar (nur als Text, ohne Grafik)
   anzeige: titel
   # Nach so vielen Sekunden reißt sich der Fisch los.
   zeitlimit-sekunden: 30
   # Allgemeiner Schwierigkeitsfaktor (1.0 = normal, kleiner = leichter)
   schwierigkeit: 1.0
+  # Breite des grünen Bereichs (kleiner = schwerer). Bis 0.8.0 war sie 1.0.
+  bereich-breite: 0.85
 
 verkauf:
   # Multipliziert alle Fischpreise aus fische.yml.

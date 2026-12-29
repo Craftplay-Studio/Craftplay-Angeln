@@ -1,6 +1,7 @@
 package de.craftplay.angeln.menu;
 
 import de.craftplay.angeln.AngelnPlugin;
+import de.craftplay.angeln.Graphics;
 import de.craftplay.angeln.Settings;
 import de.craftplay.angeln.item.Rods;
 import de.craftplay.angeln.item.Upgrade;
@@ -15,10 +16,10 @@ import java.util.List;
 
 /** Verbessert die Angel in der Haupthand. */
 public final class UpgradeMenu extends Menu {
-    private static final int[] SLOTS = {10, 11, 12, 14, 15, 16};
+    private static final int[] SLOTS = {28, 29, 30, 32, 33, 34};
 
     private UpgradeMenu(AngelnPlugin plugin, Player player) {
-        super(plugin, player, 4, plugin.texts().get("menue.upgrade.titel"));
+        super(plugin, player, Graphics.Background.UPGRADE, plugin.texts().get("menue.upgrade.titel"));
     }
 
     public static void openFor(AngelnPlugin plugin, Player player) {
@@ -30,12 +31,12 @@ public final class UpgradeMenu extends Menu {
     @Override
     protected void draw() {
         ItemStack rod = player.getInventory().getItemInMainHand();
-        backButton(27, () -> new MainMenu(plugin, player).open());
+        navigation(() -> new MainMenu(plugin, player).open());
         if (!Rods.isRod(rod)) {
-            set(13, icon(Material.BARRIER, plugin.texts().get("upgrade.keine-angel"), List.of()), null);
+            set(13, icon("warnung", Material.BARRIER, plugin.texts().get("upgrade.keine-angel"), List.of()), null);
             return;
         }
-        set(31, rod.clone(), null);
+        set(13, rod.clone(), null);
         for (Upgrade upgrade : Upgrade.values()) {
             Settings.UpgradeSettings settings = plugin.settings().upgrades().get(upgrade);
             int level = plugin.rods().level(rod, upgrade);
@@ -52,10 +53,19 @@ public final class UpgradeMenu extends Menu {
                 lore.add(plugin.texts().get("menue.upgrade.level", "level", settings.levels().get(level)));
                 lore.add(plugin.texts().get("menue.upgrade.kaufen"));
             }
-            ItemStack icon = icon(upgrade.icon(), plugin.texts().get(key + ".name"), lore);
-            icon.setAmount(Math.max(1, level));
-            set(SLOTS[upgrade.ordinal()], icon, maxed ? null : () -> buy(upgrade, level));
+            ItemStack icon = icon(upgrade.id(), upgrade.icon(), plugin.texts().get(key + ".name"), lore);
+            Runnable action = maxed ? null : () -> buy(upgrade, level);
+            int slot = SLOTS[upgrade.ordinal()];
+            if (graphic) set(slot + 9, icon("stufe_" + dots(level, settings.maxLevel()), upgrade.icon(), plugin.texts().get(key + ".name"), lore), action);
+            else icon.setAmount(Math.clamp(level, 1, 64));
+            set(slot, icon, action);
         }
+    }
+
+    /** Gefüllte Punkte von fünf; voll erst auf der höchsten Stufe. */
+    private static int dots(int level, int max) {
+        if (level <= 0) return 0;
+        return level >= max ? 5 : Math.clamp(level * 5L / max, 1, 4);
     }
 
     private void buy(Upgrade upgrade, int shownLevel) {

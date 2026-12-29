@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "craftplay_angeln:item/zurueck"
+  },
+  "display": {
+    "gui": {
+      "scale": [
+        2,
+        2,
+        1
+      ]
+    }
+  }
+}

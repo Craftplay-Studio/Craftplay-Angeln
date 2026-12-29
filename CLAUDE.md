@@ -9,3 +9,4 @@
 - `fish/`, `game/ReelGame`, `event/Contest` und `event/ContestSettings` bleiben ohne Serverzugriff, damit sie testbar sind.
 - `run/` (Testserver) und `work/` werden nicht committet.
 - Neue Einträge in `config.yml`, `event.yml` und `nachrichten.yml` ergänzt `FileUpdater` in vorhandenen Dateien. Ändert ein Text oder Wert seine Bedeutung, braucht er einen neuen Schlüssel, sonst bleibt der alte stehen. Abschnitte mit frei wählbaren Einträgen gehören in `AngelnPlugin.FREE_SECTIONS`.
+- Bilder entstehen nur in `tools/pack_bauen.py` (Stil des Craftplay-Rezeptbuchs), nie von Hand in `resourcepack/`. Danach `tools/vorschau.py` ausführen und ansehen. Zeichen und Maße müssen zu `Graphics` und `game/ReelGraphic` passen. Jede Anzeige braucht weiterhin eine Fassung ohne Resourcepack.
