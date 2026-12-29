@@ -7,10 +7,10 @@ Erweitertes Angel-Plugin für Purpur 26.3 (Java 25). Es ergänzt eigene Fischart
 - **158 eigene Fische** mit eigenen Biomen und fünf Seltenheiten, siehe [FISCHLISTE.md](FISCHLISTE.md)
 - **Minispiel beim Biss:** Ein Strich fährt hin und her. Ein Linksklick im grünen Bereich holt den Fisch heran, daneben wirft zurück. Bei seltenen Fischen ist der Strich schneller, der Bereich schmaler, und es sind mehrere Treffer nötig.
 - **Zufällige Größe und Qualität**, zum Beispiel „Goldforelle, 62 cm, ★★★“. Genaues Treffen verbessert die Qualität.
-- **Verkaufen** über Vault, **braten** in Ofen, Räucherofen oder am Lagerfeuer, **ausstellen** im Rahmen oder ins **Lexikon eintragen**
+- **Verkaufen** über Vault, **braten** in Ofen, Räucherofen oder am Lagerfeuer, **ausstellen** im Rahmen
 - **Sechs Upgrades** mit je fünf Stufen, gespeichert auf der Angel: Schnur, Rolle, Griff, Köder, Haken und Lockstoff
 - **Angel-Events** nach Zeitplan oder per Befehl: größte Gesamtlänge, kürzeste Gesamtlänge, seltenster Fisch oder meiste Fische, mit Leiste, Rangliste und Belohnungen
-- **Fischlexikon** mit entdeckten Arten, eigenem Rekord und einmaligen Belohnungen bei 10, 25, 50, 75 und 100 % aller Arten
+- **Fischlexikon** mit automatischem Eintrag neuer Arten (der Fisch bleibt erhalten), eigenem Rekord und einmaligen Belohnungen bei 10, 25, 50, 75 und 100 % aller Arten
 
 ## Vanilla-Fische
 
@@ -37,7 +37,7 @@ Das Plugin erkennt nur, ob ein Server-Resourcepack geladen ist, nicht ob die Ang
 |---|---|---|
 | `/fischen` | Hauptmenü | `craftplayangeln.nutzen` |
 | `/fischlexikon`, `/lexikon` | Fischlexikon | `craftplayangeln.nutzen` |
-| `/fischen eintragen` | Fisch in der Hand eintragen | `craftplayangeln.nutzen` |
+| `/fischen eintragen` | Fisch in der Hand eintragen (nur nötig mit `lexikon.automatisch: false`) | `craftplayangeln.nutzen` |
 | `/fischen verkaufen` | Fische verkaufen | `craftplayangeln.verkaufen` |
 | `/fischen upgrades` | Angel in der Haupthand verbessern | `craftplayangeln.upgrade` |
 | `/fischen event` | Rangliste oder nächster Termin | `craftplayangeln.nutzen` |

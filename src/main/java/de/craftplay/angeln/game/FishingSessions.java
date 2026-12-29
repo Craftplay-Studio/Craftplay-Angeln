@@ -245,9 +245,7 @@ public final class FishingSessions {
         plugin.texts().send(player, "fang.gefangen", "fang", shown, "seltenheit", plugin.items().rarity(rarity),
                 "kg", Texts.kg(fish.kg()));
         if (record) plugin.texts().send(player, "fang.rekord", "cm", Texts.cm(fish.cm()));
-        if (!plugin.players().get(player.getUniqueId()).entry(fish.species().id()).entered()) {
-            plugin.texts().send(player, "fang.neu");
-        }
+        plugin.lexicon().caught(player, fish);
         plugin.contests().record(player, fish, session.hook.getLocation());
         Rarity from = plugin.settings().announceFrom();
         if (from != null && rarity.rank() >= from.rank()) {

@@ -33,6 +33,7 @@ public final class LexiconMenu extends Menu {
     protected void draw() {
         List<Species> species = plugin.catalog().species().stream()
                 .sorted(Comparator.comparingInt((Species s) -> s.rarity().rank()).thenComparing(Species::name)).toList();
+        plugin.lexicon().enterCaught(player);
         PlayerData data = plugin.players().get(player.getUniqueId());
         for (int i = 0; i < PAGE && page * PAGE + i < species.size(); i++) drawSpecies(i, species.get(page * PAGE + i), data);
 
@@ -76,7 +77,7 @@ public final class LexiconMenu extends Menu {
         List<Component> lore = new ArrayList<>(plugin.texts().lines(key, values));
         lore.addAll(biomes(species));
         boolean canEnter = !entry.entered() && plugin.lexicon().find(player, species) >= 0;
-        if (canEnter) lore.add(plugin.texts().get("menue.lexikon.eintragen"));
+        if (canEnter) lore.add(plugin.texts().get(plugin.lexicon().consumes() ? "menue.lexikon.eintragen" : "menue.lexikon.eintragen-behalten"));
 
         ItemStack icon = icon(known ? "gefangen" : "unbekannt", entry.entered() ? Material.COD : known ? Material.PAPER : Material.GRAY_DYE,
                 known ? plugin.items().name(species) : plugin.texts().get("menue.lexikon.unbekannt-name"), lore);

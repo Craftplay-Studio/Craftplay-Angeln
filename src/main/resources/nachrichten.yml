@@ -55,6 +55,7 @@ lexikon:
   fremder-fisch: '<red>Du kannst nur selbst geangelte Fische eintragen.</red>'
   schon-eingetragen: '<gray><fisch> steht schon in deinem Lexikon.</gray>'
   eingetragen: '<green><fisch> eingetragen. Fischlexikon: <anzahl>/<gesamt></green>'
+  neue-art: '<aqua>Neue Art! <fisch> steht jetzt in deinem Fischlexikon (<anzahl>/<gesamt>).</aqua>'
   belohnung-bereit: '<gold><prozent> % aller Arten eingetragen! Hol dir die Belohnung im Fischlexikon ab.</gold>'
   belohnung: '<gold>Belohnung für <prozent> % aller Arten: <geld> und <erfahrung> Erfahrung.</gold>'
   belohnung-ohne-geld: '<gold>Belohnung für <prozent> % aller Arten: <erfahrung> Erfahrung.</gold>'
@@ -183,6 +184,7 @@ menue:
       - '<gray>Dein Rekord: <white><cm> cm, <kg></white></gray>'
       - '<gray>Beste Qualität: <gold><sterne></gold></gray>'
     eintragen: '<green>Klicken zum Eintragen (der günstigste wird abgegeben)</green>'
+    eintragen-behalten: '<green>Klicken zum Eintragen (du behältst den Fisch)</green>'
     fortschritt:
       name: '<gold>Fortschritt: <anzahl>/<gesamt></gold>'
       offen: '<gray><prozent> %: <gold><geld></gold> und <erfahrung> Erfahrung</gray>'

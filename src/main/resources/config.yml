@@ -48,7 +48,10 @@ verkauf:
   sterne-faktor: [1.0, 1.25, 1.5, 2.0, 3.0]
 
 lexikon:
-  # Beim Eintragen wird der Fisch abgegeben (verbraucht).
+  # Neue Arten beim Fang automatisch eintragen. Der Spieler behält den Fisch.
+  # Mit false trägt der Spieler selbst ein, dann gilt auch fisch-verbrauchen.
+  automatisch: true
+  # Beim Eintragen von Hand wird der Fisch abgegeben (nur bei automatisch: false).
   fisch-verbrauchen: true
   # Nur selbst gefangene Fische dürfen eingetragen werden.
   nur-eigene-faenge: true

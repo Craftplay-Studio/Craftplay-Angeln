@@ -217,4 +217,23 @@ class ConfigurationTest {
         assertEquals(0, settings.regionVanillaShare());
         assertTrue(settings.contests().regionsOnly());
     }
+
+    /** Früher gefangene Arten werden nachgetragen, Rekorde bleiben. */
+    @Test
+    void caughtSpeciesAreEnteredLater() throws Exception {
+        Catalog catalog = catalog();
+        YamlConfiguration old = new YamlConfiguration();
+        old.set("arten.wels.anzahl", 3);
+        old.set("arten.wels.cm", 150.0);
+        old.set("arten.wels.eingetragen", false);
+        PlayerData data = PlayerData.fromYaml(old);
+        assertEquals(0, data.entered(catalog));
+        data.enterCaught();
+        assertEquals(1, data.entered(catalog));
+        PlayerData.Entry entry = PlayerData.fromYaml(data.toYaml()).entry("wels");
+        assertTrue(entry.entered());
+        assertEquals(3, entry.count());
+        assertEquals(150.0, entry.cm());
+        assertTrue(Settings.read(yaml("config.yml"), yaml("event.yml"), catalog).autoEntry());
+    }
 }

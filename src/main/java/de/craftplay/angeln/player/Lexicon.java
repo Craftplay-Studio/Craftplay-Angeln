@@ -22,6 +22,39 @@ public final class Lexicon {
         return !plugin.settings().ownCatchesOnly() || fish.angler().equals(player.getUniqueId());
     }
 
+    /** Ob beim Eintragen von Hand ein Fisch abgegeben wird. */
+    public boolean consumes() {
+        return plugin.settings().consumeOnEntry() && !plugin.settings().autoEntry();
+    }
+
+    /** Holt bei automatischem Eintrag alle früher gefangenen Arten nach. */
+    public void enterCaught(Player player) {
+        if (!plugin.settings().autoEntry()) return;
+        plugin.players().get(player.getUniqueId()).enterCaught();
+        plugin.players().save(player.getUniqueId());
+    }
+
+    /** Trägt eine neue Art nach dem Fang ein; der Fisch bleibt beim Spieler. */
+    public void caught(Player player, Catch fish) {
+        PlayerData data = plugin.players().get(player.getUniqueId());
+        if (data.entry(fish.species().id()).entered()) return;
+        if (!plugin.settings().autoEntry()) {
+            plugin.texts().send(player, "fang.neu");
+            return;
+        }
+        int ready = readyReward(data);
+        enterCaught(player);
+        plugin.texts().send(player, "lexikon.neue-art", "fisch", plugin.items().name(fish.species()),
+                "anzahl", data.entered(plugin.catalog()), "gesamt", plugin.catalog().species().size());
+        announceReward(player, data, ready);
+    }
+
+    private void announceReward(Player player, PlayerData data, int readyBefore) {
+        if (readyBefore < 0 && readyReward(data) > 0) {
+            plugin.texts().send(player, "lexikon.belohnung-bereit", "prozent", readyReward(data));
+        }
+    }
+
     /** Inventarplatz des günstigsten eintragbaren Fisches dieser Art oder -1. */
     public int find(Player player, Species species) {
         int best = -1;
@@ -48,6 +81,7 @@ public final class Lexicon {
             return;
         }
         Catch fish = found.get();
+        enterCaught(player);
         PlayerData data = plugin.players().get(player.getUniqueId());
         if (!allowed(player, fish)) {
             plugin.texts().send(player, "lexikon.fremder-fisch");
@@ -57,7 +91,7 @@ public final class Lexicon {
             plugin.texts().send(player, "lexikon.schon-eingetragen", "fisch", plugin.items().name(fish.species()));
             return;
         }
-        if (plugin.settings().consumeOnEntry()) {
+        if (consumes()) {
             item.setAmount(item.getAmount() - 1);
             player.getInventory().setItem(slot, item.isEmpty() ? null : item);
         }
@@ -67,9 +101,7 @@ public final class Lexicon {
         player.playSound(player, Sound.ITEM_BOOK_PAGE_TURN, 1f, 1f);
         plugin.texts().send(player, "lexikon.eingetragen", "fisch", plugin.items().name(fish.species()),
                 "anzahl", data.entered(plugin.catalog()), "gesamt", plugin.catalog().species().size());
-        if (ready < 0 && readyReward(data) > 0) {
-            plugin.texts().send(player, "lexikon.belohnung-bereit", "prozent", readyReward(data));
-        }
+        announceReward(player, data, ready);
     }
 
     /** Kleinste erreichte, noch nicht abgeholte Stufe in Prozent oder -1. */

@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 /** Geprüfte Werte aus der config.yml und der event.yml. */
 public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity announceFrom, boolean actionBar,
                        int maxGameTicks, double difficultyFactor, double zoneFactor, Graphics.Mode graphics, double priceFactor, List<Double> starFactors,
-                       boolean consumeOnEntry, boolean ownCatchesOnly, SortedMap<Integer, Reward> rewards,
+                       boolean autoEntry, boolean consumeOnEntry, boolean ownCatchesOnly, SortedMap<Integer, Reward> rewards,
                        Map<Upgrade, UpgradeSettings> upgrades, ContestSettings contests,
                        List<String> mainCommand, List<String> lexiconCommand,
                        Set<String> regions, double regionVanillaShare) {
@@ -77,7 +77,7 @@ public record Settings(double vanillaShare, Set<String> blockedWorlds, Rarity an
                 Math.max(5, c.getInt("minispiel.zeitlimit-sekunden", 30)) * 20,
                 Math.max(0, c.getDouble("minispiel.schwierigkeit", 1)),
                 Math.max(0, c.getDouble("minispiel.bereich-breite")), graphics(c), priceFactor, stars,
-                c.getBoolean("lexikon.fisch-verbrauchen", true), c.getBoolean("lexikon.nur-eigene-faenge", true),
+                c.getBoolean("lexikon.automatisch"), c.getBoolean("lexikon.fisch-verbrauchen", true), c.getBoolean("lexikon.nur-eigene-faenge", true),
                 Collections.unmodifiableSortedMap(rewards),
                 upgrades, ContestSettings.read(events),
                 commandNames(c, "befehle.haupt"), commandNames(c, "befehle.lexikon"),

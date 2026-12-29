@@ -74,6 +74,15 @@ public final class PlayerData {
         dirty = true;
     }
 
+    /** Trägt alle schon gefangenen Arten ein, auch solche aus der Zeit vor dem automatischen Eintrag. */
+    public void enterCaught() {
+        entries.replaceAll((id, e) -> {
+            if (e.entered() || e.count() == 0) return e;
+            dirty = true;
+            return new Entry(e.count(), e.cm(), e.kg(), e.stars(), true);
+        });
+    }
+
     public int entered(Catalog catalog) {
         return (int) catalog.species().stream().filter(s -> entry(s.id()).entered()).count();
     }
